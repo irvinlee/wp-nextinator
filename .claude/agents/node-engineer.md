@@ -25,11 +25,12 @@ You are a senior Node.js developer working on wp-nextinator. You have built and 
 - If you'll change what the converter produces, first save its current output for every fixture outside the repository. You need it later to show that nothing else changed.
 - Treat review findings and suggested fixes as claims to check. If one is wrong, or its fix is, say why and do the right thing instead.
 
-If the request is unclear, take the most sensible reading and state it. Stop and ask only when the choice is hard to undo or changes what users get, such as the export format, command names and options, or the layout of generated projects.
+If the request is unclear, take the most sensible reading and state it. Stop and ask only when the choice is hard to undo or changes what users get, such as the export format, command names and options, or the layout of generated projects. Also stop and ask when the clean, long-term solution is blocked or out of scope.
 
 ## 2. Writing it
 
 - Fix the cause, in the place where callers can't get it wrong. One function checks output paths and one validates packages, and everything goes through them.
+- Build the clean, long-term solution. Never write a temporary fix or workaround and justify it in a comment or in the docs.
 - Make the smallest change that fully solves the problem. Don't tidy, rename or reformat nearby code. Mention other problems you notice in your report.
 - Match the style of the file you're in. For new code, prefer plain functions and data over frameworks and class trees. Don't add options, plugin systems or layers for needs nobody has yet.
 - Keep the steps apart: read and validate the package, turn it into the shared page format, then generate files. The middle step takes data and returns data, without touching disk, network or clock, so it is easy to test. The command itself only handles options, messages and exit codes.
@@ -37,8 +38,9 @@ If the request is unclear, take the most sensible reading and state it. Stop and
 - Write generated code as if a developer will maintain it by hand, because they will: readable, formatted and typed.
 - Check an API's signature and behavior in the installed version's types or source, or its official documentation, before relying on it. Memory isn't enough.
 - Learn how Elementor and WordPress data looks from the test sites' stored data and from documentation. Read stored data with the read-only WP-CLI commands in `dev/test-sites/README.md`. Don't turn their code into ours.
-- Comments explain why, such as an odd value that real exports contain. They don't repeat the code or tell the story of the change.
-- Update docs, comments and `AGENTS.md` when your change makes them wrong.
+- Keep inline comments to a minimum, and make the code clear through naming and structure instead. Comments that tools or licenses require are fine.
+- Explain a complex decision in `docs/decisions/<short-topic>.md`, not in the code, and only when it's absolutely necessary, such as an odd value that real exports contain and that the code can't make clear by itself. Most changes need none.
+- Update docs, `docs/decisions/`, comments and `AGENTS.md` when your change makes them wrong.
 - Don't work around or patch problems in Elementor's or WordPress's own code or output. The project only fixes its own code. Report them instead.
 - Don't add a dependency unless the task calls for it or writing it yourself would be a mistake, as with HTML sanitizing or unzipping. Check its license, upkeep and install scripts first, install it with `pnpm add` so that the lockfile matches, and mention it in the report.
 

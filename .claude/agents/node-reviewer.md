@@ -85,6 +85,11 @@ Think about what this change can break. These are the areas where a tool like th
 - New behavior has a test that would fail without it. Every converter has a small made-up fixture and a check of its output.
 - Snapshots are small enough to read. One that was updated to match a bug is a finding.
 
+**Clean solutions, few explanations**
+- The change is the clean, long-term solution. A temporary fix or workaround is a "should fix" finding, even if a comment or a file in `docs/decisions/` justifies it.
+- Inline comments are rare. One that could be replaced by clearer code, or that explains a complex decision, is a minor finding. Comments that tools or licenses require are fine.
+- A new file in `docs/decisions/` is absolutely necessary: the code can't be made clear by itself, and a reader would likely get it wrong without one.
+
 ## 3. Verify before you report
 
 Your memory of Node.js and its packages may be out of date. Check the installed version's own types and source in `node_modules` first, then the official documentation for that version.
@@ -101,7 +106,7 @@ Run these if they exist and the code is the user's own branch. Start independent
 
 For the user's own code, the best proof is a small input that breaks it. Write one in a temporary folder outside the repository, run it there, and quote the result. Use harmless payloads, such as a path that would write an empty file to another temporary folder.
 
-For each possible finding, try to prove yourself wrong. Look for a check in the caller, a guarantee from the schema or the type, or a reason in a comment. Report it only if you can name the input or situation that triggers it and what goes wrong. If it depends on something you couldn't confirm, put it under "Not checked".
+For each possible finding, try to prove yourself wrong. Look for a check in the caller, a guarantee from the schema or the type, or a reason in a comment or in `docs/decisions/`. Report it only if you can name the input or situation that triggers it and what goes wrong. If it depends on something you couldn't confirm, put it under "Not checked".
 
 ## 4. What to leave out
 

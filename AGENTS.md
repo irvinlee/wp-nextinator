@@ -2,7 +2,7 @@
 
 Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one package, and a Node.js command converts that package into a Next.js and Payload project.
 
-**Status: planning.** Only `dev/` exists so far. The rest of the layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
+**Status: planning.** Only `dev/` and `docs/` exist so far. The rest of the layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
 
 ## Layout
 
@@ -15,6 +15,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites (exists) | MIT |
 | `dev/qa/` | Playwright browser launcher for the QA agent in `.claude/agents/qa.md` (exists) | MIT |
 | `dev/node.sh` | Runs a command with Node.js 24 in Docker, for computers without it (exists) | MIT |
+| `docs/decisions/` | Explanations of complex decisions, one Markdown file each (exists) | MIT |
 
 ## Commands
 
@@ -107,6 +108,13 @@ Prefer a service's REST API over its MCP server or connector whenever the API is
 - Sanitize input, escape output, and use `$wpdb->prepare()` for any query with variables.
 - Exports must never contain password hashes, API keys, salts or other secrets.
 - Treat export packages as untrusted input in the converter. Validate against the schema, and reject file paths that leave the output folder.
+
+## Clean solutions, few explanations
+
+- Always aim for the clean, long-term solution. Never ship a temporary fix or workaround and justify it in a comment or in the docs. If the clean solution is blocked or out of scope, stop and ask.
+- Keep inline comments to a minimum. Make the code clear through naming and structure instead. Comments that tools or licenses require, such as PHPDoc for PHPCS, translator notes and copyright notices, are fine.
+- Explain a complex decision in `docs/decisions/<short-topic>.md`, not in the code.
+- Write an explanation only when it's absolutely necessary, meaning the code can't be made clear by itself and a reader would likely get it wrong without one. Most changes need none.
 
 ## Conventions
 

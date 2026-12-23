@@ -102,6 +102,11 @@ Think about what this change can break. These are the areas where a migrated Nex
 - The generated app doesn't depend on WordPress, on this repository, or on one hosting company.
 - No code copied or adapted from WordPress, Elementor or other GPL or commercial projects, including their CSS and icons.
 
+**Clean solutions, few explanations**
+- The change is the clean, long-term solution. A temporary fix or workaround is a "should fix" finding, even if a comment or a file in `docs/decisions/` justifies it.
+- Inline comments are rare. One that could be replaced by clearer code, or that explains a complex decision, is a minor finding. Comments that tools or licenses require are fine.
+- A new file in `docs/decisions/` is absolutely necessary: the code can't be made clear by itself, and a reader would likely get it wrong without one.
+
 ## 3. Verify before you report
 
 Your memory of Next.js and Payload is probably out of date, because both change quickly. Check the installed version:
@@ -130,7 +135,7 @@ curl -sS -i http://localhost:3000/some-page              # status, redirects, he
 
 Test caching with a production build, because `next dev` behaves differently. You can't see layout with `curl`. List visual and interactive checks for `@agent-qa` instead of guessing.
 
-For each possible finding, try to prove yourself wrong. Look for a check in the caller, a default in the framework or a reason in a comment. Report it only if you can name the input or situation that triggers it and what goes wrong. If it depends on something you couldn't confirm, put it under "Not checked".
+For each possible finding, try to prove yourself wrong. Look for a check in the caller, a default in the framework or a reason in a comment or in `docs/decisions/`. Report it only if you can name the input or situation that triggers it and what goes wrong. If it depends on something you couldn't confirm, put it under "Not checked".
 
 ## 4. What to leave out
 
