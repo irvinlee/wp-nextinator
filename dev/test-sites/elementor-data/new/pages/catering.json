@@ -1,0 +1,431 @@
+{
+    "id": 21,
+    "slug": "catering",
+    "title": "Catering",
+    "status": "publish",
+    "is_front_page": false,
+    "elements": [
+        {
+            "id": "87f8984",
+            "elType": "container",
+            "settings": {
+                "flex_direction": "column"
+            },
+            "elements": [
+                {
+                    "id": "c2839b6",
+                    "elType": "widget",
+                    "settings": {
+                        "title": "Catering",
+                        "header_size": "h1",
+                        "__globals__": {
+                            "title_color": "globals/colors?id=primary",
+                            "typography_typography": "globals/typography?id=primary"
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "heading"
+                },
+                {
+                    "id": "6a7e6a7",
+                    "elType": "widget",
+                    "settings": {
+                        "editor": "<p>This part uses the older format: a container with classic widgets.</p>"
+                    },
+                    "elements": [],
+                    "widgetType": "text-editor"
+                },
+                {
+                    "id": "b7993d9",
+                    "elType": "widget",
+                    "settings": {
+                        "paragraph": {
+                            "$$type": "escaped-html",
+                            "value": "This Elementor 4 paragraph sits inside an older-format container."
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "e-paragraph",
+                    "version": "0.0"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "bb5c1ec",
+            "elType": "e-flexbox",
+            "settings": {
+                "classes": {
+                    "$$type": "classes",
+                    "value": [
+                        "e-bb5c1ec-2709ad8"
+                    ]
+                },
+                "tag": {
+                    "$$type": "string",
+                    "value": "section"
+                }
+            },
+            "elements": [
+                {
+                    "id": "8c24a2c",
+                    "elType": "e-div-block",
+                    "settings": {
+                        "classes": {
+                            "$$type": "classes",
+                            "value": [
+                                "e-8c24a2c-ac6a3d6"
+                            ]
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "089f9d9",
+                            "elType": "widget",
+                            "settings": {
+                                "classes": {
+                                    "$$type": "classes",
+                                    "value": [
+                                        "e-089f9d9-8c94e96"
+                                    ]
+                                },
+                                "tag": {
+                                    "$$type": "string",
+                                    "value": "h1"
+                                },
+                                "title": {
+                                    "$$type": "escaped-html",
+                                    "value": "Visit the bakery"
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "e-heading",
+                            "styles": {
+                                "e-089f9d9-8c94e96": {
+                                    "id": "e-089f9d9-8c94e96",
+                                    "label": "local",
+                                    "type": "class",
+                                    "variants": [
+                                        {
+                                            "meta": {
+                                                "breakpoint": "desktop",
+                                                "state": null
+                                            },
+                                            "props": {
+                                                "font-family": {
+                                                    "$$type": "global-font-variable",
+                                                    "value": "e-gv-dacec00"
+                                                },
+                                                "font-size": {
+                                                    "$$type": "size",
+                                                    "value": {
+                                                        "size": 48,
+                                                        "unit": "px"
+                                                    }
+                                                },
+                                                "color": {
+                                                    "$$type": "global-color-variable",
+                                                    "value": "e-gv-f70dfb7"
+                                                }
+                                            },
+                                            "custom_css": null
+                                        }
+                                    ]
+                                }
+                            },
+                            "version": "0.0"
+                        },
+                        {
+                            "id": "cab0246",
+                            "elType": "widget",
+                            "settings": {
+                                "paragraph": {
+                                    "$$type": "escaped-html",
+                                    "value": "Find us at the end of Juniper Lane, next to the <strong>green bench</strong>. This address is made up."
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "e-paragraph",
+                            "version": "0.0"
+                        },
+                        {
+                            "id": "ca64a9e",
+                            "elType": "widget",
+                            "settings": {
+                                "classes": {
+                                    "$$type": "classes",
+                                    "value": [
+                                        "e-ca64a9e-1655e6b"
+                                    ]
+                                },
+                                "text": {
+                                    "$$type": "escaped-html",
+                                    "value": "Get directions"
+                                },
+                                "link": {
+                                    "$$type": "link",
+                                    "value": {
+                                        "destination": {
+                                            "$$type": "url",
+                                            "value": "https://example.com/map"
+                                        }
+                                    }
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "e-button",
+                            "styles": {
+                                "e-ca64a9e-1655e6b": {
+                                    "id": "e-ca64a9e-1655e6b",
+                                    "label": "local",
+                                    "type": "class",
+                                    "variants": [
+                                        {
+                                            "meta": {
+                                                "breakpoint": "desktop",
+                                                "state": null
+                                            },
+                                            "props": {
+                                                "color": {
+                                                    "$$type": "color",
+                                                    "value": "#FFFFFF"
+                                                },
+                                                "padding": {
+                                                    "$$type": "size",
+                                                    "value": {
+                                                        "size": 16,
+                                                        "unit": "px"
+                                                    }
+                                                },
+                                                "background": {
+                                                    "$$type": "background",
+                                                    "value": {
+                                                        "color": {
+                                                            "$$type": "color",
+                                                            "value": "#2A9D8F"
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "custom_css": null
+                                        }
+                                    ]
+                                }
+                            },
+                            "version": "0.0"
+                        }
+                    ],
+                    "isInner": false,
+                    "styles": {
+                        "e-8c24a2c-ac6a3d6": {
+                            "id": "e-8c24a2c-ac6a3d6",
+                            "label": "local",
+                            "type": "class",
+                            "variants": [
+                                {
+                                    "meta": {
+                                        "breakpoint": "desktop",
+                                        "state": null
+                                    },
+                                    "props": {
+                                        "min-width": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 0,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "gap": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 16,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "flex": {
+                                            "$$type": "flex",
+                                            "value": {
+                                                "flexGrow": {
+                                                    "$$type": "number",
+                                                    "value": 1
+                                                },
+                                                "flexShrink": {
+                                                    "$$type": "number",
+                                                    "value": 1
+                                                },
+                                                "flexBasis": {
+                                                    "$$type": "size",
+                                                    "value": {
+                                                        "size": 0,
+                                                        "unit": "px"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "custom_css": null
+                                }
+                            ]
+                        }
+                    },
+                    "version": "0.0"
+                },
+                {
+                    "id": "c8b2d68",
+                    "elType": "widget",
+                    "settings": {
+                        "classes": {
+                            "$$type": "classes",
+                            "value": [
+                                "e-c8b2d68-2c258ef"
+                            ]
+                        },
+                        "image": {
+                            "$$type": "image",
+                            "value": {
+                                "src": {
+                                    "$$type": "image-src",
+                                    "value": {
+                                        "id": {
+                                            "$$type": "image-attachment-id",
+                                            "value": 6
+                                        }
+                                    }
+                                },
+                                "size": {
+                                    "$$type": "string",
+                                    "value": "large"
+                                }
+                            }
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "e-image",
+                    "styles": {
+                        "e-c8b2d68-2c258ef": {
+                            "id": "e-c8b2d68-2c258ef",
+                            "label": "local",
+                            "type": "class",
+                            "variants": [
+                                {
+                                    "meta": {
+                                        "breakpoint": "desktop",
+                                        "state": null
+                                    },
+                                    "props": {
+                                        "min-width": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 0,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "flex": {
+                                            "$$type": "flex",
+                                            "value": {
+                                                "flexGrow": {
+                                                    "$$type": "number",
+                                                    "value": 1
+                                                },
+                                                "flexShrink": {
+                                                    "$$type": "number",
+                                                    "value": 1
+                                                },
+                                                "flexBasis": {
+                                                    "$$type": "size",
+                                                    "value": {
+                                                        "size": 0,
+                                                        "unit": "px"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "custom_css": null
+                                }
+                            ]
+                        }
+                    },
+                    "version": "0.0"
+                }
+            ],
+            "isInner": false,
+            "styles": {
+                "e-bb5c1ec-2709ad8": {
+                    "id": "e-bb5c1ec-2709ad8",
+                    "label": "local",
+                    "type": "class",
+                    "variants": [
+                        {
+                            "meta": {
+                                "breakpoint": "desktop",
+                                "state": null
+                            },
+                            "props": {
+                                "padding": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 60,
+                                        "unit": "px"
+                                    }
+                                },
+                                "background": {
+                                    "$$type": "background",
+                                    "value": {
+                                        "color": {
+                                            "$$type": "global-color-variable",
+                                            "value": "e-gv-f7a7d03"
+                                        }
+                                    }
+                                },
+                                "flex-direction": {
+                                    "$$type": "string",
+                                    "value": "row"
+                                },
+                                "gap": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 40,
+                                        "unit": "px"
+                                    }
+                                }
+                            },
+                            "custom_css": null
+                        }
+                    ]
+                }
+            },
+            "version": "0.0"
+        },
+        {
+            "id": "7c57944",
+            "elType": "section",
+            "settings": {
+                "structure": "10"
+            },
+            "elements": [
+                {
+                    "id": "d51a1b3",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "cc7f10c",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>And this part is an older-format section, after the Elementor 4 part.</p>"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

@@ -50,6 +50,27 @@ docker compose run --rm old-cli wp plugin list
 docker compose run --rm new-cli wp option get siteurl
 ```
 
+## Saved Elementor data
+
+`elementor-data/` holds the Elementor data of both sites as JSON, so other work can use it without Docker. After changing the test content, run both commands from the same worktree, because the sites hold the content of the last `setup.sh` run:
+
+```bash
+./setup.sh
+./save-elementor-data.sh   # replaces elementor-data/, only reads from the sites
+```
+
+| File | Contents |
+| --- | --- |
+| `<old or new>/pages/<slug>.json` | One page, including drafts: ID, slug, title, status, whether it is the front page, and its stored `_elementor_data` as `elements` |
+| `<old or new>/site.json` | `kit_settings` (global colors, fonts and breakpoints, as stored), `global_variables` by ID, and `images` with the alt text and size URLs that Elementor 4 pages leave out |
+
+- Elementor stores only settings that were changed. Its defaults, such as container width, padding and the gap between widgets, aren't in the files.
+- `viewport_md` and `viewport_lg` are the smallest tablet and desktop widths, so mobile ends at 767 px and tablet at 1024 px.
+- Pages without Elementor data are left out. The image files aren't saved, only their URLs.
+- Saving twice gives identical files. After `docker compose down -v`, the global variables get new random IDs, so the files change.
+- Image URLs contain the site's port. Save from the default ports, not from a worktree's separate pair of sites.
+- The script stops with an error, and keeps the previous files, if a site isn't running, a page's data is invalid, or a site has Elementor global classes, which it doesn't save yet.
+
 ## Security
 
 These sites are for your own computer only. Ports bind to `127.0.0.1`, and the default passwords are throwaway values written into `compose.yaml`. To change them, copy `.env.example` to `.env`. Database passwords only change on a fresh database volume (`docker compose down -v`).

@@ -1,0 +1,305 @@
+{
+    "id": 9,
+    "slug": "our-story",
+    "title": "Our story",
+    "status": "publish",
+    "is_front_page": true,
+    "elements": [
+        {
+            "id": "074dca4",
+            "elType": "section",
+            "settings": {
+                "structure": "20",
+                "background_background": "classic",
+                "__globals__": {
+                    "background_color": "globals/colors?id=cream"
+                }
+            },
+            "elements": [
+                {
+                    "id": "889b988",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 50,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "86cc539",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Our story",
+                                "header_size": "h1",
+                                "__globals__": {
+                                    "title_color": "globals/colors?id=primary",
+                                    "typography_typography": "globals/typography?id=primary"
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "daf7277",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Juniper Lane Bakery started in 2019 with one oven and a borrowed mixer. We still bake every loaf by hand, starting at four in the morning.</p><p>Everything here is <strong>made-up test content</strong>.</p>"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "ac8bc53",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "See the menu",
+                                "link": {
+                                    "url": "/our-menu/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "left"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "10acb04",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 50,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "eea04ce",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 6,
+                                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-loaf.png",
+                                    "alt": "A round sourdough loaf on a board",
+                                    "source": "library"
+                                },
+                                "image_size": "large"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "8cf3840",
+            "elType": "section",
+            "settings": {
+                "structure": "30"
+            },
+            "elements": [
+                {
+                    "id": "b97b543",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 33,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "b12a4a3",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Flour",
+                                "header_size": "h3"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "1e62eb6",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Stone-ground from a mill two valleys over.</p>"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "8b7d4ac",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 33,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "65c0529",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Water",
+                                "header_size": "h3"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "000e080",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Filtered, and kept at exactly the right temperature.</p>"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "a6c0f3b",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 33,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "7c04ec7",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Time",
+                                "header_size": "h3"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "c2f9b10",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Each dough rests for at least eighteen hours.</p>"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "1858f0b",
+            "elType": "section",
+            "settings": {
+                "structure": "10"
+            },
+            "elements": [
+                {
+                    "id": "bf63031",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "638d66f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Questions we get asked",
+                                "header_size": "h2",
+                                "align": "center"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "7429992",
+                            "elType": "widget",
+                            "settings": {
+                                "tabs": [
+                                    {
+                                        "_id": "ef77ddb",
+                                        "tab_title": "Opening hours",
+                                        "tab_content": "<p>Tuesday to Sunday, 7am to 3pm.</p>"
+                                    },
+                                    {
+                                        "_id": "e2b5c95",
+                                        "tab_title": "Allergies",
+                                        "tab_content": "<p>Our kitchen handles wheat, nuts, eggs and dairy.</p>"
+                                    },
+                                    {
+                                        "_id": "14975d1",
+                                        "tab_title": "Orders",
+                                        "tab_content": "<p>Large orders need two days' notice.</p>"
+                                    }
+                                ]
+                            },
+                            "elements": [],
+                            "widgetType": "tabs"
+                        },
+                        {
+                            "id": "21c3a30",
+                            "elType": "section",
+                            "settings": {
+                                "structure": "20"
+                            },
+                            "elements": [
+                                {
+                                    "id": "df0979e",
+                                    "elType": "column",
+                                    "settings": {
+                                        "_column_size": 50,
+                                        "_inline_size": null
+                                    },
+                                    "elements": [
+                                        {
+                                            "id": "51052f1",
+                                            "elType": "widget",
+                                            "settings": {
+                                                "editor": "<p>An inner section, left column.</p>"
+                                            },
+                                            "elements": [],
+                                            "widgetType": "text-editor"
+                                        }
+                                    ],
+                                    "isInner": true
+                                },
+                                {
+                                    "id": "657166b",
+                                    "elType": "column",
+                                    "settings": {
+                                        "_column_size": 50,
+                                        "_inline_size": null
+                                    },
+                                    "elements": [
+                                        {
+                                            "id": "ea64d26",
+                                            "elType": "widget",
+                                            "settings": {
+                                                "editor": "<p>An inner section, right column.</p>"
+                                            },
+                                            "elements": [],
+                                            "widgetType": "text-editor"
+                                        }
+                                    ],
+                                    "isInner": true
+                                }
+                            ],
+                            "isInner": true
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

@@ -12,7 +12,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `format/` | Versioned JSON Schema for the export package | MIT |
 | `converter/` | Command-line converter (TypeScript) | MIT |
 | `components/` | React components copied into generated apps | MIT |
-| `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites (exists) | MIT |
+| `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites, and their saved Elementor data in `elementor-data/` (exists) | MIT |
 | `dev/qa/` | Playwright browser launcher for the QA agent in `.claude/agents/qa.md` (exists) | MIT |
 | `dev/node.sh` | Runs a command with Node.js 24 in Docker, for computers without it (exists) | MIT |
 | `docs/decisions/` | Explanations of complex decisions, one Markdown file each (exists) | MIT |
@@ -33,6 +33,7 @@ composer test                # PHPUnit
 
 # Local test sites (needs Docker), from dev/test-sites/. See its README.md.
 ./setup.sh                   # start both sites, install WordPress and Elementor, create test content
+./save-elementor-data.sh     # save both sites' Elementor data to elementor-data/
 
 # Without Node.js 24 installed (needs Docker)
 dev/node.sh pnpm test        # works with any command, in the current folder
