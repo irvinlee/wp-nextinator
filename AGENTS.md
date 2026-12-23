@@ -39,6 +39,14 @@ dev/node.sh pnpm test        # works with any command, in the current folder
 
 Before saying a change is done, run the tests, type check and lint for each part you touched, and report the real results.
 
+## Worktrees
+
+`claude --worktree <name>` starts a session in its own copy of the repository, so parallel work doesn't collide. Copies go in `.claude/worktrees/<name>/`, which git ignores, on a new branch named `worktree-<name>`.
+
+- New worktrees start from `origin/main`, so uncommitted and unpushed work isn't in them.
+- Claude Code copies the ignored files listed in `.worktreeinclude`. A plain `git worktree add` doesn't.
+- All worktrees share one pair of test sites. Running `setup.sh` in a worktree switches those sites to that worktree's scripts and content. For a separate pair, run `COMPOSE_PROJECT_NAME=wpn-<name> OLD_PORT=8083 NEW_PORT=8084 ./setup.sh`, and use the same variables with every later `docker compose` command. Delete the pair with `docker compose down -v` before removing the worktree.
+
 ## QA agent
 
 `@agent-qa` checks behavior in a real browser and reports pass or fail. Give it a Jira ticket (`@agent-qa WPN-7`) or a description (`@agent-qa check that the tabs on /our-menu/ switch`). It needs Docker, and the Atlassian connector for tickets. Playwright runs in a container, so there is nothing else to install. Screenshots go to `qa-results/`, which git ignores.

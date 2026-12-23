@@ -22,6 +22,9 @@ qa-results/
 CLAUDE.local.md
 .claude/settings.local.json
 
+# Git worktrees made by Claude Code
+.claude/worktrees/
+
 # Local tooling
 .wp-env.override.json
 .DS_Store
