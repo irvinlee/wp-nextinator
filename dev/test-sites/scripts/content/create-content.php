@@ -1,7 +1,8 @@
 <?php
 /**
  * Creates made-up test content on one test site. Safe to rerun: content is
- * found by slug and updated in place.
+ * found by slug (global variables by label) and updated in place. The menu's
+ * items are recreated.
  *
  * Run inside a wordpress:cli container:
  *   wp eval-file /scripts/content/create-content.php old --user=admin
@@ -202,6 +203,8 @@ if ( 'new' === $site ) {
 		$found = $service->find_by_label_or_id( $label );
 		if ( ! $found ) {
 			$found = $service->create( [ 'label' => $label, 'type' => $type, 'value' => $value ] )['variable'];
+		} elseif ( $found['type'] !== $type || $found['value'] !== $value ) {
+			$service->update( $found['id'], [ 'type' => $type, 'value' => $value ] );
 		}
 		$variables[ $label ] = $found['id'];
 	}
@@ -318,8 +321,9 @@ wpn_post( 'new-rye-recipe', 'A new rye recipe', "<!-- wp:paragraph -->\n<p>Draft
 $menu_name = 'Main menu';
 $menu_obj  = wp_get_nav_menu_object( $menu_name );
 $menu_id   = $menu_obj ? $menu_obj->term_id : wp_create_nav_menu( $menu_name );
-foreach ( wp_get_nav_menu_items( $menu_id ) ?: [] as $item ) {
-	wp_delete_post( $item->ID, true );
+// Not wp_get_nav_menu_items(), which leaves out items whose page is in the trash.
+foreach ( get_objects_in_term( $menu_id, 'nav_menu' ) as $item_id ) {
+	wp_delete_post( (int) $item_id, true );
 }
 $position = 0;
 foreach ( array_merge( [ $home, $menu ], $extra_pages ) as $page_id ) {

@@ -23,7 +23,7 @@ Both use the Hello Elementor theme (3.5.2) and share one MariaDB 11.8 server, wi
 
 Also: global colors and fonts in the Elementor kit (used by older-format widgets through `__globals__`), three Elementor 4 global variables on the new site, three placeholder images, four posts with fixed dates (one a draft) in two categories, and a header menu with pages, a category and a custom link.
 
-Pages are saved through Elementor's own `Document::save()`, which validates each element. The script then compares the saved `_elementor_data` with what it sent and stops with an error if Elementor dropped any element, style or style property. Element IDs come from the page slug, so reruns save identical data. Global variable IDs are random, because Elementor makes them.
+Pages are saved through Elementor's own `Document::save()`, which validates each element. The script then compares the saved `_elementor_data` with what it sent and stops with an error if Elementor dropped any element, style or style property, or changed any element's settings. Element IDs come from the page slug, so reruns save identical data. Global variable IDs are random, because Elementor makes them.
 
 Things the content shows about the data:
 
