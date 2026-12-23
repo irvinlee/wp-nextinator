@@ -1,0 +1,25 @@
+# Dependencies and builds
+node_modules/
+vendor/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+auth.json
+
+# Real site data
+site-exports/
+
+# Personal AI tool settings
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Local tooling
+.wp-env.override.json
+.DS_Store
+*.log

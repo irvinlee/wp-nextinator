@@ -1,0 +1,69 @@
+# wp-nextinator
+
+Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one package, and a Node.js command converts that package into a Next.js and Payload project.
+
+**Status: planning. Nothing is built yet.** The layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
+
+## Layout
+
+| Folder | Contents | License |
+| --- | --- | --- |
+| `plugin/` | WordPress export plugin (PHP) | GPL-2.0-or-later |
+| `format/` | Versioned JSON Schema for the export package | MIT |
+| `converter/` | Command-line converter (TypeScript) | MIT |
+| `components/` | React components copied into generated apps | MIT |
+
+## Commands
+
+```bash
+pnpm install
+pnpm test                    # all TypeScript tests
+pnpm test path/to/file       # one test file
+pnpm typecheck
+pnpm lint
+
+# Run these from plugin/
+composer install
+composer lint                # PHPCS: WordPress standard, plus PHP 7.4 compatibility
+composer test                # PHPUnit
+```
+
+Before saying a change is done, run the tests, type check and lint for each part you touched, and report the real results.
+
+## Supported versions
+
+- **Plugin:** PHP 7.4+ and WordPress 6.8+. PHP 8 syntax and functions break it on supported servers, even if they work on yours.
+- **Elementor:** 3.35+. Handle both the older data format and the newer one (4.0+).
+- **Converter and generated apps:** Node.js 24, Next.js 16.5, React 19, Payload 3.
+
+## Architecture rules
+
+- The plugin only collects data. Conversion belongs in `converter/`, because many WordPress sites run on low-powered shared hosting.
+- The plugin and converter share only the export format. A breaking change to the format needs a new format version.
+- Each page builder reader outputs the shared page format. Adding a builder must not require changes to other readers or to `components/`.
+- Never drop content silently. Keep anything unsupported as HTML and list it in the conversion report.
+- The same export must always produce the same output. No timestamps, random IDs or network-dependent results in generated files.
+
+## Licensing
+
+- Never copy or adapt code from WordPress, Elementor, Divi, WPBakery or other GPL or commercial projects into `format/`, `converter/` or `components/`. Write it from documented behavior.
+- Check the license before adding a dependency or borrowing code. MIT code needs its copyright notice kept.
+
+## Security
+
+- Every plugin action that exports data needs a capability check (`manage_options`) and a nonce check.
+- Sanitize input, escape output, and use `$wpdb->prepare()` for any query with variables.
+- Exports must never contain password hashes, API keys, salts or other secrets.
+- Treat export packages as untrusted input in the converter. Validate against the schema, and reject file paths that leave the output folder.
+
+## Conventions
+
+- Prefix plugin functions, hooks and options with `nextinator_`. Don't use `wp_`, which can clash with WordPress itself. The text domain is `wp-nextinator`.
+- TypeScript runs in strict mode. Avoid `any`.
+- Every new widget or block converter needs a small fixture and a test of its output.
+
+## This is a public repository
+
+- Never commit real site exports, client names, domains, emails or credentials. Fixtures must be made up.
+- Keep real exports in `site-exports/`, which git ignores.
+- Ask before pushing, publishing to npm or releasing to WordPress.org.
