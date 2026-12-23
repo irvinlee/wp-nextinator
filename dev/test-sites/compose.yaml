@@ -1,0 +1,104 @@
+# Two local WordPress + Elementor sites for development. Local use only:
+# ports bind to 127.0.0.1 and the default passwords are throwaway values.
+# See README.md.
+name: wpn-test-sites
+
+x-wp-config: &wp-config
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_CONFIG_EXTRA: |
+    define('AUTOMATIC_UPDATER_DISABLED', true);
+    define('WP_AUTO_UPDATE_CORE', false);
+
+x-old-db: &old-db
+  WORDPRESS_DB_NAME: wp_old
+  WORDPRESS_DB_USER: wp_old
+  WORDPRESS_DB_PASSWORD: ${OLD_DB_PASSWORD:-old-local-only}
+
+x-new-db: &new-db
+  WORDPRESS_DB_NAME: wp_new
+  WORDPRESS_DB_USER: wp_new
+  WORDPRESS_DB_PASSWORD: ${NEW_DB_PASSWORD:-new-local-only}
+
+x-cli-common: &cli-common
+  user: "33:33"
+  profiles: [cli]
+
+x-site-admin: &site-admin
+  WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+  ADMIN_USER: ${ADMIN_USER:-admin}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin-local-only}
+  ADMIN_EMAIL: admin@example.com
+  HELLO_ELEMENTOR_VERSION: 3.5.2
+
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-local-only}
+      OLD_DB_PASSWORD: ${OLD_DB_PASSWORD:-old-local-only}
+      NEW_DB_PASSWORD: ${NEW_DB_PASSWORD:-new-local-only}
+    volumes:
+      - db:/var/lib/mysql
+      - ./db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # Oldest supported versions: older Elementor data format.
+  old-wp:
+    image: wordpress:6.8-php8.1-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${OLD_PORT:-8081}:80"
+    environment:
+      <<: [*wp-config, *old-db]
+    volumes:
+      - old-wp:/var/www/html
+
+  # Current versions: newer Elementor data format, and pages mixing both.
+  new-wp:
+    image: wordpress:7.2-php8.4-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${NEW_PORT:-8082}:80"
+    environment:
+      <<: [*wp-config, *new-db]
+    volumes:
+      - new-wp:/var/www/html
+
+  old-cli:
+    <<: *cli-common
+    image: wordpress:cli-php8.1
+    depends_on: [old-wp]
+    environment:
+      <<: [*wp-config, *old-db, *site-admin]
+      SITE_URL: http://localhost:${OLD_PORT:-8081}
+      SITE_TITLE: Old Format Test Site
+      ELEMENTOR_VERSION: 3.35.9
+    volumes:
+      - old-wp:/var/www/html
+      - ./scripts:/scripts:ro
+
+  new-cli:
+    <<: *cli-common
+    image: wordpress:cli-php8.4
+    depends_on: [new-wp]
+    environment:
+      <<: [*wp-config, *new-db, *site-admin]
+      SITE_URL: http://localhost:${NEW_PORT:-8082}
+      SITE_TITLE: New Format Test Site
+      ELEMENTOR_VERSION: 4.4.4
+    volumes:
+      - new-wp:/var/www/html
+      - ./scripts:/scripts:ro
+
+volumes:
+  db:
+  old-wp:
+  new-wp:

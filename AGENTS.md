@@ -2,7 +2,7 @@
 
 Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one package, and a Node.js command converts that package into a Next.js and Payload project.
 
-**Status: planning. Nothing is built yet.** The layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
+**Status: planning.** Only `dev/test-sites/` exists so far. The rest of the layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
 
 ## Layout
 
@@ -12,6 +12,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `format/` | Versioned JSON Schema for the export package | MIT |
 | `converter/` | Command-line converter (TypeScript) | MIT |
 | `components/` | React components copied into generated apps | MIT |
+| `dev/test-sites/` | Docker Compose setup for two local WordPress + Elementor test sites (exists) | MIT |
 
 ## Commands
 
@@ -26,6 +27,9 @@ pnpm lint
 composer install
 composer lint                # PHPCS: WordPress standard, plus PHP 7.4 compatibility
 composer test                # PHPUnit
+
+# Local test sites (needs Docker), from dev/test-sites/. See its README.md.
+./setup.sh                   # start both sites and install WordPress and Elementor
 ```
 
 Before saying a change is done, run the tests, type check and lint for each part you touched, and report the real results.
