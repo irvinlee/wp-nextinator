@@ -2,7 +2,7 @@
 
 Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one package, and a Node.js command converts that package into a Next.js and Payload project.
 
-**Status: planning.** Only `dev/test-sites/` exists so far. The rest of the layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
+**Status: planning.** Only `dev/test-sites/` and `dev/qa/` exist so far. The rest of the layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
 
 ## Layout
 
@@ -13,6 +13,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `converter/` | Command-line converter (TypeScript) | MIT |
 | `components/` | React components copied into generated apps | MIT |
 | `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites (exists) | MIT |
+| `dev/qa/` | Playwright browser launcher for the QA agent in `.claude/agents/qa.md` (exists) | MIT |
 
 ## Commands
 
@@ -33,6 +34,18 @@ composer test                # PHPUnit
 ```
 
 Before saying a change is done, run the tests, type check and lint for each part you touched, and report the real results.
+
+## QA agent
+
+`@agent-qa` checks behavior in a real browser and reports pass or fail. Give it a Jira ticket (`@agent-qa WPN-7`) or a description (`@agent-qa check that the tabs on /our-menu/ switch`). It needs Docker, and the Atlassian connector for tickets. Playwright runs in a container, so there is nothing else to install. Screenshots go to `qa-results/`, which git ignores.
+
+## WordPress review agent
+
+`@agent-wp-reviewer` reviews PHP and WordPress changes for security, data handling, compatibility, performance and WordPress.org rules. With no target it reviews the current branch, including uncommitted work. It also takes a file, commit, branch or PR number. It reports findings and never edits code. It checks claims against the WordPress and Elementor source in the local test sites, so it works best with them running.
+
+## WordPress engineer agent
+
+`@agent-wp-engineer` writes and fixes PHP and WordPress code, then tests it on the local test sites. Give it a feature, a bug or findings from `@agent-wp-reviewer`. It follows the same standards as the reviewer, so change those in `.claude/agents/wp-reviewer.md`. It edits files and can rerun `setup.sh`, but doesn't commit or push.
 
 ## Supported versions
 

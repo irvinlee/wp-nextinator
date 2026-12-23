@@ -15,6 +15,9 @@ auth.json
 # Real site data
 site-exports/
 
+# QA agent screenshots and logs
+qa-results/
+
 # Personal AI tool settings
 CLAUDE.local.md
 .claude/settings.local.json

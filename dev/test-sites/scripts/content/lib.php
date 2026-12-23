@@ -24,6 +24,12 @@ function wpn_id(): string {
 /* ---------- Classic (older format) elements ---------- */
 
 function c_section( array $columns, array $settings = [], bool $inner = false ): array {
+	// Columns have the same isInner as their section, as in Elementor's editor.
+	foreach ( $columns as &$column ) {
+		$column['isInner'] = $inner;
+	}
+	unset( $column );
+
 	return [
 		'id'       => wpn_id(),
 		'elType'   => 'section',
@@ -204,13 +210,12 @@ function wpn_find_post( string $slug, string $post_type ): ?WP_Post {
 }
 
 /**
- * A placeholder PNG drawn with GD, imported into the media library once.
+ * A placeholder PNG drawn with GD, in the media library. An existing image
+ * is updated in place, so its ID and URL stay the same.
  */
 function wpn_image( string $slug, string $label, array $rgb, string $alt ): int {
+	$date     = '2026-01-05 09:00:00';
 	$existing = wpn_find_post( $slug, 'attachment' );
-	if ( $existing ) {
-		return $existing->ID;
-	}
 
 	$img = imagecreatetruecolor( 1200, 800 );
 	imagefill( $img, 0, 0, imagecolorallocate( $img, ...$rgb ) );
@@ -225,14 +230,34 @@ function wpn_image( string $slug, string $label, array $rgb, string $alt ): int 
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 
-	$id = media_handle_sideload(
-		[ 'name' => $slug . '.png', 'tmp_name' => $tmp ],
-		0,
-		$label,
-		[ 'post_name' => $slug, 'post_date' => '2026-01-05 09:00:00' ]
-	);
+	if ( $existing ) {
+		$id = wp_update_post( [
+			'ID'            => $existing->ID,
+			'post_title'    => $label,
+			'post_date'     => $date,
+			'post_date_gmt' => get_gmt_from_date( $date ),
+		], true );
+	} else {
+		$id = media_handle_sideload(
+			[ 'name' => $slug . '.png', 'tmp_name' => $tmp ],
+			0,
+			$label,
+			[ 'post_name' => $slug, 'post_date' => $date ]
+		);
+	}
 	if ( is_wp_error( $id ) ) {
 		WP_CLI::error( "Image $slug: " . $id->get_error_message() );
+	}
+
+	if ( $existing ) {
+		$file = get_attached_file( $id );
+		if ( ! file_exists( $file ) || md5_file( $tmp ) !== md5_file( $file ) ) {
+			if ( ! copy( $tmp, $file ) ) {
+				WP_CLI::error( "Image $slug: could not write $file" );
+			}
+			wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+		}
+		unlink( $tmp );
 	}
 	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
 	return $id;
@@ -271,6 +296,20 @@ function wpn_elementor_page( string $slug, string $title, array $elements, strin
 		WP_CLI::error( "Page $slug: Elementor refused to save it" );
 	}
 
+	// Saving gives a new draft the current time and keeps an existing page's
+	// old date. Only update if needed, because each update adds a revision.
+	if ( get_post( $post_id )->post_date !== $date ) {
+		$dated = wp_update_post( [
+			'ID'            => $post_id,
+			'post_date'     => $date,
+			'post_date_gmt' => get_gmt_from_date( $date ),
+			'edit_date'     => true,
+		], true );
+		if ( is_wp_error( $dated ) ) {
+			WP_CLI::error( "Page $slug: " . $dated->get_error_message() );
+		}
+	}
+
 	wpn_check_saved( $slug, $post_id, $elements );
 	WP_CLI::log( "  $slug (ID $post_id, $status)" );
 	return $post_id;
@@ -297,6 +336,31 @@ function wpn_count_elements( array $elements, array &$counts = [] ): array {
 	return $counts;
 }
 
+/**
+ * Each element's settings by element ID, for comparing sent with saved. Keys
+ * are sorted because Elementor saves them in its own order. Elementor leaves
+ * out empty settings, so a missing key counts as empty.
+ */
+function wpn_settings_by_id( array $elements, array &$settings = [] ): array {
+	foreach ( $elements as $el ) {
+		$settings[ $el['id'] ] = wpn_sort_keys( $el['settings'] ?? [] );
+		if ( ! empty( $el['elements'] ) ) {
+			wpn_settings_by_id( $el['elements'], $settings );
+		}
+	}
+	return $settings;
+}
+
+function wpn_sort_keys( array $data ): array {
+	ksort( $data );
+	foreach ( $data as $key => $value ) {
+		if ( is_array( $value ) ) {
+			$data[ $key ] = wpn_sort_keys( $value );
+		}
+	}
+	return $data;
+}
+
 function wpn_check_saved( string $slug, int $post_id, array $sent ): void {
 	$raw   = get_post_meta( $post_id, '_elementor_data', true );
 	$saved = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
@@ -308,6 +372,16 @@ function wpn_check_saved( string $slug, int $post_id, array $sent ): void {
 	$actual   = wpn_count_elements( $saved );
 	if ( $expected !== $actual ) {
 		WP_CLI::error( "Page $slug: saved data differs from what was sent.\nSent:  " . wp_json_encode( $expected ) . "\nSaved: " . wp_json_encode( $actual ) );
+	}
+
+	// Through JSON like the saved data, so number types match.
+	$expected = wpn_settings_by_id( json_decode( wp_json_encode( $sent ), true ) );
+	$actual   = wpn_settings_by_id( $saved );
+	foreach ( $expected as $id => $settings ) {
+		$saved_settings = $actual[ $id ] ?? [];
+		if ( $settings !== $saved_settings ) {
+			WP_CLI::error( "Page $slug: saved settings of element $id differ from what was sent.\nSent:  " . wp_json_encode( $settings ) . "\nSaved: " . wp_json_encode( $saved_settings ) );
+		}
 	}
 }
 
