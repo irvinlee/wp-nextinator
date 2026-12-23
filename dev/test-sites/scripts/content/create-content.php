@@ -203,8 +203,10 @@ if ( 'new' === $site ) {
 		$found = $service->find_by_label_or_id( $label );
 		if ( ! $found ) {
 			$found = $service->create( [ 'label' => $label, 'type' => $type, 'value' => $value ] )['variable'];
-		} elseif ( $found['type'] !== $type || $found['value'] !== $value ) {
-			$service->update( $found['id'], [ 'type' => $type, 'value' => $value ] );
+		} elseif ( $found['type'] !== $type ) {
+			WP_CLI::error( "Global variable $label: it is a {$found['type']}, but the test content needs a $type. Elementor can't change a variable's type. Rename or delete it in Elementor's Variables Manager, then run setup.sh again." );
+		} elseif ( $found['value'] !== $value ) {
+			$service->update( $found['id'], [ 'value' => $value ] );
 		}
 		$variables[ $label ] = $found['id'];
 	}
