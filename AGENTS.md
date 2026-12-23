@@ -12,7 +12,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `format/` | Versioned JSON Schema for the export package | MIT |
 | `converter/` | Command-line converter (TypeScript) | MIT |
 | `components/` | React components copied into generated apps | MIT |
-| `dev/test-sites/` | Docker Compose setup for two local WordPress + Elementor test sites (exists) | MIT |
+| `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites (exists) | MIT |
 
 ## Commands
 
@@ -29,7 +29,7 @@ composer lint                # PHPCS: WordPress standard, plus PHP 7.4 compatibi
 composer test                # PHPUnit
 
 # Local test sites (needs Docker), from dev/test-sites/. See its README.md.
-./setup.sh                   # start both sites and install WordPress and Elementor
+./setup.sh                   # start both sites, install WordPress and Elementor, create test content
 ```
 
 Before saying a change is done, run the tests, type check and lint for each part you touched, and report the real results.

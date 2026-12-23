@@ -9,12 +9,33 @@ Two WordPress sites with Elementor, run with Docker Compose, for developing and 
 
 Both use the Hello Elementor theme (3.5.2) and share one MariaDB 11.8 server, with a separate database for each site. Automatic updates are off, so the versions stay pinned.
 
+## Test content
+
+`setup.sh` creates the same made-up content each time (a fictional bakery), from `scripts/content/create-content.php`:
+
+| Page | Sites | What it covers |
+| --- | --- | --- |
+| Our story (`/`, front page) | both | Older format: sections, columns, an inner section, heading, text, image, button, classic tabs |
+| Our menu (`/our-menu/`) | both | Older format: containers, inner containers, icon list, nested tabs, image caption |
+| Visit us (`/visit-us/`) | new | Newer format: Elementor 4 flexbox, div block, heading, paragraph, button, image, divider, local styles, global variables |
+| Catering (`/catering/`) | new | Both formats on one page, including an Elementor 4 paragraph inside an older-format container |
+| Seasonal specials | both | Draft page |
+
+Also: global colors and fonts in the Elementor kit (used by older-format widgets through `__globals__`), three Elementor 4 global variables on the new site, three placeholder images, four posts with fixed dates (one a draft) in two categories, and a header menu with pages, a category and a custom link.
+
+Pages are saved through Elementor's own `Document::save()`, which validates each element. The script then compares the saved `_elementor_data` with what it sent and stops with an error if Elementor dropped any element, style or style property. Element IDs come from the page slug, so reruns save identical data. Global variable IDs are random, because Elementor makes them.
+
+Things the content shows about the data:
+
+- `_elementor_version` on a page is the Elementor version that last saved it, not the format of its elements. On the new site, older-format pages also say `4.4.4`. Detect the format per element: Elementor 4 elements have typed settings (`{"$$type": ..., "value": ...}`), a `styles` field and a `version` field.
+- Elementor 4 has no `background-color` style property. It uses `background` with a `color` inside, and silently drops properties it doesn't know.
+
 ## Use
 
 Needs Docker with Compose. Run from this folder:
 
 ```bash
-./setup.sh                 # start both sites and install everything (safe to rerun)
+./setup.sh                 # start both sites, install everything, create content (safe to rerun)
 docker compose stop        # stop, keeping all data
 docker compose start       # start again
 docker compose down -v     # delete the sites and all their data
