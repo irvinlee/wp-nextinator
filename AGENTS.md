@@ -49,7 +49,7 @@ Before saying a change is done, run the tests, type check and lint for each part
 
 ## QA agent
 
-`@agent-qa` checks behavior in a real browser and reports pass or fail. Give it a Jira ticket (`@agent-qa WPN-7`) or a description (`@agent-qa check that the tabs on /our-menu/ switch`). It needs Docker, and the Atlassian connector for tickets. Playwright runs in a container, so there is nothing else to install. Screenshots go to `qa-results/`, which git ignores.
+`@agent-qa` checks behavior in a real browser and reports pass or fail. Give it a Jira ticket (`@agent-qa WPN-7`) or a description (`@agent-qa check that the tabs on /our-menu/ switch`). It needs Docker. It reads tickets through Jira's REST API when `JIRA_EMAIL` and `JIRA_API_TOKEN` are set, and through the Atlassian connector otherwise. Playwright runs in a container, so there is nothing else to install. Screenshots go to `qa-results/`, which git ignores.
 
 ## WordPress review agent
 
@@ -74,6 +74,13 @@ Before saying a change is done, run the tests, type check and lint for each part
 ## Next.js engineer agent
 
 `@agent-next-engineer` builds and fixes the generated app, its React components and its Payload setup, then checks them in a production build. Give it a feature, a bug or findings from `@agent-next-reviewer`. It follows the same standards as the reviewer, so change those in `.claude/agents/next-reviewer.md`. It edits files but doesn't commit, push or deploy. Use `@agent-qa` afterwards to check looks and interaction in a browser.
+
+## External services
+
+Prefer a service's REST API over its MCP server or connector whenever the API is available, meaning the service has one that covers the task and any credentials it needs are already set up. Official command-line tools that call the API, such as `gh`, count as the API.
+
+- Use MCP only when the API isn't available, and say so when you do. Playwright, for example, has no REST API, so the QA agent uses its MCP server.
+- Read credentials from environment variables. Never print them or commit them.
 
 ## Supported versions
 
