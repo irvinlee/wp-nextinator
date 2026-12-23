@@ -2,7 +2,7 @@
 
 Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one package, and a Node.js command converts that package into a Next.js and Payload project.
 
-**Status: planning.** Only `dev/test-sites/` and `dev/qa/` exist so far. The rest of the layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
+**Status: planning.** Only `dev/` exists so far. The rest of the layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
 
 ## Layout
 
@@ -14,6 +14,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `components/` | React components copied into generated apps | MIT |
 | `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites (exists) | MIT |
 | `dev/qa/` | Playwright browser launcher for the QA agent in `.claude/agents/qa.md` (exists) | MIT |
+| `dev/node.sh` | Runs a command with Node.js 24 in Docker, for computers without it (exists) | MIT |
 
 ## Commands
 
@@ -31,9 +32,20 @@ composer test                # PHPUnit
 
 # Local test sites (needs Docker), from dev/test-sites/. See its README.md.
 ./setup.sh                   # start both sites, install WordPress and Elementor, create test content
+
+# Without Node.js 24 installed (needs Docker)
+dev/node.sh pnpm test        # works with any command, in the current folder
 ```
 
 Before saying a change is done, run the tests, type check and lint for each part you touched, and report the real results.
+
+## Worktrees
+
+`claude --worktree <name>` starts a session in its own copy of the repository, so parallel work doesn't collide. Copies go in `.claude/worktrees/<name>/`, which git ignores, on a new branch named `worktree-<name>`.
+
+- New worktrees start from `origin/main`, so uncommitted and unpushed work isn't in them.
+- Claude Code copies the ignored files listed in `.worktreeinclude`. A plain `git worktree add` doesn't.
+- All worktrees share one pair of test sites. Running `setup.sh` in a worktree switches those sites to that worktree's scripts and content. For a separate pair, run `COMPOSE_PROJECT_NAME=wpn-<name> OLD_PORT=8083 NEW_PORT=8084 ./setup.sh`, and use the same variables with every later `docker compose` command. Delete the pair with `docker compose down -v` before removing the worktree.
 
 ## QA agent
 
@@ -46,6 +58,22 @@ Before saying a change is done, run the tests, type check and lint for each part
 ## WordPress engineer agent
 
 `@agent-wp-engineer` writes and fixes PHP and WordPress code, then tests it on the local test sites. Give it a feature, a bug or findings from `@agent-wp-reviewer`. It follows the same standards as the reviewer, so change those in `.claude/agents/wp-reviewer.md`. It edits files and can rerun `setup.sh`, but doesn't commit or push.
+
+## Node.js review agent
+
+`@agent-node-reviewer` reviews Node.js and TypeScript changes in `converter/` and `format/` for unsafe input, lost content, repeatable output, command-line behavior and npm packaging. It takes the same targets as `@agent-wp-reviewer`, reports findings and never edits code.
+
+## Node.js engineer agent
+
+`@agent-node-engineer` builds and fixes the command-line converter and other Node.js code, then runs it to prove it works. Give it a feature, a bug or findings from `@agent-node-reviewer`. It follows the same standards as the reviewer, so change those in `.claude/agents/node-reviewer.md`. It edits files but doesn't commit, push or publish.
+
+## Next.js review agent
+
+`@agent-next-reviewer` reviews the generated app: `components/`, app templates, Next.js and Payload setup, and prototypes. It covers private content, caching, old URLs, SEO, accessibility, visual fidelity and speed. It takes the same targets as `@agent-wp-reviewer`, reports findings and never edits code.
+
+## Next.js engineer agent
+
+`@agent-next-engineer` builds and fixes the generated app, its React components and its Payload setup, then checks them in a production build. Give it a feature, a bug or findings from `@agent-next-reviewer`. It follows the same standards as the reviewer, so change those in `.claude/agents/next-reviewer.md`. It edits files but doesn't commit, push or deploy. Use `@agent-qa` afterwards to check looks and interaction in a browser.
 
 ## Supported versions
 

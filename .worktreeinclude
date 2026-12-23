@@ -1,0 +1,5 @@
+# Files git ignores that Claude Code copies into each new worktree.
+# Same patterns as .gitignore. Never add site-exports/ here.
+CLAUDE.local.md
+.claude/settings.local.json
+dev/test-sites/.env
