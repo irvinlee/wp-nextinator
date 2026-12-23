@@ -233,9 +233,11 @@ $page_atomic = static function ( string $seed ) use ( $img_loaf, $variables ): a
 							'padding'          => a_size( 16 ),
 						] ),
 					],
-					[ 'gap' => a_size( 16 ) ]
+					// Equal halves of the row, at any width. min-width 0 lets the
+					// image shrink below its natural width.
+					[ 'gap' => a_size( 16 ), 'flex' => a_flex( 1, 1, 0 ), 'min-width' => a_size( 0 ) ]
 				),
-				a_element( 'e-image', [ 'image' => a_image( $img_loaf ) ] ),
+				a_element( 'e-image', [ 'image' => a_image( $img_loaf ) ], [], [ 'flex' => a_flex( 1, 1, 0 ), 'min-width' => a_size( 0 ) ] ),
 			],
 			[
 				'flex-direction'   => a_string( 'row' ),

@@ -87,12 +87,41 @@ function a_text( string $value ): array {
 	return [ '$$type' => 'escaped-html', 'value' => $value ];
 }
 
-function a_size( float $size, string $unit = 'px' ): array {
-	return [ '$$type' => 'size', 'value' => [ 'size' => $size, 'unit' => $unit ] ];
+/**
+ * Whole numbers stay integers: Elementor's size check accepts a zero size
+ * only as the integer 0, not 0.0.
+ *
+ * @param int|float $n
+ * @return int|float
+ */
+function a_number_value( $n ) {
+	return (float) (int) $n === (float) $n ? (int) $n : (float) $n;
+}
+
+/** @param int|float $size */
+function a_size( $size, string $unit = 'px' ): array {
+	return [ '$$type' => 'size', 'value' => [ 'size' => a_number_value( $size ), 'unit' => $unit ] ];
 }
 
 function a_color( string $hex ): array {
 	return [ '$$type' => 'color', 'value' => $hex ];
+}
+
+/** Flex item sizing: grow, shrink and basis. */
+/**
+ * @param int|float $grow
+ * @param int|float $shrink
+ * @param int|float $basis
+ */
+function a_flex( $grow, $shrink, $basis, string $unit = 'px' ): array {
+	return [
+		'$$type' => 'flex',
+		'value'  => [
+			'flexGrow'   => [ '$$type' => 'number', 'value' => a_number_value( $grow ) ],
+			'flexShrink' => [ '$$type' => 'number', 'value' => a_number_value( $shrink ) ],
+			'flexBasis'  => a_size( $basis, $unit ),
+		],
+	];
 }
 
 /** Background with a color, plain (a_color) or a global variable. */
