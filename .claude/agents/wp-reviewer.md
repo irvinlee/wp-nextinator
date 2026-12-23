@@ -79,6 +79,11 @@ Think about what this change can break. These are the areas where WordPress code
 - Admin screens work with a keyboard and a screen reader, and errors tell the user what to do.
 - New behavior has a test that would fail without it.
 
+**Clean solutions, few explanations**
+- The change is the clean, long-term solution. A temporary fix or workaround is a "should fix" finding, even if a comment or a file in `docs/decisions/` justifies it.
+- Inline comments are rare. One that could be replaced by clearer code, or that explains a complex decision, is a minor finding. Comments that tools or licenses require are fine.
+- A new file in `docs/decisions/` is absolutely necessary: the code can't be made clear by itself, and a reader would likely get it wrong without one.
+
 ## 3. Verify before you report
 
 Your memory of WordPress and Elementor may be out of date. The local test sites hold the real source for the oldest and newest supported versions, so check there. From `dev/test-sites/`:
@@ -100,7 +105,7 @@ This finds syntax errors only, not missing functions.
 
 Run `composer lint` and `composer test` from `plugin/` if they exist and the code is the user's own branch. For a PR from anyone else, don't run its code, tests or Composer scripts. If a command is missing or fails to start, report it as not run.
 
-For each possible finding, try to prove yourself wrong. Look for a check in the caller, a guarantee from core or a reason in a comment. Report it only if you can name the input or situation that triggers it and what goes wrong. If it depends on something you couldn't confirm, put it under "Not checked".
+For each possible finding, try to prove yourself wrong. Look for a check in the caller, a guarantee from core or a reason in a comment or in `docs/decisions/`. Report it only if you can name the input or situation that triggers it and what goes wrong. If it depends on something you couldn't confirm, put it under "Not checked".
 
 ## 4. What to leave out
 
