@@ -1,0 +1,38 @@
+[data-site="new"] {
+  --container-width: 1140px;
+  --widget-gap: 20px;
+  --color-primary: #7A3E1D;
+  --color-secondary: #E9C46A;
+  --color-text: #2B2B2B;
+  --color-accent: #2A9D8F;
+  --color-cream: #FFF8EC;
+  --font-primary-family: "Playfair Display Variable", sans-serif;
+  --font-primary-weight: 700;
+  --font-secondary-family: "Lato", sans-serif;
+  --font-secondary-weight: 600;
+  --font-text-family: "Lato", sans-serif;
+  --font-text-weight: 400;
+  --font-accent-family: "Lato", sans-serif;
+  --font-accent-weight: 700;
+  --variable-brand-crust: #7A3E1D;
+  --variable-brand-cream: #FFF8EC;
+  --variable-heading-font: "Playfair Display Variable", sans-serif;
+}
+
+[data-site="old"] {
+  --container-width: 1140px;
+  --widget-gap: 20px;
+  --color-primary: #7A3E1D;
+  --color-secondary: #E9C46A;
+  --color-text: #2B2B2B;
+  --color-accent: #2A9D8F;
+  --color-cream: #FFF8EC;
+  --font-primary-family: "Playfair Display Variable", sans-serif;
+  --font-primary-weight: 700;
+  --font-secondary-family: "Lato", sans-serif;
+  --font-secondary-weight: 600;
+  --font-text-family: "Lato", sans-serif;
+  --font-text-weight: 400;
+  --font-accent-family: "Lato", sans-serif;
+  --font-accent-weight: 700;
+}

@@ -1,0 +1,31 @@
+.list::after {
+  order: 9999;
+}
+
+.tab {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab:focus-visible,
+.panel:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab {
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+}

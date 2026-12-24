@@ -2,7 +2,7 @@
 
 Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one package, and a Node.js command converts that package into a Next.js and Payload project.
 
-**Status: planning.** Only `dev/` and `docs/` exist so far. The rest of the layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
+**Status: planning.** Only `dev/`, `docs/` and `prototype/` exist so far. The rest of the layout and commands below are targets. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
 
 ## Layout
 
@@ -12,6 +12,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `format/` | Versioned JSON Schema for the export package | MIT |
 | `converter/` | Command-line converter (TypeScript) | MIT |
 | `components/` | React components copied into generated apps | MIT |
+| `prototype/` | Throwaway Next.js test of how closely converted Elementor pages match the originals, separate from `converter/` (exists) | MIT |
 | `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites, and their saved Elementor data in `elementor-data/` (exists) | MIT |
 | `dev/qa/` | Playwright browser launcher for the QA agent in `.claude/agents/qa.md` (exists) | MIT |
 | `dev/node.sh` | Runs a command with Node.js 24 in Docker, for computers without it (exists) | MIT |

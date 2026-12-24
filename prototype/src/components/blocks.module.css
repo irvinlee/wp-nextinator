@@ -1,0 +1,44 @@
+.heading > a,
+p.text > a {
+  color: inherit;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+}
+
+.figure {
+  margin: 0;
+}
+
+.caption {
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.button {
+  display: inline-block;
+  text-align: center;
+  color: var(--theme-link-color);
+}
+
+.line {
+  margin: 0;
+  border: 0;
+}
+
+.iconList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iconItem {
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  flex: none;
+}
