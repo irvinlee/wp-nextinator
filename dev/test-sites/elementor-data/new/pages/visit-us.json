@@ -1,0 +1,459 @@
+{
+    "id": 17,
+    "slug": "visit-us",
+    "title": "Visit us",
+    "status": "publish",
+    "is_front_page": false,
+    "elements": [
+        {
+            "id": "fdf58cf",
+            "elType": "e-flexbox",
+            "settings": {
+                "classes": {
+                    "$$type": "classes",
+                    "value": [
+                        "e-fdf58cf-2c93d10"
+                    ]
+                },
+                "tag": {
+                    "$$type": "string",
+                    "value": "section"
+                }
+            },
+            "elements": [
+                {
+                    "id": "e0c598f",
+                    "elType": "e-div-block",
+                    "settings": {
+                        "classes": {
+                            "$$type": "classes",
+                            "value": [
+                                "e-e0c598f-7fa0373"
+                            ]
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "e2fe3c2",
+                            "elType": "widget",
+                            "settings": {
+                                "classes": {
+                                    "$$type": "classes",
+                                    "value": [
+                                        "e-e2fe3c2-6eebddb"
+                                    ]
+                                },
+                                "tag": {
+                                    "$$type": "string",
+                                    "value": "h1"
+                                },
+                                "title": {
+                                    "$$type": "escaped-html",
+                                    "value": "Visit the bakery"
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "e-heading",
+                            "styles": {
+                                "e-e2fe3c2-6eebddb": {
+                                    "id": "e-e2fe3c2-6eebddb",
+                                    "label": "local",
+                                    "type": "class",
+                                    "variants": [
+                                        {
+                                            "meta": {
+                                                "breakpoint": "desktop",
+                                                "state": null
+                                            },
+                                            "props": {
+                                                "font-family": {
+                                                    "$$type": "global-font-variable",
+                                                    "value": "e-gv-dacec00"
+                                                },
+                                                "font-size": {
+                                                    "$$type": "size",
+                                                    "value": {
+                                                        "size": 48,
+                                                        "unit": "px"
+                                                    }
+                                                },
+                                                "color": {
+                                                    "$$type": "global-color-variable",
+                                                    "value": "e-gv-f70dfb7"
+                                                }
+                                            },
+                                            "custom_css": null
+                                        }
+                                    ]
+                                }
+                            },
+                            "version": "0.0"
+                        },
+                        {
+                            "id": "c0d0790",
+                            "elType": "widget",
+                            "settings": {
+                                "paragraph": {
+                                    "$$type": "escaped-html",
+                                    "value": "Find us at the end of Juniper Lane, next to the <strong>green bench</strong>. This address is made up."
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "e-paragraph",
+                            "version": "0.0"
+                        },
+                        {
+                            "id": "757a8cf",
+                            "elType": "widget",
+                            "settings": {
+                                "classes": {
+                                    "$$type": "classes",
+                                    "value": [
+                                        "e-757a8cf-fe97481"
+                                    ]
+                                },
+                                "text": {
+                                    "$$type": "escaped-html",
+                                    "value": "Get directions"
+                                },
+                                "link": {
+                                    "$$type": "link",
+                                    "value": {
+                                        "destination": {
+                                            "$$type": "url",
+                                            "value": "https://example.com/map"
+                                        }
+                                    }
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "e-button",
+                            "styles": {
+                                "e-757a8cf-fe97481": {
+                                    "id": "e-757a8cf-fe97481",
+                                    "label": "local",
+                                    "type": "class",
+                                    "variants": [
+                                        {
+                                            "meta": {
+                                                "breakpoint": "desktop",
+                                                "state": null
+                                            },
+                                            "props": {
+                                                "color": {
+                                                    "$$type": "color",
+                                                    "value": "#FFFFFF"
+                                                },
+                                                "padding": {
+                                                    "$$type": "size",
+                                                    "value": {
+                                                        "size": 16,
+                                                        "unit": "px"
+                                                    }
+                                                },
+                                                "background": {
+                                                    "$$type": "background",
+                                                    "value": {
+                                                        "color": {
+                                                            "$$type": "color",
+                                                            "value": "#2A9D8F"
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "custom_css": null
+                                        }
+                                    ]
+                                }
+                            },
+                            "version": "0.0"
+                        }
+                    ],
+                    "isInner": false,
+                    "styles": {
+                        "e-e0c598f-7fa0373": {
+                            "id": "e-e0c598f-7fa0373",
+                            "label": "local",
+                            "type": "class",
+                            "variants": [
+                                {
+                                    "meta": {
+                                        "breakpoint": "desktop",
+                                        "state": null
+                                    },
+                                    "props": {
+                                        "min-width": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 0,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "gap": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 16,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "flex": {
+                                            "$$type": "flex",
+                                            "value": {
+                                                "flexGrow": {
+                                                    "$$type": "number",
+                                                    "value": 1
+                                                },
+                                                "flexShrink": {
+                                                    "$$type": "number",
+                                                    "value": 1
+                                                },
+                                                "flexBasis": {
+                                                    "$$type": "size",
+                                                    "value": {
+                                                        "size": 0,
+                                                        "unit": "px"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "custom_css": null
+                                }
+                            ]
+                        }
+                    },
+                    "version": "0.0"
+                },
+                {
+                    "id": "a1560c7",
+                    "elType": "widget",
+                    "settings": {
+                        "classes": {
+                            "$$type": "classes",
+                            "value": [
+                                "e-a1560c7-9b5d53c"
+                            ]
+                        },
+                        "image": {
+                            "$$type": "image",
+                            "value": {
+                                "src": {
+                                    "$$type": "image-src",
+                                    "value": {
+                                        "id": {
+                                            "$$type": "image-attachment-id",
+                                            "value": 6
+                                        }
+                                    }
+                                },
+                                "size": {
+                                    "$$type": "string",
+                                    "value": "large"
+                                }
+                            }
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "e-image",
+                    "styles": {
+                        "e-a1560c7-9b5d53c": {
+                            "id": "e-a1560c7-9b5d53c",
+                            "label": "local",
+                            "type": "class",
+                            "variants": [
+                                {
+                                    "meta": {
+                                        "breakpoint": "desktop",
+                                        "state": null
+                                    },
+                                    "props": {
+                                        "min-width": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 0,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "flex": {
+                                            "$$type": "flex",
+                                            "value": {
+                                                "flexGrow": {
+                                                    "$$type": "number",
+                                                    "value": 1
+                                                },
+                                                "flexShrink": {
+                                                    "$$type": "number",
+                                                    "value": 1
+                                                },
+                                                "flexBasis": {
+                                                    "$$type": "size",
+                                                    "value": {
+                                                        "size": 0,
+                                                        "unit": "px"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "custom_css": null
+                                }
+                            ]
+                        }
+                    },
+                    "version": "0.0"
+                }
+            ],
+            "isInner": false,
+            "styles": {
+                "e-fdf58cf-2c93d10": {
+                    "id": "e-fdf58cf-2c93d10",
+                    "label": "local",
+                    "type": "class",
+                    "variants": [
+                        {
+                            "meta": {
+                                "breakpoint": "desktop",
+                                "state": null
+                            },
+                            "props": {
+                                "padding": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 60,
+                                        "unit": "px"
+                                    }
+                                },
+                                "background": {
+                                    "$$type": "background",
+                                    "value": {
+                                        "color": {
+                                            "$$type": "global-color-variable",
+                                            "value": "e-gv-f7a7d03"
+                                        }
+                                    }
+                                },
+                                "flex-direction": {
+                                    "$$type": "string",
+                                    "value": "row"
+                                },
+                                "gap": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 40,
+                                        "unit": "px"
+                                    }
+                                }
+                            },
+                            "custom_css": null
+                        }
+                    ]
+                }
+            },
+            "version": "0.0"
+        },
+        {
+            "id": "f3c9af9",
+            "elType": "e-flexbox",
+            "settings": {
+                "classes": {
+                    "$$type": "classes",
+                    "value": [
+                        "e-f3c9af9-123d351"
+                    ]
+                }
+            },
+            "elements": [
+                {
+                    "id": "72771a6",
+                    "elType": "widget",
+                    "settings": {
+                        "tag": {
+                            "$$type": "string",
+                            "value": "h2"
+                        },
+                        "title": {
+                            "$$type": "escaped-html",
+                            "value": "Opening hours"
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "e-heading",
+                    "version": "0.0"
+                },
+                {
+                    "id": "88ee24a",
+                    "elType": "widget",
+                    "settings": {
+                        "paragraph": {
+                            "$$type": "escaped-html",
+                            "value": "Tuesday to Sunday, 7am to 3pm. Closed on Mondays."
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "e-paragraph",
+                    "version": "0.0"
+                },
+                {
+                    "id": "5cbda8f",
+                    "elType": "widget",
+                    "elements": [],
+                    "widgetType": "e-divider",
+                    "version": "0.0"
+                },
+                {
+                    "id": "4ef242f",
+                    "elType": "widget",
+                    "settings": {
+                        "paragraph": {
+                            "$$type": "escaped-html",
+                            "value": "Call ahead for large orders."
+                        },
+                        "link": {
+                            "$$type": "link",
+                            "value": {
+                                "destination": {
+                                    "$$type": "url",
+                                    "value": "/our-menu/"
+                                }
+                            }
+                        }
+                    },
+                    "elements": [],
+                    "widgetType": "e-paragraph",
+                    "version": "0.0"
+                }
+            ],
+            "isInner": false,
+            "styles": {
+                "e-f3c9af9-123d351": {
+                    "id": "e-f3c9af9-123d351",
+                    "label": "local",
+                    "type": "class",
+                    "variants": [
+                        {
+                            "meta": {
+                                "breakpoint": "desktop",
+                                "state": null
+                            },
+                            "props": {
+                                "padding": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 40,
+                                        "unit": "px"
+                                    }
+                                },
+                                "flex-direction": {
+                                    "$$type": "string",
+                                    "value": "column"
+                                }
+                            },
+                            "custom_css": null
+                        }
+                    ]
+                }
+            },
+            "version": "0.0"
+        }
+    ]
+}

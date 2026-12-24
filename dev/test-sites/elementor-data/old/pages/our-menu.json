@@ -1,0 +1,273 @@
+{
+    "id": 13,
+    "slug": "our-menu",
+    "title": "Our menu",
+    "status": "publish",
+    "is_front_page": false,
+    "elements": [
+        {
+            "id": "f6caccf",
+            "elType": "container",
+            "settings": {
+                "flex_direction": "row",
+                "padding": {
+                    "unit": "px",
+                    "top": "60",
+                    "right": "20",
+                    "bottom": "60",
+                    "left": "20",
+                    "isLinked": false
+                },
+                "background_background": "classic",
+                "__globals__": {
+                    "background_color": "globals/colors?id=cream"
+                }
+            },
+            "elements": [
+                {
+                    "id": "90381b8",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "flex_direction": "column"
+                    },
+                    "elements": [
+                        {
+                            "id": "266b853",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Our menu",
+                                "header_size": "h1",
+                                "__globals__": {
+                                    "title_color": "globals/colors?id=primary",
+                                    "typography_typography": "globals/typography?id=primary"
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "a7bbd95",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Baked fresh each morning. When it's gone, it's gone.</p>"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "4235640",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "_id": "2ceb218",
+                                        "text": "Country sourdough",
+                                        "selected_icon": {
+                                            "value": "fas fa-check",
+                                            "library": "fa-solid"
+                                        }
+                                    },
+                                    {
+                                        "_id": "9cfd6dc",
+                                        "text": "Seeded rye",
+                                        "selected_icon": {
+                                            "value": "fas fa-check",
+                                            "library": "fa-solid"
+                                        }
+                                    },
+                                    {
+                                        "_id": "752c4a9",
+                                        "text": "Cardamom buns",
+                                        "selected_icon": {
+                                            "value": "fas fa-check",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/cardamom-buns-are-back/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        }
+                                    }
+                                ]
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        },
+                        {
+                            "id": "4278227",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "Order ahead",
+                                "link": {
+                                    "url": "https://example.com/order",
+                                    "is_external": "on",
+                                    "nofollow": ""
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": true
+                },
+                {
+                    "id": "bd336b3",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full"
+                    },
+                    "elements": [
+                        {
+                            "id": "902d676",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 7,
+                                    "url": "http://localhost:8081/wp-content/uploads/2026/01/wpn-sample-counter.png",
+                                    "alt": "The shop counter with pastries",
+                                    "source": "library"
+                                },
+                                "image_size": "large",
+                                "caption_source": "custom",
+                                "caption": "The counter at opening time"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": true
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "85ea37c",
+            "elType": "container",
+            "settings": {
+                "flex_direction": "column",
+                "padding": {
+                    "unit": "px",
+                    "top": "60",
+                    "right": "20",
+                    "bottom": "60",
+                    "left": "20",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "8f916bc",
+                    "elType": "widget",
+                    "settings": {
+                        "title": "What we bake each day",
+                        "header_size": "h2",
+                        "align": "center"
+                    },
+                    "elements": [],
+                    "widgetType": "heading"
+                },
+                {
+                    "id": "0a6bd40",
+                    "elType": "widget",
+                    "widgetType": "nested-tabs",
+                    "settings": {
+                        "tabs": [
+                            {
+                                "_id": "b3a4332",
+                                "tab_title": "Breads"
+                            },
+                            {
+                                "_id": "edb09de",
+                                "tab_title": "Pastries"
+                            },
+                            {
+                                "_id": "1c1c639",
+                                "tab_title": "Drinks"
+                            }
+                        ]
+                    },
+                    "elements": [
+                        {
+                            "id": "cd318d1",
+                            "elType": "container",
+                            "settings": {
+                                "_title": "Breads",
+                                "content_width": "full"
+                            },
+                            "elements": [
+                                {
+                                    "id": "6a5b6a7",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Sourdough, rye, focaccia and a weekend brioche.</p>"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": true
+                        },
+                        {
+                            "id": "864adda",
+                            "elType": "container",
+                            "settings": {
+                                "_title": "Pastries",
+                                "content_width": "full"
+                            },
+                            "elements": [
+                                {
+                                    "id": "05f9093",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Croissants, cardamom buns and a seasonal fruit tart.</p>"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": true
+                        },
+                        {
+                            "id": "f72d760",
+                            "elType": "container",
+                            "settings": {
+                                "_title": "Drinks",
+                                "content_width": "full"
+                            },
+                            "elements": [
+                                {
+                                    "id": "ef5c674",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Filter coffee, black tea and fresh lemonade.</p>"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": true
+                        }
+                    ]
+                },
+                {
+                    "id": "35c17b5",
+                    "elType": "widget",
+                    "settings": {
+                        "image": {
+                            "id": 8,
+                            "url": "http://localhost:8081/wp-content/uploads/2026/01/wpn-sample-oven.png",
+                            "alt": "Loaves going into a stone oven",
+                            "source": "library"
+                        },
+                        "image_size": "medium_large",
+                        "align": "center"
+                    },
+                    "elements": [],
+                    "widgetType": "image"
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

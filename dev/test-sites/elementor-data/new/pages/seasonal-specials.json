@@ -1,0 +1,36 @@
+{
+    "id": 25,
+    "slug": "seasonal-specials",
+    "title": "Seasonal specials",
+    "status": "draft",
+    "is_front_page": false,
+    "elements": [
+        {
+            "id": "21272f9",
+            "elType": "container",
+            "settings": [],
+            "elements": [
+                {
+                    "id": "30fc92c",
+                    "elType": "widget",
+                    "settings": {
+                        "title": "Seasonal specials",
+                        "header_size": "h1"
+                    },
+                    "elements": [],
+                    "widgetType": "heading"
+                },
+                {
+                    "id": "d68feb1",
+                    "elType": "widget",
+                    "settings": {
+                        "editor": "<p>Not ready yet. This page is a draft.</p>"
+                    },
+                    "elements": [],
+                    "widgetType": "text-editor"
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

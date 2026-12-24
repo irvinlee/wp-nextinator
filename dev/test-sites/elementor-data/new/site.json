@@ -1,0 +1,183 @@
+{
+    "kit_settings": {
+        "system_colors": [
+            {
+                "_id": "primary",
+                "title": "Primary",
+                "color": "#7A3E1D"
+            },
+            {
+                "_id": "secondary",
+                "title": "Secondary",
+                "color": "#E9C46A"
+            },
+            {
+                "_id": "text",
+                "title": "Text",
+                "color": "#2B2B2B"
+            },
+            {
+                "_id": "accent",
+                "title": "Accent",
+                "color": "#2A9D8F"
+            }
+        ],
+        "custom_colors": [
+            {
+                "_id": "cream",
+                "title": "Cream",
+                "color": "#FFF8EC"
+            }
+        ],
+        "system_typography": [
+            {
+                "_id": "primary",
+                "title": "Primary",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_weight": "700"
+            },
+            {
+                "_id": "secondary",
+                "title": "Secondary",
+                "typography_typography": "custom",
+                "typography_font_family": "Lato",
+                "typography_font_weight": "600"
+            },
+            {
+                "_id": "text",
+                "title": "Text",
+                "typography_typography": "custom",
+                "typography_font_family": "Lato",
+                "typography_font_weight": "400"
+            },
+            {
+                "_id": "accent",
+                "title": "Accent",
+                "typography_typography": "custom",
+                "typography_font_family": "Lato",
+                "typography_font_weight": "700"
+            }
+        ],
+        "viewport_md": 768,
+        "viewport_lg": 1025
+    },
+    "global_variables": {
+        "e-gv-f70dfb7": {
+            "label": "brand-crust",
+            "type": "global-color-variable",
+            "value": {
+                "$$type": "color",
+                "value": "#7A3E1D"
+            },
+            "order": 1
+        },
+        "e-gv-f7a7d03": {
+            "label": "brand-cream",
+            "type": "global-color-variable",
+            "value": {
+                "$$type": "color",
+                "value": "#FFF8EC"
+            },
+            "order": 2
+        },
+        "e-gv-dacec00": {
+            "label": "heading-font",
+            "type": "global-font-variable",
+            "value": {
+                "$$type": "string",
+                "value": "Playfair Display"
+            },
+            "order": 3
+        }
+    },
+    "images": [
+        {
+            "id": 6,
+            "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-loaf.png",
+            "alt": "A round sourdough loaf on a board",
+            "width": 1200,
+            "height": 800,
+            "sizes": {
+                "medium": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-loaf-300x200.png",
+                    "width": 300,
+                    "height": 200
+                },
+                "large": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-loaf-1024x683.png",
+                    "width": 1024,
+                    "height": 683
+                },
+                "thumbnail": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-loaf-150x150.png",
+                    "width": 150,
+                    "height": 150
+                },
+                "medium_large": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-loaf-768x512.png",
+                    "width": 768,
+                    "height": 512
+                }
+            }
+        },
+        {
+            "id": 7,
+            "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-counter.png",
+            "alt": "The shop counter with pastries",
+            "width": 1200,
+            "height": 800,
+            "sizes": {
+                "medium": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-counter-300x200.png",
+                    "width": 300,
+                    "height": 200
+                },
+                "large": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-counter-1024x683.png",
+                    "width": 1024,
+                    "height": 683
+                },
+                "thumbnail": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-counter-150x150.png",
+                    "width": 150,
+                    "height": 150
+                },
+                "medium_large": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-counter-768x512.png",
+                    "width": 768,
+                    "height": 512
+                }
+            }
+        },
+        {
+            "id": 8,
+            "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-oven.png",
+            "alt": "Loaves going into a stone oven",
+            "width": 1200,
+            "height": 800,
+            "sizes": {
+                "medium": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-oven-300x200.png",
+                    "width": 300,
+                    "height": 200
+                },
+                "large": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-oven-1024x683.png",
+                    "width": 1024,
+                    "height": 683
+                },
+                "thumbnail": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-oven-150x150.png",
+                    "width": 150,
+                    "height": 150
+                },
+                "medium_large": {
+                    "url": "http://localhost:8082/wp-content/uploads/2026/01/wpn-sample-oven-768x512.png",
+                    "width": 768,
+                    "height": 512
+                }
+            }
+        }
+    ]
+}
