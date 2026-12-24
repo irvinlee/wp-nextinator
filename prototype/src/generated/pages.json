@@ -1,0 +1,2898 @@
+[
+  {
+    "site": "new",
+    "slug": "catering",
+    "path": "/new/catering/",
+    "title": "Catering",
+    "breakpoints": {
+      "mobileMax": 767,
+      "tabletMax": 1024
+    },
+    "nodes": [
+      {
+        "id": "87f8984",
+        "type": "container",
+        "tag": "div",
+        "styles": {
+          "root": {
+            "base": {
+              "display": "flex",
+              "flex-direction": "column",
+              "min-width": "0",
+              "width": "100%",
+              "padding-right": "10px",
+              "padding-left": "10px"
+            }
+          },
+          "inner": {
+            "base": {
+              "flex-grow": "1",
+              "width": "100%",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto",
+              "display": "flex",
+              "flex-direction": "column",
+              "gap": "var(--widget-gap)",
+              "padding-top": "10px",
+              "padding-bottom": "10px"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "c2839b6",
+            "type": "heading",
+            "tag": "h1",
+            "html": "Catering",
+            "styles": {
+              "root": {
+                "base": {
+                  "margin": "0",
+                  "line-height": "1",
+                  "max-width": "100%",
+                  "font-family": "var(--font-primary-family)",
+                  "font-weight": "var(--font-primary-weight)",
+                  "color": "var(--color-primary)"
+                }
+              }
+            }
+          },
+          {
+            "id": "6a7e6a7",
+            "type": "text",
+            "tag": "div",
+            "html": "<p>This part uses the older format: a container with classic widgets.</p>",
+            "styles": {
+              "root": {
+                "base": {
+                  "max-width": "100%",
+                  "font-family": "var(--font-text-family)",
+                  "font-weight": "var(--font-text-weight)",
+                  "color": "var(--color-text)"
+                }
+              }
+            }
+          },
+          {
+            "id": "b7993d9",
+            "type": "text",
+            "tag": "p",
+            "html": "This Elementor 4 paragraph sits inside an older-format container.",
+            "styles": {
+              "root": {
+                "base": {
+                  "margin": "0"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "bb5c1ec",
+        "type": "container",
+        "tag": "section",
+        "styles": {
+          "root": {
+            "base": {
+              "padding": "60px",
+              "display": "flex",
+              "flex-direction": "row",
+              "background-color": "var(--variable-brand-cream)",
+              "gap": "40px"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "8c24a2c",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "padding": "10px",
+                  "display": "block",
+                  "min-width": "0",
+                  "gap": "16px",
+                  "flex": "1 1 0"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "089f9d9",
+                "type": "heading",
+                "tag": "h1",
+                "html": "Visit the bakery",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "font-family": "var(--variable-heading-font)",
+                      "font-size": "48px",
+                      "color": "var(--variable-brand-crust)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "cab0246",
+                "type": "text",
+                "tag": "p",
+                "html": "Find us at the end of Juniper Lane, next to the <strong>green bench</strong>. This address is made up.",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "ca64a9e",
+                "type": "button",
+                "html": "Get directions",
+                "link": {
+                  "href": "https://example.com/map",
+                  "isGeneratedPage": false,
+                  "newTab": false,
+                  "nofollow": false
+                },
+                "styles": {
+                  "button": {
+                    "base": {
+                      "padding": "16px",
+                      "border-radius": "2px",
+                      "background-color": "#2A9D8F",
+                      "line-height": "1.5",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "c8b2d68",
+            "type": "image",
+            "image": {
+              "src": "/images/new/wpn-sample-loaf-1024x683.png",
+              "width": 1024,
+              "height": 683
+            },
+            "alt": "A round sourdough loaf on a board",
+            "styles": {
+              "image": {
+                "base": {
+                  "display": "block",
+                  "min-width": "0",
+                  "flex": "1 1 0"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "7c57944",
+        "type": "container",
+        "tag": "section",
+        "styles": {
+          "root": {},
+          "inner": {
+            "base": {
+              "display": "flex",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "d51a1b3",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "100%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "cc7f10c",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>And this part is an older-format section, after the Elementor 4 part.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "site": "new",
+    "slug": "our-menu",
+    "path": "/new/our-menu/",
+    "title": "Our menu",
+    "breakpoints": {
+      "mobileMax": 767,
+      "tabletMax": 1024
+    },
+    "nodes": [
+      {
+        "id": "f6caccf",
+        "type": "container",
+        "tag": "div",
+        "styles": {
+          "root": {
+            "base": {
+              "display": "flex",
+              "flex-direction": "column",
+              "min-width": "0",
+              "width": "100%",
+              "background-color": "var(--color-cream)",
+              "padding-right": "20px",
+              "padding-left": "20px"
+            }
+          },
+          "inner": {
+            "base": {
+              "flex-grow": "1",
+              "width": "100%",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto",
+              "display": "flex",
+              "flex-direction": "row",
+              "gap": "var(--widget-gap)",
+              "padding-top": "60px",
+              "padding-bottom": "60px"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "90381b8",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "min-width": "0",
+                  "width": "100%",
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "var(--widget-gap)",
+                  "padding-top": "10px",
+                  "padding-right": "10px",
+                  "padding-bottom": "10px",
+                  "padding-left": "10px"
+                },
+                "mobile": {
+                  "flex-wrap": "wrap",
+                  "width": "100%"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "266b853",
+                "type": "heading",
+                "tag": "h1",
+                "html": "Our menu",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a7bbd95",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Baked fresh each morning. When it’s gone, it’s gone.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "4235640",
+                "type": "icon-list",
+                "items": [
+                  {
+                    "icon": "fas fa-check",
+                    "html": "Country sourdough"
+                  },
+                  {
+                    "icon": "fas fa-check",
+                    "html": "Seeded rye"
+                  },
+                  {
+                    "icon": "fas fa-check",
+                    "html": "Cardamom buns",
+                    "link": {
+                      "href": "/new/cardamom-buns-are-back/",
+                      "isGeneratedPage": false,
+                      "newTab": false,
+                      "nofollow": false
+                    }
+                  }
+                ],
+                "styles": {
+                  "root": {
+                    "base": {
+                      "max-width": "100%"
+                    }
+                  },
+                  "item": {},
+                  "icon": {
+                    "base": {
+                      "font-size": "14px",
+                      "margin-right": "0.25em",
+                      "color": "var(--color-primary)"
+                    }
+                  },
+                  "label": {
+                    "base": {
+                      "padding-left": "5px",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-secondary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "4278227",
+                "type": "button",
+                "html": "Order ahead",
+                "link": {
+                  "href": "https://example.com/order",
+                  "isGeneratedPage": false,
+                  "newTab": true,
+                  "nofollow": false
+                },
+                "styles": {
+                  "root": {
+                    "base": {
+                      "max-width": "100%"
+                    }
+                  },
+                  "button": {
+                    "base": {
+                      "font-size": "15px",
+                      "line-height": "1",
+                      "padding": "12px 24px",
+                      "border-radius": "3px",
+                      "color": "#fff",
+                      "font-family": "var(--font-accent-family)",
+                      "font-weight": "var(--font-accent-weight)",
+                      "background-color": "var(--color-accent)"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "bd336b3",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "min-width": "0",
+                  "width": "100%",
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "var(--widget-gap)",
+                  "padding-top": "10px",
+                  "padding-right": "10px",
+                  "padding-bottom": "10px",
+                  "padding-left": "10px"
+                },
+                "mobile": {
+                  "flex-wrap": "wrap",
+                  "width": "100%"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "902d676",
+                "type": "image",
+                "image": {
+                  "src": "/images/new/wpn-sample-counter-1024x683.png",
+                  "width": 1024,
+                  "height": 683
+                },
+                "alt": "The shop counter with pastries",
+                "caption": "The counter at opening time",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "text-align": "center",
+                      "max-width": "100%"
+                    }
+                  },
+                  "image": {
+                    "base": {
+                      "display": "inline-block",
+                      "vertical-align": "middle"
+                    }
+                  },
+                  "caption": {
+                    "base": {
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "85ea37c",
+        "type": "container",
+        "tag": "div",
+        "styles": {
+          "root": {
+            "base": {
+              "display": "flex",
+              "flex-direction": "column",
+              "min-width": "0",
+              "width": "100%",
+              "padding-right": "20px",
+              "padding-left": "20px"
+            }
+          },
+          "inner": {
+            "base": {
+              "flex-grow": "1",
+              "width": "100%",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto",
+              "display": "flex",
+              "flex-direction": "column",
+              "gap": "var(--widget-gap)",
+              "padding-top": "60px",
+              "padding-bottom": "60px"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "8f916bc",
+            "type": "heading",
+            "tag": "h2",
+            "html": "What we bake each day",
+            "styles": {
+              "root": {
+                "base": {
+                  "margin": "0",
+                  "line-height": "1",
+                  "max-width": "100%",
+                  "font-family": "var(--font-primary-family)",
+                  "font-weight": "var(--font-primary-weight)",
+                  "color": "var(--color-primary)",
+                  "text-align": "center"
+                }
+              }
+            }
+          },
+          {
+            "id": "0a6bd40",
+            "type": "tabs",
+            "items": [
+              {
+                "label": "Breads",
+                "children": [
+                  {
+                    "id": "cd318d1",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "min-width": "0",
+                          "width": "100%",
+                          "display": "flex",
+                          "flex-direction": "column",
+                          "gap": "var(--widget-gap)",
+                          "padding-top": "10px",
+                          "padding-right": "10px",
+                          "padding-bottom": "10px",
+                          "padding-left": "10px"
+                        },
+                        "mobile": {
+                          "flex-wrap": "wrap",
+                          "width": "100%"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "6a5b6a7",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Sourdough, rye, focaccia and a weekend brioche.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "Pastries",
+                "children": [
+                  {
+                    "id": "864adda",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "min-width": "0",
+                          "width": "100%",
+                          "display": "flex",
+                          "flex-direction": "column",
+                          "gap": "var(--widget-gap)",
+                          "padding-top": "10px",
+                          "padding-right": "10px",
+                          "padding-bottom": "10px",
+                          "padding-left": "10px"
+                        },
+                        "mobile": {
+                          "flex-wrap": "wrap",
+                          "width": "100%"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "05f9093",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Croissants, cardamom buns and a seasonal fruit tart.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "Drinks",
+                "children": [
+                  {
+                    "id": "f72d760",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "min-width": "0",
+                          "width": "100%",
+                          "display": "flex",
+                          "flex-direction": "column",
+                          "gap": "var(--widget-gap)",
+                          "padding-top": "10px",
+                          "padding-right": "10px",
+                          "padding-bottom": "10px",
+                          "padding-left": "10px"
+                        },
+                        "mobile": {
+                          "flex-wrap": "wrap",
+                          "width": "100%"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ef5c674",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Filter coffee, black tea and fresh lemonade.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "styles": {
+              "root": {
+                "base": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "10px",
+                  "max-width": "100%"
+                }
+              },
+              "list": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "justify-content": "center",
+                  "gap": "10px"
+                },
+                "mobile": {
+                  "display": "contents"
+                }
+              },
+              "tab": {
+                "base": {
+                  "padding": "15px 35px",
+                  "font-family": "var(--theme-font)",
+                  "line-height": "1.5",
+                  "background-color": "#f1f2f3",
+                  "color": "var(--color-secondary)"
+                },
+                "hover": {
+                  "color": "#fff",
+                  "background-color": "var(--color-accent)"
+                }
+              },
+              "activeTab": {
+                "base": {
+                  "color": "#fff",
+                  "background-color": "var(--color-accent)"
+                }
+              }
+            }
+          },
+          {
+            "id": "35c17b5",
+            "type": "image",
+            "image": {
+              "src": "/images/new/wpn-sample-oven-768x512.png",
+              "width": 768,
+              "height": 512
+            },
+            "alt": "Loaves going into a stone oven",
+            "styles": {
+              "root": {
+                "base": {
+                  "text-align": "center",
+                  "max-width": "100%"
+                }
+              },
+              "image": {
+                "base": {
+                  "display": "inline-block",
+                  "vertical-align": "middle"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "site": "new",
+    "slug": "our-story",
+    "path": "/new/",
+    "title": "Our story",
+    "breakpoints": {
+      "mobileMax": 767,
+      "tabletMax": 1024
+    },
+    "nodes": [
+      {
+        "id": "074dca4",
+        "type": "container",
+        "tag": "section",
+        "styles": {
+          "root": {
+            "base": {
+              "background-color": "var(--color-cream)"
+            }
+          },
+          "inner": {
+            "base": {
+              "display": "flex",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "889b988",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "50%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "86cc539",
+                "type": "heading",
+                "tag": "h1",
+                "html": "Our story",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "daf7277",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Juniper Lane Bakery started in 2019 with one oven and a borrowed mixer. We still bake every loaf by hand, starting at four in the morning.</p><p>Everything here is <strong>made-up test content</strong>.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "ac8bc53",
+                "type": "button",
+                "html": "See the menu",
+                "link": {
+                  "href": "/new/our-menu/",
+                  "isGeneratedPage": true,
+                  "newTab": false,
+                  "nofollow": false
+                },
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "text-align": "left"
+                    }
+                  },
+                  "button": {
+                    "base": {
+                      "font-size": "15px",
+                      "line-height": "1",
+                      "padding": "12px 24px",
+                      "border-radius": "3px",
+                      "color": "#fff",
+                      "font-family": "var(--font-accent-family)",
+                      "font-weight": "var(--font-accent-weight)",
+                      "background-color": "var(--color-accent)",
+                      "width": "auto"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "10acb04",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "50%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "eea04ce",
+                "type": "image",
+                "image": {
+                  "src": "/images/new/wpn-sample-loaf-1024x683.png",
+                  "width": 1024,
+                  "height": 683
+                },
+                "alt": "A round sourdough loaf on a board",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "text-align": "center",
+                      "width": "100%",
+                      "max-width": "100%"
+                    }
+                  },
+                  "image": {
+                    "base": {
+                      "display": "inline-block",
+                      "vertical-align": "middle"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8cf3840",
+        "type": "container",
+        "tag": "section",
+        "styles": {
+          "root": {},
+          "inner": {
+            "base": {
+              "display": "flex",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "b97b543",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "33.3333%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "b12a4a3",
+                "type": "heading",
+                "tag": "h3",
+                "html": "Flour",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "1e62eb6",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Stone-ground from a mill two valleys over.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "8b7d4ac",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "33.3333%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "65c0529",
+                "type": "heading",
+                "tag": "h3",
+                "html": "Water",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "000e080",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Filtered, and kept at exactly the right temperature.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "a6c0f3b",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "33.3333%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "7c04ec7",
+                "type": "heading",
+                "tag": "h3",
+                "html": "Time",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c2f9b10",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Each dough rests for at least eighteen hours.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1858f0b",
+        "type": "container",
+        "tag": "section",
+        "styles": {
+          "root": {},
+          "inner": {
+            "base": {
+              "display": "flex",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "bf63031",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "100%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "638d66f",
+                "type": "heading",
+                "tag": "h2",
+                "html": "Questions we get asked",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)",
+                      "text-align": "center"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "7429992",
+                "type": "tabs",
+                "items": [
+                  {
+                    "label": "Opening hours",
+                    "children": [
+                      {
+                        "id": "7429992-content-0",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Tuesday to Sunday, 7am to 3pm.</p>",
+                        "styles": {}
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Allergies",
+                    "children": [
+                      {
+                        "id": "7429992-content-1",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Our kitchen handles wheat, nuts, eggs and dairy.</p>",
+                        "styles": {}
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Orders",
+                    "children": [
+                      {
+                        "id": "7429992-content-2",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Large orders need two days’ notice.</p>",
+                        "styles": {}
+                      }
+                    ]
+                  }
+                ],
+                "styles": {
+                  "root": {
+                    "base": {
+                      "display": "flex",
+                      "flex-direction": "column",
+                      "width": "100%",
+                      "max-width": "100%"
+                    },
+                    "mobile": {
+                      "border-bottom": "1px solid #d5d8dc"
+                    }
+                  },
+                  "list": {
+                    "base": {
+                      "display": "flex"
+                    },
+                    "mobile": {
+                      "display": "contents"
+                    }
+                  },
+                  "tab": {
+                    "base": {
+                      "padding": "21px 26px",
+                      "line-height": "1",
+                      "box-shadow": "inset 0 -1px #d5d8dc",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    },
+                    "mobile": {
+                      "padding": "10px",
+                      "line-height": "1.5",
+                      "border": "1px solid #d5d8dc",
+                      "border-bottom": "0",
+                      "box-shadow": "none",
+                      "text-align": "left"
+                    }
+                  },
+                  "activeTab": {
+                    "base": {
+                      "box-shadow": "inset 1px 1px #d5d8dc, inset -1px 0 #d5d8dc",
+                      "color": "var(--color-accent)"
+                    },
+                    "mobile": {
+                      "box-shadow": "none"
+                    }
+                  },
+                  "listEnd": {
+                    "base": {
+                      "content": "\"\"",
+                      "flex-grow": "1",
+                      "border-bottom": "1px solid #d5d8dc"
+                    },
+                    "mobile": {
+                      "display": "none"
+                    }
+                  },
+                  "panel": {
+                    "base": {
+                      "padding": "20px",
+                      "border": "1px solid #d5d8dc",
+                      "border-top": "0",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    },
+                    "mobile": {
+                      "padding": "10px",
+                      "border-top": "1px solid #d5d8dc",
+                      "border-bottom": "0"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "21c3a30",
+                "type": "container",
+                "tag": "section",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%"
+                    }
+                  },
+                  "inner": {
+                    "base": {
+                      "display": "flex",
+                      "max-width": "var(--container-width)",
+                      "margin": "0 auto"
+                    },
+                    "mobile": {
+                      "flex-wrap": "wrap"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "df0979e",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "--column-padding": "10px",
+                          "display": "flex",
+                          "min-width": "0",
+                          "width": "50%"
+                        },
+                        "mobile": {
+                          "width": "100%"
+                        }
+                      },
+                      "inner": {
+                        "base": {
+                          "display": "flex",
+                          "flex-wrap": "wrap",
+                          "align-content": "flex-start",
+                          "row-gap": "var(--widget-gap)",
+                          "width": "100%",
+                          "padding": "var(--column-padding)"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "51052f1",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>An inner section, left column.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "width": "100%",
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "657166b",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "--column-padding": "10px",
+                          "display": "flex",
+                          "min-width": "0",
+                          "width": "50%"
+                        },
+                        "mobile": {
+                          "width": "100%"
+                        }
+                      },
+                      "inner": {
+                        "base": {
+                          "display": "flex",
+                          "flex-wrap": "wrap",
+                          "align-content": "flex-start",
+                          "row-gap": "var(--widget-gap)",
+                          "width": "100%",
+                          "padding": "var(--column-padding)"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ea64d26",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>An inner section, right column.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "width": "100%",
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "site": "new",
+    "slug": "visit-us",
+    "path": "/new/visit-us/",
+    "title": "Visit us",
+    "breakpoints": {
+      "mobileMax": 767,
+      "tabletMax": 1024
+    },
+    "nodes": [
+      {
+        "id": "fdf58cf",
+        "type": "container",
+        "tag": "section",
+        "styles": {
+          "root": {
+            "base": {
+              "padding": "60px",
+              "display": "flex",
+              "flex-direction": "row",
+              "background-color": "var(--variable-brand-cream)",
+              "gap": "40px"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "e0c598f",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "padding": "10px",
+                  "display": "block",
+                  "min-width": "0",
+                  "gap": "16px",
+                  "flex": "1 1 0"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "e2fe3c2",
+                "type": "heading",
+                "tag": "h1",
+                "html": "Visit the bakery",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "font-family": "var(--variable-heading-font)",
+                      "font-size": "48px",
+                      "color": "var(--variable-brand-crust)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c0d0790",
+                "type": "text",
+                "tag": "p",
+                "html": "Find us at the end of Juniper Lane, next to the <strong>green bench</strong>. This address is made up.",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "757a8cf",
+                "type": "button",
+                "html": "Get directions",
+                "link": {
+                  "href": "https://example.com/map",
+                  "isGeneratedPage": false,
+                  "newTab": false,
+                  "nofollow": false
+                },
+                "styles": {
+                  "button": {
+                    "base": {
+                      "padding": "16px",
+                      "border-radius": "2px",
+                      "background-color": "#2A9D8F",
+                      "line-height": "1.5",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "a1560c7",
+            "type": "image",
+            "image": {
+              "src": "/images/new/wpn-sample-loaf-1024x683.png",
+              "width": 1024,
+              "height": 683
+            },
+            "alt": "A round sourdough loaf on a board",
+            "styles": {
+              "image": {
+                "base": {
+                  "display": "block",
+                  "min-width": "0",
+                  "flex": "1 1 0"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "f3c9af9",
+        "type": "container",
+        "tag": "div",
+        "styles": {
+          "root": {
+            "base": {
+              "padding": "40px",
+              "display": "flex",
+              "flex-direction": "column"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "72771a6",
+            "type": "heading",
+            "tag": "h2",
+            "html": "Opening hours",
+            "styles": {
+              "root": {
+                "base": {
+                  "margin": "0"
+                }
+              }
+            }
+          },
+          {
+            "id": "88ee24a",
+            "type": "text",
+            "tag": "p",
+            "html": "Tuesday to Sunday, 7am to 3pm. Closed on Mondays.",
+            "styles": {
+              "root": {
+                "base": {
+                  "margin": "0"
+                }
+              }
+            }
+          },
+          {
+            "id": "5cbda8f",
+            "type": "divider",
+            "styles": {
+              "line": {
+                "base": {
+                  "height": "1px",
+                  "background-color": "#000"
+                }
+              }
+            }
+          },
+          {
+            "id": "4ef242f",
+            "type": "text",
+            "tag": "p",
+            "html": "Call ahead for large orders.",
+            "link": {
+              "href": "/new/our-menu/",
+              "isGeneratedPage": true,
+              "newTab": false,
+              "nofollow": false
+            },
+            "styles": {
+              "root": {
+                "base": {
+                  "margin": "0"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "site": "old",
+    "slug": "our-menu",
+    "path": "/old/our-menu/",
+    "title": "Our menu",
+    "breakpoints": {
+      "mobileMax": 767,
+      "tabletMax": 1024
+    },
+    "nodes": [
+      {
+        "id": "f6caccf",
+        "type": "container",
+        "tag": "div",
+        "styles": {
+          "root": {
+            "base": {
+              "display": "flex",
+              "flex-direction": "column",
+              "min-width": "0",
+              "width": "100%",
+              "background-color": "var(--color-cream)",
+              "padding-right": "20px",
+              "padding-left": "20px"
+            }
+          },
+          "inner": {
+            "base": {
+              "flex-grow": "1",
+              "width": "100%",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto",
+              "display": "flex",
+              "flex-direction": "row",
+              "gap": "var(--widget-gap)",
+              "padding-top": "60px",
+              "padding-bottom": "60px"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "90381b8",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "min-width": "0",
+                  "width": "100%",
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "var(--widget-gap)",
+                  "padding-top": "10px",
+                  "padding-right": "10px",
+                  "padding-bottom": "10px",
+                  "padding-left": "10px"
+                },
+                "mobile": {
+                  "flex-wrap": "wrap",
+                  "width": "100%"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "266b853",
+                "type": "heading",
+                "tag": "h1",
+                "html": "Our menu",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a7bbd95",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Baked fresh each morning. When it’s gone, it’s gone.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "4235640",
+                "type": "icon-list",
+                "items": [
+                  {
+                    "icon": "fas fa-check",
+                    "html": "Country sourdough"
+                  },
+                  {
+                    "icon": "fas fa-check",
+                    "html": "Seeded rye"
+                  },
+                  {
+                    "icon": "fas fa-check",
+                    "html": "Cardamom buns",
+                    "link": {
+                      "href": "/old/cardamom-buns-are-back/",
+                      "isGeneratedPage": false,
+                      "newTab": false,
+                      "nofollow": false
+                    }
+                  }
+                ],
+                "styles": {
+                  "root": {
+                    "base": {
+                      "max-width": "100%"
+                    }
+                  },
+                  "item": {},
+                  "icon": {
+                    "base": {
+                      "font-size": "14px",
+                      "margin-right": "0.25em",
+                      "color": "var(--color-primary)"
+                    }
+                  },
+                  "label": {
+                    "base": {
+                      "padding-left": "5px",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-secondary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "4278227",
+                "type": "button",
+                "html": "Order ahead",
+                "link": {
+                  "href": "https://example.com/order",
+                  "isGeneratedPage": false,
+                  "newTab": true,
+                  "nofollow": false
+                },
+                "styles": {
+                  "root": {
+                    "base": {
+                      "max-width": "100%"
+                    }
+                  },
+                  "button": {
+                    "base": {
+                      "font-size": "15px",
+                      "line-height": "1",
+                      "padding": "12px 24px",
+                      "border-radius": "3px",
+                      "color": "#fff",
+                      "font-family": "var(--font-accent-family)",
+                      "font-weight": "var(--font-accent-weight)",
+                      "background-color": "var(--color-accent)"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "bd336b3",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "min-width": "0",
+                  "width": "100%",
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "var(--widget-gap)",
+                  "padding-top": "10px",
+                  "padding-right": "10px",
+                  "padding-bottom": "10px",
+                  "padding-left": "10px"
+                },
+                "mobile": {
+                  "flex-wrap": "wrap",
+                  "width": "100%"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "902d676",
+                "type": "image",
+                "image": {
+                  "src": "/images/old/wpn-sample-counter-1024x683.png",
+                  "width": 1024,
+                  "height": 683
+                },
+                "alt": "The shop counter with pastries",
+                "caption": "The counter at opening time",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "text-align": "center",
+                      "max-width": "100%"
+                    }
+                  },
+                  "image": {
+                    "base": {
+                      "display": "inline-block",
+                      "vertical-align": "middle"
+                    }
+                  },
+                  "caption": {
+                    "base": {
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "85ea37c",
+        "type": "container",
+        "tag": "div",
+        "styles": {
+          "root": {
+            "base": {
+              "display": "flex",
+              "flex-direction": "column",
+              "min-width": "0",
+              "width": "100%",
+              "padding-right": "20px",
+              "padding-left": "20px"
+            }
+          },
+          "inner": {
+            "base": {
+              "flex-grow": "1",
+              "width": "100%",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto",
+              "display": "flex",
+              "flex-direction": "column",
+              "gap": "var(--widget-gap)",
+              "padding-top": "60px",
+              "padding-bottom": "60px"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "8f916bc",
+            "type": "heading",
+            "tag": "h2",
+            "html": "What we bake each day",
+            "styles": {
+              "root": {
+                "base": {
+                  "margin": "0",
+                  "line-height": "1",
+                  "max-width": "100%",
+                  "font-family": "var(--font-primary-family)",
+                  "font-weight": "var(--font-primary-weight)",
+                  "color": "var(--color-primary)",
+                  "text-align": "center"
+                }
+              }
+            }
+          },
+          {
+            "id": "0a6bd40",
+            "type": "tabs",
+            "items": [
+              {
+                "label": "Breads",
+                "children": [
+                  {
+                    "id": "cd318d1",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "min-width": "0",
+                          "width": "100%",
+                          "display": "flex",
+                          "flex-direction": "column",
+                          "gap": "var(--widget-gap)",
+                          "padding-top": "10px",
+                          "padding-right": "10px",
+                          "padding-bottom": "10px",
+                          "padding-left": "10px"
+                        },
+                        "mobile": {
+                          "flex-wrap": "wrap",
+                          "width": "100%"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "6a5b6a7",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Sourdough, rye, focaccia and a weekend brioche.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "Pastries",
+                "children": [
+                  {
+                    "id": "864adda",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "min-width": "0",
+                          "width": "100%",
+                          "display": "flex",
+                          "flex-direction": "column",
+                          "gap": "var(--widget-gap)",
+                          "padding-top": "10px",
+                          "padding-right": "10px",
+                          "padding-bottom": "10px",
+                          "padding-left": "10px"
+                        },
+                        "mobile": {
+                          "flex-wrap": "wrap",
+                          "width": "100%"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "05f9093",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Croissants, cardamom buns and a seasonal fruit tart.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "Drinks",
+                "children": [
+                  {
+                    "id": "f72d760",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "min-width": "0",
+                          "width": "100%",
+                          "display": "flex",
+                          "flex-direction": "column",
+                          "gap": "var(--widget-gap)",
+                          "padding-top": "10px",
+                          "padding-right": "10px",
+                          "padding-bottom": "10px",
+                          "padding-left": "10px"
+                        },
+                        "mobile": {
+                          "flex-wrap": "wrap",
+                          "width": "100%"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ef5c674",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Filter coffee, black tea and fresh lemonade.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "styles": {
+              "root": {
+                "base": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "10px",
+                  "max-width": "100%"
+                }
+              },
+              "list": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "justify-content": "center",
+                  "gap": "10px"
+                },
+                "mobile": {
+                  "display": "contents"
+                }
+              },
+              "tab": {
+                "base": {
+                  "padding": "15px 35px",
+                  "font-family": "var(--theme-font)",
+                  "line-height": "1.5",
+                  "background-color": "#f1f2f3",
+                  "color": "var(--color-secondary)"
+                },
+                "hover": {
+                  "color": "#fff",
+                  "background-color": "var(--color-accent)"
+                }
+              },
+              "activeTab": {
+                "base": {
+                  "color": "#fff",
+                  "background-color": "var(--color-accent)"
+                }
+              }
+            }
+          },
+          {
+            "id": "35c17b5",
+            "type": "image",
+            "image": {
+              "src": "/images/old/wpn-sample-oven-768x512.png",
+              "width": 768,
+              "height": 512
+            },
+            "alt": "Loaves going into a stone oven",
+            "styles": {
+              "root": {
+                "base": {
+                  "text-align": "center",
+                  "max-width": "100%"
+                }
+              },
+              "image": {
+                "base": {
+                  "display": "inline-block",
+                  "vertical-align": "middle"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "site": "old",
+    "slug": "our-story",
+    "path": "/old/",
+    "title": "Our story",
+    "breakpoints": {
+      "mobileMax": 767,
+      "tabletMax": 1024
+    },
+    "nodes": [
+      {
+        "id": "074dca4",
+        "type": "container",
+        "tag": "section",
+        "styles": {
+          "root": {
+            "base": {
+              "background-color": "var(--color-cream)"
+            }
+          },
+          "inner": {
+            "base": {
+              "display": "flex",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "889b988",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "50%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "86cc539",
+                "type": "heading",
+                "tag": "h1",
+                "html": "Our story",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "daf7277",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Juniper Lane Bakery started in 2019 with one oven and a borrowed mixer. We still bake every loaf by hand, starting at four in the morning.</p><p>Everything here is <strong>made-up test content</strong>.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "ac8bc53",
+                "type": "button",
+                "html": "See the menu",
+                "link": {
+                  "href": "/old/our-menu/",
+                  "isGeneratedPage": true,
+                  "newTab": false,
+                  "nofollow": false
+                },
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "text-align": "left"
+                    }
+                  },
+                  "button": {
+                    "base": {
+                      "font-size": "15px",
+                      "line-height": "1",
+                      "padding": "12px 24px",
+                      "border-radius": "3px",
+                      "color": "#fff",
+                      "font-family": "var(--font-accent-family)",
+                      "font-weight": "var(--font-accent-weight)",
+                      "background-color": "var(--color-accent)",
+                      "width": "auto"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "10acb04",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "50%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "eea04ce",
+                "type": "image",
+                "image": {
+                  "src": "/images/old/wpn-sample-loaf-1024x683.png",
+                  "width": 1024,
+                  "height": 683
+                },
+                "alt": "A round sourdough loaf on a board",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "text-align": "center",
+                      "width": "100%",
+                      "max-width": "100%"
+                    }
+                  },
+                  "image": {
+                    "base": {
+                      "display": "inline-block",
+                      "vertical-align": "middle"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8cf3840",
+        "type": "container",
+        "tag": "section",
+        "styles": {
+          "root": {},
+          "inner": {
+            "base": {
+              "display": "flex",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "b97b543",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "33.3333%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "b12a4a3",
+                "type": "heading",
+                "tag": "h3",
+                "html": "Flour",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "1e62eb6",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Stone-ground from a mill two valleys over.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "8b7d4ac",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "33.3333%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "65c0529",
+                "type": "heading",
+                "tag": "h3",
+                "html": "Water",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "000e080",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Filtered, and kept at exactly the right temperature.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "a6c0f3b",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "33.3333%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "7c04ec7",
+                "type": "heading",
+                "tag": "h3",
+                "html": "Time",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c2f9b10",
+                "type": "text",
+                "tag": "div",
+                "html": "<p>Each dough rests for at least eighteen hours.</p>",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1858f0b",
+        "type": "container",
+        "tag": "section",
+        "styles": {
+          "root": {},
+          "inner": {
+            "base": {
+              "display": "flex",
+              "max-width": "var(--container-width)",
+              "margin": "0 auto"
+            },
+            "mobile": {
+              "flex-wrap": "wrap"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "bf63031",
+            "type": "container",
+            "tag": "div",
+            "styles": {
+              "root": {
+                "base": {
+                  "--column-padding": "10px",
+                  "display": "flex",
+                  "min-width": "0",
+                  "width": "100%"
+                },
+                "mobile": {
+                  "width": "100%"
+                }
+              },
+              "inner": {
+                "base": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "align-content": "flex-start",
+                  "row-gap": "var(--widget-gap)",
+                  "width": "100%",
+                  "padding": "var(--column-padding)"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "638d66f",
+                "type": "heading",
+                "tag": "h2",
+                "html": "Questions we get asked",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "margin": "0",
+                      "line-height": "1",
+                      "width": "100%",
+                      "max-width": "100%",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)",
+                      "text-align": "center"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "7429992",
+                "type": "tabs",
+                "items": [
+                  {
+                    "label": "Opening hours",
+                    "children": [
+                      {
+                        "id": "7429992-content-0",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Tuesday to Sunday, 7am to 3pm.</p>",
+                        "styles": {}
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Allergies",
+                    "children": [
+                      {
+                        "id": "7429992-content-1",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Our kitchen handles wheat, nuts, eggs and dairy.</p>",
+                        "styles": {}
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Orders",
+                    "children": [
+                      {
+                        "id": "7429992-content-2",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>Large orders need two days’ notice.</p>",
+                        "styles": {}
+                      }
+                    ]
+                  }
+                ],
+                "styles": {
+                  "root": {
+                    "base": {
+                      "display": "flex",
+                      "flex-direction": "column",
+                      "width": "100%",
+                      "max-width": "100%"
+                    },
+                    "mobile": {
+                      "border-bottom": "1px solid #d5d8dc"
+                    }
+                  },
+                  "list": {
+                    "base": {
+                      "display": "flex"
+                    },
+                    "mobile": {
+                      "display": "contents"
+                    }
+                  },
+                  "tab": {
+                    "base": {
+                      "padding": "21px 26px",
+                      "line-height": "1",
+                      "box-shadow": "inset 0 -1px #d5d8dc",
+                      "font-family": "var(--font-primary-family)",
+                      "font-weight": "var(--font-primary-weight)",
+                      "color": "var(--color-primary)"
+                    },
+                    "mobile": {
+                      "padding": "10px",
+                      "line-height": "1.5",
+                      "border": "1px solid #d5d8dc",
+                      "border-bottom": "0",
+                      "box-shadow": "none",
+                      "text-align": "left"
+                    }
+                  },
+                  "activeTab": {
+                    "base": {
+                      "box-shadow": "inset 1px 1px #d5d8dc, inset -1px 0 #d5d8dc",
+                      "color": "var(--color-accent)"
+                    },
+                    "mobile": {
+                      "box-shadow": "none"
+                    }
+                  },
+                  "listEnd": {
+                    "base": {
+                      "content": "\"\"",
+                      "flex-grow": "1",
+                      "border-bottom": "1px solid #d5d8dc"
+                    },
+                    "mobile": {
+                      "display": "none"
+                    }
+                  },
+                  "panel": {
+                    "base": {
+                      "padding": "20px",
+                      "border": "1px solid #d5d8dc",
+                      "border-top": "0",
+                      "font-family": "var(--font-text-family)",
+                      "font-weight": "var(--font-text-weight)",
+                      "color": "var(--color-text)"
+                    },
+                    "mobile": {
+                      "padding": "10px",
+                      "border-top": "1px solid #d5d8dc",
+                      "border-bottom": "0"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "21c3a30",
+                "type": "container",
+                "tag": "section",
+                "styles": {
+                  "root": {
+                    "base": {
+                      "width": "100%"
+                    }
+                  },
+                  "inner": {
+                    "base": {
+                      "display": "flex",
+                      "max-width": "var(--container-width)",
+                      "margin": "0 auto"
+                    },
+                    "mobile": {
+                      "flex-wrap": "wrap"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "df0979e",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "--column-padding": "10px",
+                          "display": "flex",
+                          "min-width": "0",
+                          "width": "50%"
+                        },
+                        "mobile": {
+                          "width": "100%"
+                        }
+                      },
+                      "inner": {
+                        "base": {
+                          "display": "flex",
+                          "flex-wrap": "wrap",
+                          "align-content": "flex-start",
+                          "row-gap": "var(--widget-gap)",
+                          "width": "100%",
+                          "padding": "var(--column-padding)"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "51052f1",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>An inner section, left column.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "width": "100%",
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "657166b",
+                    "type": "container",
+                    "tag": "div",
+                    "styles": {
+                      "root": {
+                        "base": {
+                          "--column-padding": "10px",
+                          "display": "flex",
+                          "min-width": "0",
+                          "width": "50%"
+                        },
+                        "mobile": {
+                          "width": "100%"
+                        }
+                      },
+                      "inner": {
+                        "base": {
+                          "display": "flex",
+                          "flex-wrap": "wrap",
+                          "align-content": "flex-start",
+                          "row-gap": "var(--widget-gap)",
+                          "width": "100%",
+                          "padding": "var(--column-padding)"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ea64d26",
+                        "type": "text",
+                        "tag": "div",
+                        "html": "<p>An inner section, right column.</p>",
+                        "styles": {
+                          "root": {
+                            "base": {
+                              "width": "100%",
+                              "max-width": "100%",
+                              "font-family": "var(--font-text-family)",
+                              "font-weight": "var(--font-text-weight)",
+                              "color": "var(--color-text)"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -30,7 +30,7 @@ fi
 exec docker run --rm -i --init \
   --user "$(id -u):$(id -g)" \
   -e HOME=/cache \
-  -e npm_config_store_dir=/cache/pnpm-store \
+  -e pnpm_config_store_dir=/cache/pnpm-store \
   -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
   -e NEXT_TELEMETRY_DISABLED=1 \
   "${options[@]}" \
