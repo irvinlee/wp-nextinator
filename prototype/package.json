@@ -11,6 +11,8 @@
   "scripts": {
     "copy-images": "node scripts/copy-images.ts",
     "generate": "node scripts/generate.ts",
+    "load-pages": "payload run scripts/load-pages.ts",
+    "payload": "payload",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -21,17 +23,25 @@
   "dependencies": {
     "@fontsource-variable/playfair-display": "5.3.1",
     "@fontsource/lato": "5.3.1",
+    "@payloadcms/db-sqlite": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/richtext-lexical": "3.97.0",
+    "@payloadcms/ui": "3.97.0",
+    "graphql": "16.15.0",
     "next": "16.5.3",
+    "payload": "3.97.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sanitize-html": "2.19.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@types/jsdom": "30.0.0",
     "@types/node": "26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/sanitize-html": "2.16.2",
+    "jsdom": "31.3.0",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   }
