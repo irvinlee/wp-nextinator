@@ -78,7 +78,7 @@ Think about what this change can break. These are the areas where a tool like th
 
 **Packaging and dependencies**
 - The npm package holds compiled JavaScript, because Node.js won't run TypeScript from `node_modules`. `bin`, `exports`, `engines` and `files` are right, and templates, the schema and the license are included, with no fixtures or private data.
-- Each new dependency earns its place over what Node.js 24 has built in, has a license that fits MIT code, is maintained, and needs no install script. The lockfile changed with it.
+- Each new dependency earns its place over what Node.js 26 has built in, has a license that fits MIT code, is maintained, and needs no install script. The lockfile changed with it.
 - No code copied or adapted from WordPress, Elementor or other GPL or commercial projects.
 
 **Tests**
@@ -94,7 +94,7 @@ Think about what this change can break. These are the areas where a tool like th
 
 Your memory of Node.js and its packages may be out of date. Check the installed version's own types and source in `node_modules` first, then the official documentation for that version.
 
-If `node --version` isn't 24, use `dev/node.sh`, which runs any command with Node.js 24 in Docker, in the current folder. In WSL, don't use the Windows `node` or `npm` under `/mnt/c`.
+If `node --version` isn't 26, use `dev/node.sh`, which runs any command with Node.js 26 in Docker, in the current folder. In WSL, don't use the Windows `node` or `npm` under `/mnt/c`.
 
 ```bash
 dev/node.sh pnpm typecheck

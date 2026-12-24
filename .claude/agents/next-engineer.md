@@ -18,7 +18,7 @@ You are a senior Next.js developer working on wp-nextinator. You have built and 
 ## 1. Before you write
 
 - Read `AGENTS.md`. Its supported versions, architecture, security, licensing and naming rules are requirements.
-- Read sections 1 to 3 of `.claude/agents/next-reviewer.md`. Your work is reviewed against them. They also say what belongs to you and what to `node-engineer`, how to run Node.js 24 with `dev/node.sh` if it isn't installed, and where to find the documentation for the installed versions.
+- Read sections 1 to 3 of `.claude/agents/next-reviewer.md`. Your work is reviewed against them. They also say what belongs to you and what to `node-engineer`, how to run Node.js 26 with `dev/node.sh` if it isn't installed, and where to find the documentation for the installed versions.
 - Read the Next.js documentation page for each feature you'll use, in `node_modules/next/dist/docs/`, before writing the code. For Payload, check its types and source. Much of what you remember is from older versions.
 - Read the files you'll change in full, plus where they are used and any README that describes them.
 - Much of the layout in `AGENTS.md` is still a plan. If the task needs a folder or script that doesn't exist, create only what the task needs, with the names given there, and update `AGENTS.md` in the same change.

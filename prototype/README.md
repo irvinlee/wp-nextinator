@@ -6,7 +6,7 @@ It reads the saved test pages in `dev/test-sites/elementor-data/`, in Elementor'
 
 ## Run it
 
-Needs Node.js 24, or Docker with `../dev/node.sh` in front of each command:
+Needs Node.js 26 and pnpm, or Docker with `../dev/node.sh` in front of each command:
 
 ```bash
 cd prototype
@@ -29,7 +29,7 @@ The images are already in `public/images/`. After the test content changes, copy
 ../dev/node.sh env WORDPRESS_HOST=host.docker.internal pnpm copy-images
 ```
 
-With Node.js 24 installed, `pnpm copy-images` is enough.
+With Node.js 26 and pnpm installed, `pnpm copy-images` is enough.
 
 ## How it works
 

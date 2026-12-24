@@ -16,7 +16,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites, and their saved Elementor data in `elementor-data/` (exists) | MIT |
 | `dev/qa/` | Playwright browser launcher for the QA agent in `.claude/agents/qa.md` (exists) | MIT |
 | `dev/wp2emdash/` | Script that runs wp2emdash's Elementor reader on the saved Elementor data, and its output (exists) | MIT |
-| `dev/node.sh` | Runs a command with Node.js 24 in Docker, for computers without it (exists) | MIT |
+| `dev/node.sh` | Runs a command with Node.js 26 in Docker, for computers without it (exists) | MIT |
 | `docs/decisions/` | Explanations of complex decisions, one Markdown file each (exists) | MIT |
 | `docs/research/` | Results of tests that decisions rely on, one Markdown file each (exists) | MIT |
 
@@ -38,7 +38,7 @@ composer test                # PHPUnit
 ./setup.sh                   # start both sites, install WordPress and Elementor, create test content
 ./save-elementor-data.sh     # save both sites' Elementor data to elementor-data/
 
-# Without Node.js 24 installed (needs Docker)
+# Without Node.js 26 installed (needs Docker)
 dev/node.sh pnpm test        # works with any command, in the current folder
 ```
 
@@ -91,7 +91,7 @@ Prefer a service's REST API over its MCP server or connector whenever the API is
 
 - **Plugin:** PHP 7.4+ and WordPress 6.8+. PHP 8 syntax and functions break it on supported servers, even if they work on yours.
 - **Elementor:** 3.35+. Handle both the older data format and the newer one (4.0+).
-- **Converter and generated apps:** Node.js 24, Next.js 16.5, React 19, Payload 3.
+- **Converter and generated apps:** Node.js 26, Next.js 16.5, React 19, Payload 3.
 
 ## Architecture rules
 
