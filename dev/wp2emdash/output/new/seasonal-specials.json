@@ -1,0 +1,54 @@
+{
+  "sections": [
+    {
+      "type": "rich_text",
+      "theme": {
+        "tone": "light"
+      },
+      "spacing": "normal",
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "container#21272f9",
+        "rawHash": "0ee352c9ce",
+        "row": 0
+      },
+      "fields": {
+        "body": [
+          {
+            "_type": "block",
+            "_key": "p_0",
+            "style": "h1",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "p_1",
+                "text": "Seasonal specials",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          },
+          {
+            "_type": "block",
+            "_key": "p_2",
+            "style": "normal",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "p_3",
+                "text": "Not ready yet. This page is a draft.",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          }
+        ],
+        "width": "normal",
+        "align": "left",
+        "buttons": []
+      }
+    }
+  ],
+  "diagnostics": [],
+  "forms": []
+}

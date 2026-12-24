@@ -14,8 +14,10 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `components/` | React components copied into generated apps | MIT |
 | `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites, and their saved Elementor data in `elementor-data/` (exists) | MIT |
 | `dev/qa/` | Playwright browser launcher for the QA agent in `.claude/agents/qa.md` (exists) | MIT |
+| `dev/wp2emdash/` | Script that runs wp2emdash's Elementor reader on the saved Elementor data, and its output (exists) | MIT |
 | `dev/node.sh` | Runs a command with Node.js 24 in Docker, for computers without it (exists) | MIT |
 | `docs/decisions/` | Explanations of complex decisions, one Markdown file each (exists) | MIT |
+| `docs/research/` | Results of tests that decisions rely on, one Markdown file each (exists) | MIT |
 
 ## Commands
 

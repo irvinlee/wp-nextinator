@@ -1,0 +1,105 @@
+{
+  "sections": [
+    {
+      "type": "rich_text",
+      "theme": {
+        "tone": "light"
+      },
+      "spacing": "normal",
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "container#87f8984",
+        "rawHash": "b620d2968f",
+        "row": 0
+      },
+      "fields": {
+        "body": [
+          {
+            "_type": "block",
+            "_key": "l_0",
+            "style": "h1",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "l_1",
+                "text": "Catering",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          },
+          {
+            "_type": "block",
+            "_key": "l_2",
+            "style": "normal",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "l_3",
+                "text": "This part uses the older format: a container with classic widgets.",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          }
+        ],
+        "width": "normal",
+        "align": "left",
+        "buttons": []
+      }
+    },
+    {
+      "type": "rich_text",
+      "theme": {
+        "tone": "light"
+      },
+      "spacing": "normal",
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "section#7c57944",
+        "rawHash": "97f506a046",
+        "row": 2
+      },
+      "fields": {
+        "body": [
+          {
+            "_type": "block",
+            "_key": "l_4",
+            "style": "normal",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "l_5",
+                "text": "And this part is an older-format section, after the Elementor 4 part.",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          }
+        ],
+        "width": "normal",
+        "align": "left",
+        "buttons": []
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "warn",
+      "code": "unmapped",
+      "message": "No handler for Elementor widget [e-paragraph]",
+      "path": "container#87f8984/e-paragraph#b7993d9",
+      "carriesContent": false,
+      "tag": "e-paragraph"
+    },
+    {
+      "level": "error",
+      "code": "unmapped",
+      "message": "Unknown Elementor element type \"e-flexbox\"",
+      "path": "e-flexbox#bb5c1ec",
+      "carriesContent": true,
+      "tag": "e-flexbox"
+    }
+  ],
+  "forms": []
+}

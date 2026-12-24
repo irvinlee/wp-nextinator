@@ -1,0 +1,284 @@
+{
+  "sections": [
+    {
+      "type": "columns",
+      "theme": {
+        "tone": "light",
+        "background": {
+          "color": "#FFF8EC"
+        }
+      },
+      "spacing": "normal",
+      "stackGap": 0,
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "container#f6caccf",
+        "rawHash": "67575859f7",
+        "row": 0
+      },
+      "fields": {
+        "columns": [
+          {
+            "body": [
+              {
+                "_type": "block",
+                "_key": "d_0",
+                "style": "h1",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "d_1",
+                    "text": "Our menu",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              },
+              {
+                "_type": "block",
+                "_key": "d_2",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "d_3",
+                    "text": "Baked fresh each morning. When it's gone, it's gone.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              },
+              {
+                "_type": "block",
+                "_key": "d_4",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "d_5",
+                    "text": "Country sourdough",
+                    "marks": []
+                  }
+                ],
+                "markDefs": [],
+                "listItem": "bullet",
+                "level": 1
+              },
+              {
+                "_type": "block",
+                "_key": "d_6",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "d_7",
+                    "text": "Seeded rye",
+                    "marks": []
+                  }
+                ],
+                "markDefs": [],
+                "listItem": "bullet",
+                "level": 1
+              },
+              {
+                "_type": "block",
+                "_key": "d_8",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "d_a",
+                    "text": "Cardamom buns",
+                    "marks": [
+                      "d_9"
+                    ]
+                  }
+                ],
+                "markDefs": [
+                  {
+                    "_type": "link",
+                    "_key": "d_9",
+                    "href": "/cardamom-buns-are-back/"
+                  }
+                ],
+                "listItem": "bullet",
+                "level": 1
+              }
+            ],
+            "media": [],
+            "buttons": [
+              {
+                "label": "Order ahead",
+                "href": "https://example.com/order",
+                "style": "primary",
+                "newTab": true
+              }
+            ]
+          },
+          {
+            "body": [
+              {
+                "_type": "block",
+                "_key": "d_b",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "d_c",
+                    "text": "The counter at opening time",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ],
+            "media": [
+              {
+                "wpId": 7,
+                "kind": "image",
+                "url": "http://localhost:8081/wp-content/uploads/2026/01/wpn-sample-counter.png",
+                "alt": "The shop counter with pastries"
+              }
+            ],
+            "buttons": []
+          }
+        ]
+      },
+      "pad": {
+        "top": "60px",
+        "bottom": "60px"
+      }
+    },
+    {
+      "type": "tabs",
+      "theme": {
+        "tone": "light"
+      },
+      "spacing": "normal",
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "container#85ea37c",
+        "rawHash": "9f5b6ec6bd",
+        "row": 1
+      },
+      "fields": {
+        "heading": [
+          {
+            "_type": "block",
+            "_key": "d_d",
+            "style": "h2",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "d_e",
+                "text": "What we bake each day",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          }
+        ],
+        "tabs": [
+          {
+            "label": "Breads",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "d_f",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "d_g",
+                    "text": "Sourdough, rye, focaccia and a weekend brioche.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ]
+          },
+          {
+            "label": "Pastries",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "d_h",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "d_i",
+                    "text": "Croissants, cardamom buns and a seasonal fruit tart.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ]
+          },
+          {
+            "label": "Drinks",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "d_j",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "d_k",
+                    "text": "Filter coffee, black tea and fresh lemonade.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ]
+          }
+        ]
+      },
+      "pad": {
+        "top": "60px"
+      }
+    },
+    {
+      "type": "gallery",
+      "variant": "stack",
+      "theme": {
+        "tone": "light"
+      },
+      "spacing": "normal",
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "container#85ea37c",
+        "rawHash": "9f5b6ec6bd",
+        "row": 1
+      },
+      "fields": {
+        "images": [
+          {
+            "wpId": 8,
+            "kind": "image",
+            "url": "http://localhost:8081/wp-content/uploads/2026/01/wpn-sample-oven.png",
+            "alt": "Loaves going into a stone oven"
+          }
+        ],
+        "layout": "stack",
+        "lightbox": false
+      },
+      "pad": {
+        "bottom": "60px"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "info",
+      "code": "lossy",
+      "message": "Row with a tab collection: 1 image(s) carried as separate sections after it",
+      "path": "container#85ea37c"
+    }
+  ],
+  "forms": []
+}
