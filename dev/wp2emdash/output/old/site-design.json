@@ -1,0 +1,51 @@
+{
+  "colors": {
+    "primary": {
+      "title": "Primary",
+      "color": "#7A3E1D"
+    },
+    "secondary": {
+      "title": "Secondary",
+      "color": "#E9C46A"
+    },
+    "text": {
+      "title": "Text",
+      "color": "#2B2B2B"
+    },
+    "accent": {
+      "title": "Accent",
+      "color": "#2A9D8F"
+    },
+    "cream": {
+      "title": "Cream",
+      "color": "#FFF8EC"
+    }
+  },
+  "typography": {
+    "primary": {
+      "title": "Primary",
+      "font-family": "Playfair Display",
+      "font-weight": "700"
+    },
+    "secondary": {
+      "title": "Secondary",
+      "font-family": "Lato",
+      "font-weight": "600"
+    },
+    "text": {
+      "title": "Text",
+      "font-family": "Lato",
+      "font-weight": "400"
+    },
+    "accent": {
+      "title": "Accent",
+      "font-family": "Lato",
+      "font-weight": "700"
+    }
+  },
+  "headings": {},
+  "breakpoints": {
+    "tablet": 1024,
+    "mobile": 767
+  }
+}

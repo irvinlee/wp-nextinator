@@ -1,0 +1,22 @@
+{
+  "sections": [],
+  "diagnostics": [
+    {
+      "level": "error",
+      "code": "unmapped",
+      "message": "Unknown Elementor element type \"e-flexbox\"",
+      "path": "e-flexbox#fdf58cf",
+      "carriesContent": true,
+      "tag": "e-flexbox"
+    },
+    {
+      "level": "error",
+      "code": "unmapped",
+      "message": "Unknown Elementor element type \"e-flexbox\"",
+      "path": "e-flexbox#f3c9af9",
+      "carriesContent": true,
+      "tag": "e-flexbox"
+    }
+  ],
+  "forms": []
+}

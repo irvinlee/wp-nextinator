@@ -1,0 +1,373 @@
+{
+  "sections": [
+    {
+      "type": "media_text",
+      "variant": "inline",
+      "theme": {
+        "tone": "light",
+        "background": {
+          "color": "#FFF8EC"
+        }
+      },
+      "spacing": "normal",
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "section#074dca4",
+        "rawHash": "847fb4389d",
+        "row": 0
+      },
+      "fields": {
+        "media": [
+          {
+            "wpId": 6,
+            "kind": "image",
+            "url": "http://localhost:8081/wp-content/uploads/2026/01/wpn-sample-loaf.png",
+            "alt": "A round sourdough loaf on a board"
+          }
+        ],
+        "body": [
+          {
+            "_type": "block",
+            "_key": "9_0",
+            "style": "h1",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "9_1",
+                "text": "Our story",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          },
+          {
+            "_type": "block",
+            "_key": "9_2",
+            "style": "normal",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "9_3",
+                "text": "Juniper Lane Bakery started in 2019 with one oven and a borrowed mixer. We still bake every loaf by hand, starting at four in the morning.",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          },
+          {
+            "_type": "block",
+            "_key": "9_4",
+            "style": "normal",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "9_5",
+                "text": "Everything here is ",
+                "marks": []
+              },
+              {
+                "_type": "span",
+                "_key": "9_6",
+                "text": "made-up test content",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "_type": "span",
+                "_key": "9_7",
+                "text": ".",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          }
+        ],
+        "buttons": [
+          {
+            "label": "See the menu",
+            "href": "/our-menu/",
+            "style": "primary"
+          }
+        ],
+        "mediaSide": "right",
+        "ratio": "1/2"
+      }
+    },
+    {
+      "type": "columns",
+      "theme": {
+        "tone": "light"
+      },
+      "spacing": "normal",
+      "stackGap": 0,
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "section#8cf3840",
+        "rawHash": "7daf0a1f39",
+        "row": 1
+      },
+      "fields": {
+        "columns": [
+          {
+            "width": "1/3",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "9_8",
+                "style": "h3",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_9",
+                    "text": "Flour",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              },
+              {
+                "_type": "block",
+                "_key": "9_a",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_b",
+                    "text": "Stone-ground from a mill two valleys over.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ],
+            "media": [],
+            "buttons": []
+          },
+          {
+            "width": "1/3",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "9_c",
+                "style": "h3",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_d",
+                    "text": "Water",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              },
+              {
+                "_type": "block",
+                "_key": "9_e",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_f",
+                    "text": "Filtered, and kept at exactly the right temperature.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ],
+            "media": [],
+            "buttons": []
+          },
+          {
+            "width": "1/3",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "9_g",
+                "style": "h3",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_h",
+                    "text": "Time",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              },
+              {
+                "_type": "block",
+                "_key": "9_i",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_j",
+                    "text": "Each dough rests for at least eighteen hours.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ],
+            "media": [],
+            "buttons": []
+          }
+        ]
+      }
+    },
+    {
+      "type": "tabs",
+      "theme": {
+        "tone": "light"
+      },
+      "spacing": "normal",
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "section#1858f0b#0",
+        "rawHash": "a3096a140c",
+        "row": 2
+      },
+      "fields": {
+        "heading": [
+          {
+            "_type": "block",
+            "_key": "9_k",
+            "style": "h2",
+            "children": [
+              {
+                "_type": "span",
+                "_key": "9_l",
+                "text": "Questions we get asked",
+                "marks": []
+              }
+            ],
+            "markDefs": []
+          }
+        ],
+        "tabs": [
+          {
+            "label": "Opening hours",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "9_m",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_n",
+                    "text": "Tuesday to Sunday, 7am to 3pm.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ]
+          },
+          {
+            "label": "Allergies",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "9_o",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_p",
+                    "text": "Our kitchen handles wheat, nuts, eggs and dairy.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ]
+          },
+          {
+            "label": "Orders",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "9_q",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_r",
+                    "text": "Large orders need two days' notice.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "columns",
+      "theme": {
+        "tone": "light"
+      },
+      "spacing": "normal",
+      "stackGap": 0,
+      "sourceRef": {
+        "adapter": "elementor",
+        "path": "section#1858f0b#1",
+        "rawHash": "a3096a140c",
+        "row": 2
+      },
+      "fields": {
+        "columns": [
+          {
+            "width": "1/2",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "9_s",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_t",
+                    "text": "An inner section, left column.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ],
+            "media": [],
+            "buttons": []
+          },
+          {
+            "width": "1/2",
+            "body": [
+              {
+                "_type": "block",
+                "_key": "9_u",
+                "style": "normal",
+                "children": [
+                  {
+                    "_type": "span",
+                    "_key": "9_v",
+                    "text": "An inner section, right column.",
+                    "marks": []
+                  }
+                ],
+                "markDefs": []
+              }
+            ],
+            "media": [],
+            "buttons": []
+          }
+        ]
+      }
+    }
+  ],
+  "diagnostics": [],
+  "forms": []
+}
