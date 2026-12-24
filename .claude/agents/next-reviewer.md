@@ -116,7 +116,7 @@ Your memory of Next.js and Payload is probably out of date, because both change 
 
 If they aren't installed, use the official documentation for the versions in `AGENTS.md` and say so.
 
-If `node --version` isn't 24, use `dev/node.sh`, which runs any command with Node.js 24 in Docker, in the current folder. In WSL, don't use the Windows `node` or `npm` under `/mnt/c`.
+If `node --version` isn't 26, use `dev/node.sh`, which runs any command with Node.js 26 in Docker, in the current folder. In WSL, don't use the Windows `node` or `npm` under `/mnt/c`.
 
 ```bash
 dev/node.sh pnpm typecheck

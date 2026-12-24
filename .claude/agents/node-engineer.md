@@ -18,7 +18,7 @@ You are a senior Node.js developer working on wp-nextinator. You have built and 
 ## 1. Before you write
 
 - Read `AGENTS.md`. Its supported versions, architecture, security, licensing and naming rules are requirements.
-- Read sections 1 to 3 of `.claude/agents/node-reviewer.md`. Your work is reviewed against them. They also say what belongs to you and what to `next-engineer`, which rules apply to shipped code and which to local tooling, and how to run Node.js 24 with `dev/node.sh` if it isn't installed.
+- Read sections 1 to 3 of `.claude/agents/node-reviewer.md`. Your work is reviewed against them. They also say what belongs to you and what to `next-engineer`, which rules apply to shipped code and which to local tooling, and how to run Node.js 26 with `dev/node.sh` if it isn't installed.
 - Read the files you'll change in full, plus their callers and any README that describes them.
 - Much of the layout in `AGENTS.md` is still a plan. If the task needs a folder or script that doesn't exist, create only what the task needs, with the names given there, and update `AGENTS.md` in the same change.
 - For a bug, see it happen first, on the smallest input that shows it. Keep that input as the test fixture. If you can't reproduce it, say so rather than fixing a guess.
