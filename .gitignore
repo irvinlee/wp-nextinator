@@ -18,6 +18,9 @@ site-exports/
 # QA agent screenshots and logs
 qa-results/
 
+# Demo scripts and recordings
+demo-recordings/
+
 # Personal AI tool settings
 CLAUDE.local.md
 .claude/settings.local.json
