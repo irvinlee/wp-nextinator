@@ -3,7 +3,7 @@
 # first created, and from setup.sh, so older volumes get new sites too.
 set -euo pipefail
 
-for site in old new block; do
+for site in old new block features; do
   password_var="${site^^}_DB_PASSWORD"
   mariadb --protocol=socket -uroot -p"${MARIADB_ROOT_PASSWORD}" <<SQL
 CREATE DATABASE IF NOT EXISTS wp_${site} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

@@ -13,7 +13,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `converter/` | Command-line converter (TypeScript) (exists) | MIT |
 | `components/` | React components copied into generated apps (exists) | MIT |
 | `prototype/` | Throwaway Next.js test of how closely converted Elementor pages match the originals, and of editing them in Payload, separate from `converter/` (exists) | MIT |
-| `dev/test-sites/` | Docker Compose setup and made-up content for three local WordPress test sites, two with Elementor and one with a block theme, and saved Elementor data in `elementor-data/` (exists) | MIT |
+| `dev/test-sites/` | Docker Compose setup and made-up content for four local WordPress test sites, three with Elementor and one with a block theme, and saved Elementor data in `elementor-data/` (exists) | MIT |
 | `dev/qa/` | Playwright browser launcher for the QA agent in `.claude/agents/qa.md` (exists) | MIT |
 | `dev/wp2emdash/` | Script that runs wp2emdash's Elementor reader on the saved Elementor data, and its output (exists) | MIT |
 | `dev/compare/` | Script that compares converted test pages with their WordPress originals (exists) | MIT |
@@ -40,7 +40,8 @@ composer test                # PHPUnit
 
 # Local test sites (needs Docker), from dev/test-sites/. See its README.md.
 ./setup.sh                   # start the sites, install WordPress, themes and plugins, create test content
-./save-elementor-data.sh     # save both Elementor sites' data to elementor-data/
+./setup.sh features          # the site with nearly every free Elementor feature, not started by default
+./save-elementor-data.sh     # save the old and new sites' Elementor data to elementor-data/
 
 # Without Node.js 26 installed (needs Docker)
 dev/node.sh pnpm test        # works with any command, in the current folder
