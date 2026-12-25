@@ -1,72 +1,74 @@
 # Build our own converter, or use an existing one?
 
-**Status: draft, waiting for the project owner's approval (WPN-12).** Written on 25 December 2026.
-
-## Proposed decision
-
-**Don't start the full build yet. First, test FocusReactive's tool and our prototype on a site with nearly every free Elementor feature, then choose with the rules below.**
-
-Milestones 2 and 3 wait for that result.
+**Decided by the project owner on 26 December 2026 (WPN-12): build our own converter, and use FocusReactive's tool as the benchmark.** The benchmark rules and plan changes below are proposals until they are approved.
 
 ## Why
 
-The proposal lets us continue if "pages look close to the original, and our approach has a clear advantage".
+**We want our own product, with free and repeatable conversions.** FocusReactive's tool can't offer that, because Claude writes part of every site it converts.
 
-| Condition | Met? |
-| --- | --- |
-| Pages look close to the original | **Yes, on pages we made ourselves.** At most 0.63% of pixels differ |
-| Our approach has a clear advantage | **Not shown** |
-| Tested on a real Elementor site, as the proposal planned | **No.** A site with nearly every free feature comes first |
-
-[The comparison](../research/page-comparison.md) weakened the reasons for building our own:
-
-| Expected advantage | What we know now |
-| --- | --- |
-| Better visual match | No. Both are almost identical to the originals |
-| No AI cost | True, but small. FocusReactive's two runs cost 12 and 18 US dollars, far less than building and maintaining our own tool |
-| Repeatable results | Shown on a small scale. FocusReactive's two runs looked nearly the same, but gave different sections and code. We don't know whether users care |
-| Drafts and other private content | Likely, but the plugin doesn't exist yet. WordPress also gives drafts to logged-in users through its REST API, so another tool could add them |
-| A complete report of what wasn't converted | Not yet. Ours also has gaps |
-
-FocusReactive is ahead on scope: it converted the whole public site, including the header, footer and posts. Its result isn't ready to publish, but its known problems look small to fix. We haven't tried.
-
-## The options
-
-| Option | For | Against |
+| | FocusReactive's tool | What we want |
 | --- | --- | --- |
-| **Build our own** | Full control, repeatable, can read everything inside WordPress | By far the most work. About 45 widget types are needed to cover 90% of widgets |
-| **Improve FocusReactive's tool** | Works today, MIT license, much less work | Depends on another project and on AI. Results may vary. Can't see drafts today |
-| **Combine them:** our plugin and checks, their conversion | Keeps the parts that only we would have | Untested. We don't know how well the parts fit |
-| **Stop** | No more cost | Gives up before the most important test |
+| **Cost per site** | 12 to 18 US dollars of AI use on our small test sites | None |
+| **Same site converted twice** | Looks nearly the same, but the sections and code differ | Identical files |
+| **Drafts and private content** | Not converted | Converted, because our plugin reads them inside WordPress |
+| **Site content** | Sent to an AI service | Stays on the developer's computer |
 
-## The test
+**This is a choice about the product, not about quality or effort.** Our tests didn't show that we would match pages better, and building our own is far more work. FocusReactive's tool converted [a site with nearly every free Elementor feature](../research/focusreactive-feature-site.md) without losing a widget, and [two of its problems were quick to fix](../research/focusreactive-fixes.md).
 
-We use a made-up site with nearly every feature of the free Elementor plugin. It costs less than finding a real site, contains nothing private, and shows which feature causes each problem.
+## Options we didn't choose
 
-1. Run FocusReactive's tool on it twice, to see how much its results vary.
-2. Mark every feature as working, partly working or lost.
-3. Run our prototype on it, and check that it keeps and reports everything it can't convert. Its looks aren't scored, because it reads only 8 older widget types.
-4. Fix FocusReactive's empty titles and its missing updates after an edit, to learn how hard it is to improve.
-
-**What this test can't show:** Elementor Pro, add-on plugins, and pages that were edited for years. If the choice is still close, we need a real site before deciding. In any case, we test one before the first release. Its owner must agree that its content is sent to Claude, because FocusReactive's tool does that.
-
-## How we choose afterwards
-
-| If | Then |
+| Option | Why not |
 | --- | --- |
-| FocusReactive's result needs only small fixes, and its two runs are similar | Improve it, or combine it with our plugin. Don't build our own converter |
-| It loses content, breaks layouts or varies a lot, and our approach avoids that | Build our own, as planned |
-| Neither gives a usable start | Stop, or choose a smaller goal |
+| **Improve FocusReactive's tool** | The least work, but it keeps the AI cost and the varying results |
+| **Combine it with our plugin** | Adds drafts, but has the same two problems |
+| **Stop** | Our prototype shows that fixed rules can match the original pages closely |
 
-## Decided either way
+## The benchmark
 
-- **Payload stays the place to edit content.** Both tools work with it. No site owner has tried it yet, so one or two should before the first release. See [the trial](../research/payload-editing.md).
-- **If we build our own, we write our own Elementor reader** and adapt small parts of wp2emdash's where they help. See [the comparison](../research/elementor-reader-choice.md).
-- **Supported versions stay the same, and two targets change.** See [the review](../research/versions-and-targets.md).
+Our converter runs on the same feature site, and is compared using the same screenshots and the same [major and minor rules](../research/page-comparison.md#differences). FocusReactive's saved result is enough, so no new paid run is needed.
 
-## What changes once this is approved
+| Check | FocusReactive's result | Ours must |
+| --- | --- | --- |
+| **Public pages converted** | All 17 | Match it |
+| **Widgets missing** | None | Match it. A widget kept as HTML isn't missing, but must be in the report |
+| **Pixels that differ, desktop** | At most 1.8% | Match it |
+| **Pixels that differ, phone** | At most 4.2%, except one page with 8.8% | Stay within 4.2% on every page |
+| **Interactive widgets** | Counters, the gallery viewer and the phone menu only partly work | Work fully if they are on our widget list |
+| **Edits saved in Payload** | Need another build | Show without another build |
+| **Links to files on the old site** | 15 | None |
+| **Two runs on the same site** | Different code | Identical files |
+| **Drafts** | Missing | Converted, and never public |
+| **Report** | Leaves out several gaps | Lists everything that wasn't converted |
 
-- **Proposal:** add the feature site test to stage 1, the new targets, and FocusReactive's results.
-- **Jira:** add a story for this test to milestone 1. Milestones 2 and 3 keep their tickets, but wait.
-- **`AGENTS.md`:** list Elementor Pro as untested.
-- **Milestone 2 work that already exists** can stay. The extra test site content (WPN-94 and WPN-97) helps with every option. The project folders and checks (WPN-14) are only fully useful if we build our own converter.
+The table uses the tool as FocusReactive publishes it, without our fixes. The feature site has no drafts, so that check runs on the other test sites.
+
+**Check early, not only at the end.** The first check comes after the page layout and basic widgets are converted. If pages that use only those still have major differences, we look at this decision again before building the remaining widgets.
+
+## Risks
+
+- **It's a lot of work.** Our count of 23 live home pages suggests about 45 widget types to cover 90% of widgets. The prototype reads 8 older ones. A short widget list, with the rest kept as HTML, keeps the first version possible.
+- **FocusReactive's tool will improve.** Our advantages must be things AI conversion doesn't give: no cost, identical results and private content.
+- **Neither tool was tested on a real site.** Elementor Pro, add-on plugins and pages edited for years are still unknown. WPN-34 tests three real sites.
+
+## Decided along the way
+
+- **Payload stays the place to edit content.** No site owner has tried it yet, so one or two should before the first release. See [the trial](../research/payload-editing.md).
+- **We write our own Elementor reader** and adapt small parts of wp2emdash's where they help. See [the comparison](../research/elementor-reader-choice.md).
+- **Supported versions stay the same.** See [the review](../research/versions-and-targets.md), which also proposes two changes to the success targets.
+
+## Proposed changes to the plan
+
+The tickets for milestones 2 and 3 already assume our own converter, so none is dropped.
+
+| Where | Change |
+| --- | --- |
+| **New story in milestone 3** | Compare our converter with FocusReactive's result on the feature site: once after WPN-119, and once before WPN-34 |
+| **WPN-110, 113 to 118, 121 and 142** | Remove "Check this subtask against the decision in WPN-12" |
+| **WPN-114** | Add: a new section uses the site's own fonts, colors and spacing |
+| **WPN-117** | Use the feature site for the widget examples instead of making new ones |
+| **WPN-120** | Name the counter and the gallery viewer, which are easy to get only half right |
+| **WPN-135** | Also list search and comments, which the first version doesn't convert |
+| **WPN-138** | Add canonical links |
+| **WPN-34 and WPN-144** | Use the new 90% target, which counts only what the first version covers |
+| **Proposal** | Add this decision, the test results, the new targets, and search as not included |
+| **`AGENTS.md`** | List Elementor Pro as untested |
