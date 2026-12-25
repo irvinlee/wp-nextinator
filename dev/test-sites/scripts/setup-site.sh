@@ -1,10 +1,12 @@
 #!/bin/sh
-# Runs inside a wordpress:cli container. Installs WordPress, the pinned
-# Elementor version and Hello Elementor. Safe to run more than once.
+# Runs inside a wordpress:cli container. Installs WordPress with the pinned
+# theme and plugins, and activates our plugin. Safe to run more than once.
+#
+# THEME is name:version. PLUGINS is a list of them, separated by spaces.
 set -eu
 
 : "${SITE_URL:?}" "${SITE_TITLE:?}" "${ADMIN_USER:?}" "${ADMIN_PASSWORD:?}" \
-  "${ADMIN_EMAIL:?}" "${ELEMENTOR_VERSION:?}" "${HELLO_ELEMENTOR_VERSION:?}"
+  "${ADMIN_EMAIL:?}" "${THEME:?}" "${PLUGINS?}"
 
 # The WordPress container copies core files and writes wp-config.php on start.
 tries=0
@@ -29,19 +31,24 @@ installed_version() {
   wp "$1" get "$2" --field=version 2>/dev/null || true
 }
 
-if [ "$(installed_version theme hello-elementor)" != "$HELLO_ELEMENTOR_VERSION" ]; then
-  wp theme install hello-elementor --version="$HELLO_ELEMENTOR_VERSION" --force
+theme=${THEME%%:*}
+theme_version=${THEME#*:}
+if [ "$(installed_version theme "$theme")" != "$theme_version" ]; then
+  wp theme install "$theme" --version="$theme_version" --force
 fi
-wp theme is-active hello-elementor || wp theme activate hello-elementor
-wp theme auto-updates disable hello-elementor >/dev/null 2>&1 || true
+wp theme is-active "$theme" || wp theme activate "$theme"
+wp theme auto-updates disable "$theme" >/dev/null 2>&1 || true
 
-if [ "$(installed_version plugin elementor)" != "$ELEMENTOR_VERSION" ]; then
-  wp plugin install elementor --version="$ELEMENTOR_VERSION" --force
-fi
-wp plugin is-active elementor || wp plugin activate elementor
-wp plugin auto-updates disable elementor >/dev/null 2>&1 || true
+for plugin_version in $PLUGINS; do
+  plugin=${plugin_version%%:*}
+  version=${plugin_version#*:}
+  if [ "$(installed_version plugin "$plugin")" != "$version" ]; then
+    wp plugin install "$plugin" --version="$version" --force
+  fi
+  wp plugin is-active "$plugin" || wp plugin activate "$plugin"
+  wp plugin auto-updates disable "$plugin" >/dev/null 2>&1 || true
+done
 
-echo "$SITE_URL: WordPress $(wp core version)," \
-  "Elementor $(installed_version plugin elementor)," \
-  "Hello Elementor $(installed_version theme hello-elementor)," \
-  "PHP $(php -r 'echo PHP_VERSION;')"
+wp plugin is-active wp-nextinator || wp plugin activate wp-nextinator
+
+echo "$SITE_URL: WordPress $(wp core version), PHP $(php -r 'echo PHP_VERSION;'), $THEME $PLUGINS"

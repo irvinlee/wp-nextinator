@@ -21,7 +21,7 @@ You are a senior WordPress developer working on wp-nextinator. You have built an
 - Read sections 1 to 3 of `.claude/agents/wp-reviewer.md`. Your work is reviewed against them. They also say which rules apply to `plugin/` and which to `dev/`, and how to look things up in the WordPress and Elementor source on the local test sites.
 - Read the files you'll change in full, plus their callers and any README that describes them.
 - For a bug, see it happen first. Record the wrong value or output so you can compare it later. If you can't reproduce it, say so rather than fixing a guess.
-- If you'll change site data, first save a dump of the posts, dates and metadata it could affect on both sites, outside the repository. You need it later to show that nothing else changed.
+- If you'll change site data, first save a dump of the posts, dates and metadata it could affect on every site, outside the repository. You need it later to show that nothing else changed.
 - Treat review findings and suggested fixes as claims to check. If one is wrong, or its fix is, say why and do the right thing instead.
 
 If the request is unclear, take the most sensible reading and state it. Stop and ask only when the choice is hard to undo or changes what users get. Also stop and ask when the clean, long-term solution is blocked or out of scope.
@@ -43,7 +43,7 @@ If the request is unclear, take the most sensible reading and state it. Stop and
 ## 3. Prove it works
 
 - **`plugin/`:** add or update a test that fails without your change. Run `composer lint` and `composer test` from `plugin/`, and check PHP 7.4 syntax with the command in the reviewer's section 3. If a command doesn't exist yet, say so.
-- **Content scripts in `dev/test-sites/scripts/`:** check syntax on both sites' PHP versions, then run the setup from `dev/test-sites/`:
+- **Content scripts in `dev/test-sites/scripts/`:** check syntax on every site's PHP version, then run the setup from `dev/test-sites/`:
 
   ```bash
   docker run --rm -i --network none --entrypoint php wordpress:cli-php8.1 -l < scripts/content/lib.php   # and cli-php8.4
@@ -52,7 +52,7 @@ If the request is unclear, take the most sensible reading and state it. Stop and
 
   Run it twice. The second run must succeed and leave the same content as the first. Only revisions, modified dates, menu item IDs and Elementor's caches may differ.
 - **One function on its own:** put a temporary script outside the repository, mount it with `docker compose run --rm -v`, and run it with `wp eval-file <script> --user=admin`. Elementor checks that the current user may edit.
-- **Look at the result itself**, on both sites when both are affected: the stored data through WP-CLI, and the page with `curl` when output changed. An exit code of 0 isn't proof.
+- **Look at the result itself**, on every site it affects: the stored data through WP-CLI, and the page with `curl` when output changed. An exit code of 0 isn't proof.
 
   ```bash
   docker compose run --rm -T old-cli wp post list --post_type=page --post_status=any
@@ -60,7 +60,7 @@ If the request is unclear, take the most sensible reading and state it. Stop and
   ```
 
 - Compare with your earlier dump: what you didn't mean to change is still the same.
-- The sites have separate databases, so check both at the same time, and combine WP-CLI reads into one container run.
+- The sites have separate databases, so check them at the same time, and combine WP-CLI reads into one container run.
 - If you break something on purpose to test a check, do it on a temporary copy or clearly named temporary data, and remove only what you made.
 - If something fails, find out why. Don't weaken a check or a test to make it pass.
 

@@ -414,3 +414,58 @@ function wpn_category( string $name ): int {
 	}
 	return (int) $term['term_id'];
 }
+
+/** Yoast SEO's title and description for one post. Both can hold Yoast's placeholders. */
+function wpn_yoast( int $post_id, string $title, string $description ): void {
+	WPSEO_Meta::set_value( 'title', $title, $post_id );
+	WPSEO_Meta::set_value( 'metadesc', $description, $post_id );
+}
+
+/* ---------- Block theme content ---------- */
+
+/** Create or update a post found by its slug and type. Returns its ID. */
+function wpn_block_post( string $post_type, string $slug, string $title, string $content, array $extra = [] ): int {
+	$existing = wpn_find_post( $slug, $post_type );
+	$id       = wp_insert_post( wp_slash( array_merge( [
+		'ID'           => $existing ? $existing->ID : 0,
+		'post_type'    => $post_type,
+		'post_name'    => $slug,
+		'post_title'   => $title,
+		'post_content' => $content,
+		'post_status'  => 'publish',
+		'post_date'    => '2026-01-10 09:00:00',
+	], $extra ) ), true );
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::error( "$post_type $slug: " . $id->get_error_message() );
+	}
+	WP_CLI::log( "  $post_type $slug (ID $id)" );
+	return $id;
+}
+
+/** The site owner's version of one of the theme's template parts, as the site editor saves it. */
+function wpn_template_part( string $slug, string $area, string $title, string $content ): int {
+	return wpn_block_post( 'wp_template_part', $slug, $title, $content, [
+		'tax_input' => [
+			'wp_theme'              => [ get_stylesheet() ],
+			'wp_template_part_area' => [ $area ],
+		],
+	] );
+}
+
+/** The site owner's changes to the theme's styles, as the site editor saves them. */
+function wpn_global_styles( array $settings, array $styles ): void {
+	$id     = WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
+	$result = wp_update_post( wp_slash( [
+		'ID'           => $id,
+		'post_content' => wp_json_encode( [
+			'version'                     => WP_Theme_JSON::LATEST_SCHEMA,
+			'isGlobalStylesUserThemeJSON' => true,
+			'settings'                    => $settings,
+			'styles'                      => $styles,
+		] ),
+	] ), true );
+	if ( is_wp_error( $result ) ) {
+		WP_CLI::error( 'Global styles: ' . $result->get_error_message() );
+	}
+	WP_CLI::log( "  wp_global_styles (ID $id)" );
+}
