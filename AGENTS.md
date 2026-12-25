@@ -105,7 +105,7 @@ Prefer a service's REST API over its MCP server or connector whenever the API is
 ## Supported versions
 
 - **Plugin:** PHP 7.4+ and WordPress 6.8+. PHP 8 syntax and functions break it on supported servers, even if they work on yours.
-- **Elementor:** 3.35+. Handle both the older data format and the newer one (4.0+).
+- **Elementor:** 3.35+. Handle both the older data format and the newer one (4.0+). Elementor Pro is untested, so don't call it supported.
 - **Converter and generated apps:** Node.js 26, Next.js 16.5, React 19, Payload 3.
 
 ## Architecture rules
