@@ -4,7 +4,7 @@
 
 ## Proposed decision
 
-**Don't start the full build yet. First, run FocusReactive's tool and our prototype on one real Elementor site, then choose with the rules below.**
+**Don't start the full build yet. First, test FocusReactive's tool and our prototype on a site with nearly every free Elementor feature, then choose with the rules below.**
 
 Milestones 2 and 3 wait for that result.
 
@@ -16,15 +16,15 @@ The proposal lets us continue if "pages look close to the original, and our appr
 | --- | --- |
 | Pages look close to the original | **Yes, on pages we made ourselves.** At most 0.63% of pixels differ |
 | Our approach has a clear advantage | **Not shown** |
-| Tested on a real Elementor site, as the proposal planned | **No** |
+| Tested on a real Elementor site, as the proposal planned | **No.** A site with nearly every free feature comes first |
 
 [The comparison](../research/page-comparison.md) weakened the reasons for building our own:
 
 | Expected advantage | What we know now |
 | --- | --- |
 | Better visual match | No. Both are almost identical to the originals |
-| No AI cost | True, but small. FocusReactive's run cost about 18 US dollars, far less than building and maintaining our own tool |
-| Repeatable results | Shown on a small scale. We don't know how much FocusReactive's results vary, or whether users care |
+| No AI cost | True, but small. FocusReactive's two runs cost 12 and 18 US dollars, far less than building and maintaining our own tool |
+| Repeatable results | Shown on a small scale. FocusReactive's two runs looked nearly the same, but gave different sections and code. We don't know whether users care |
 | Drafts and other private content | Likely, but the plugin doesn't exist yet. WordPress also gives drafts to logged-in users through its REST API, so another tool could add them |
 | A complete report of what wasn't converted | Not yet. Ours also has gaps |
 
@@ -41,12 +41,14 @@ FocusReactive is ahead on scope: it converted the whole public site, including t
 
 ## The test
 
-1. Choose one real Elementor site that we may copy, with 10 to 20 pages. Its owner must agree that the content is sent to Claude, because FocusReactive's tool does that.
-2. Run both tools on it, and FocusReactive's tool twice, to see how much its results vary.
-3. Compare them with `dev/compare/`, and count the widgets that each one handles.
+We use a made-up site with nearly every feature of the free Elementor plugin. It costs less than finding a real site, contains nothing private, and shows which feature causes each problem.
+
+1. Run FocusReactive's tool on it twice, to see how much its results vary.
+2. Mark every feature as working, partly working or lost.
+3. Run our prototype on it, and check that it keeps and reports everything it can't convert. Its looks aren't scored, because it reads only 8 older widget types.
 4. Fix FocusReactive's empty titles and its missing updates after an edit, to learn how hard it is to improve.
 
-The site and everything made from it stay out of this repository.
+**What this test can't show:** Elementor Pro, add-on plugins, and pages that were edited for years. If the choice is still close, we need a real site before deciding. In any case, we test one before the first release. Its owner must agree that its content is sent to Claude, because FocusReactive's tool does that.
 
 ## How we choose afterwards
 
@@ -64,7 +66,7 @@ The site and everything made from it stay out of this repository.
 
 ## What changes once this is approved
 
-- **Proposal:** add the real-site test to stage 1, the new targets, and FocusReactive's results.
-- **Jira:** add a story for the real-site test to milestone 1. Milestones 2 and 3 keep their tickets, but wait.
+- **Proposal:** add the feature site test to stage 1, the new targets, and FocusReactive's results.
+- **Jira:** add a story for this test to milestone 1. Milestones 2 and 3 keep their tickets, but wait.
 - **`AGENTS.md`:** list Elementor Pro as untested.
 - **Milestone 2 work that already exists** can stay. The extra test site content (WPN-94 and WPN-97) helps with every option. The project folders and checks (WPN-14) are only fully useful if we build our own converter.
