@@ -20,7 +20,7 @@
 | Option | Why not |
 | --- | --- |
 | **Improve FocusReactive's tool** | The least work, but it keeps the AI cost and the varying results |
-| **Combine it with our plugin** | Adds drafts, but has the same two problems |
+| **Combine it with our plugin** | Adds drafts, but keeps the AI cost, the varying results and sending content to an AI service |
 | **Stop** | Our prototype shows that fixed rules can match the original pages closely |
 
 ## The benchmark
@@ -30,17 +30,25 @@ Our converter runs on the same feature site, and is compared using the same kind
 | Check | FocusReactive's result | Ours must |
 | --- | --- | --- |
 | **Public pages converted** | All 17 | Match it |
+| **Other old addresses** | Category, tag and date archives and feeds are lost | Work or redirect |
 | **Widgets missing** | None | Match it. A widget kept as HTML isn't missing, but must be in the report |
 | **Pixels that differ, desktop** | At most 1.8% | Match it |
 | **Pixels that differ, phone** | At most 4.2%, except one page with 8.8% | Stay within 4.2% on every page |
-| **Interactive widgets** | Counters, the gallery viewer and the phone menu only partly work | Work fully if they are on our widget list |
+| **Interactive widgets** | Counters and the gallery viewer only partly work | Work fully if they are on our widget list |
+| **Search** | Shows, but does nothing | Be in the report |
+| **Header, footer and phone menu** | The phone menu shows all submenu items at once | Look like the original. The menu works by mouse, touch and keyboard |
 | **Edits saved in Payload** | Need another build | Show without another build |
+| **New sections in Payload** | Looked right on the small site, not tested on this one | Use the site's own fonts, colors and spacing |
 | **Links to files on the old site** | 15 | None |
 | **Two runs on the same site** | Different code | Identical files |
-| **Drafts** | Missing | Converted, and never public |
+| **Drafts and private pages** | Missing | Converted, and never public |
 | **Report** | Leaves out several gaps | Lists everything that wasn't converted |
 
-The table uses the tool as FocusReactive publishes it, without our fixes. The feature site has no drafts, so that check runs on the other test sites.
+- **FocusReactive's column** uses the tool as they publish it, without our fixes. We compared the code of two runs on the small site only.
+- **The pixel limits cover every page,** also those with widgets kept as HTML, because kept HTML must look like the original (WPN-133).
+- **Pixels are measured** [as for FocusReactive](../research/focusreactive-feature-site.md#how-the-pixels-were-measured), with the calendar left out, because it shows the current month.
+- **Our widget list** comes from WPN-117, and must be in this repository before the first comparison. The report shows which share of the site's widgets became components. WPN-117 also has to settle whether the 90% target applies to this site, because it uses nearly every widget, while real sites use a few types most of the time.
+- **We added a draft and a private page** to the site after FocusReactive's run. Visitors can't see them, so its result stays valid.
 
 **Check early, not only at the end (WPN-146).** The first check comes after the page layout and basic widgets are converted. If pages that use only those still have major differences, we look at this decision again before building the remaining widgets.
 

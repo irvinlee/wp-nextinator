@@ -23,7 +23,7 @@ The project isn't ready to publish, though:
 | --- | --- |
 | **Visual match** | At most 0.45% of pixels differ on the four Elementor pages. See [the page comparison](page-comparison.md) |
 | **Missing content** | No visible text or image is missing on any of the 9 pages. The hidden "Skip to content" link for keyboard and screen reader users is gone |
-| **Drafts** | The draft page and draft post are missing, and its final report doesn't mention them. The tool sees only public pages |
+| **Drafts** | The draft page, the draft post and WordPress's default Privacy Policy draft are missing, and its final report doesn't mention them. The tool sees only public pages |
 | **Manual work** | One approval of the project settings. After that it ran by itself |
 | **Time** | 27 minutes |
 | **Running cost** | About 18 US dollars at API prices, as recorded by Claude Code: 12 for Opus 5.6 and 6 for Sonnet 5.6. A subscription covers it differently |
@@ -70,7 +70,7 @@ We ran the tool again on 25 December, on the same site with the same version, mo
 | **Lint** | One error | No errors |
 
 - **Same problems both times:** empty page titles, no canonical links, the broken "News" and "your dashboard" links, plain text in tabs, missing drafts that the report doesn't mention, and no code that refreshes a page after an edit.
-- **Different code:** of 56 files that both projects have, 30 differ. Another 14 exist only in the first and 24 only in the second. Generated type files aren't counted.
+- **Different code:** of 66 files that both projects have, 32 differ, not counting fonts. Another 14 exist only in the first and 24 only in the second.
 - **What this means:** running the tool again gives a new project, not an update of the old one. Changes made by hand after the first run would have to be made again.
 
 [A third run](focusreactive-feature-site.md) used a larger site with nearly every free Elementor feature.

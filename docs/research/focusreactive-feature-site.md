@@ -13,6 +13,32 @@ Same tool version, model and mode as those runs. It finished in 59 minutes and c
 | **Desktop, 1280 px** | At most 1.8% |
 | **Phone, 390 px** | At most 4.2%, except 8.8% on "Elementor 4 elements", where shorter accordion titles move everything below them up |
 
+### How the pixels were measured
+
+An adapted copy of `dev/compare/compare.mjs` compared whole pages, with header and footer. A pixel counts as different when a color channel is off by more than 32 out of 255. Before each screenshot, it scrolled through the page, waited two seconds for animations, set videos to their first frame and hid embedded maps and players. Carousels kept moving. The original and the converted page were captured at the same time, so the calendar showed the same month.
+
+| Page | 1280 px | 390 px |
+| --- | --- | --- |
+| Home | 0.681% | 0.663% |
+| Services | 1.201% | 1.412% |
+| Contact | 0.361% | 0.716% |
+| Text | 1.834% | 4.248% |
+| Media | 0.765% | 3.636% |
+| Interactive | 0.142% | 1.214% |
+| Layout | 0.000% | 2.555% |
+| Styling | 1.313% | 2.220% |
+| WordPress widgets | 1.021% | 1.185% |
+| Elementor 4 elements | 0.098% | 8.769% |
+| Elementor 4 design | 0.469% | 0.342% |
+| Link page | 0.005% | 0.075% |
+| Sample page | 0.000% | 1.125% |
+| Hello world | 0.238% | 1.407% |
+| A new oven | 0.000% | 2.333% |
+| How to slice rye | 0.000% | 3.276% |
+| Spring opening hours | 0.000% | 4.114% |
+
+The adapted script isn't in the repository. WPN-147 adds the feature site to ours.
+
 ## Feature by feature
 
 | Result | Features |
@@ -39,5 +65,5 @@ The site has 44 kinds of section with named fields. Shared Elementor 4 parts are
 
 - **One run.** The earlier runs show that sections and code change each time.
 - **Simple content.** Most pictures are plain colors, which hides small picture flaws and lowers the percentages.
-- **Not on this site:** drafts, private pages, Elementor Pro, add-on plugins and pages that were edited for years.
+- **Not on this site during the run:** drafts we wrote, private pages, Elementor Pro, add-on plugins and pages that were edited for years.
 - Editing was tested through Payload's API, not by a person in the admin screen.

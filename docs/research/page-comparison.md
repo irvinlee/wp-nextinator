@@ -26,7 +26,7 @@ They differ in other ways:
 
 ## What this means for the decision
 
-- **The strongest case against building our own:** for 12 to 18 US dollars and 27 minutes, an existing tool with an MIT license converted the whole public site, including parts we haven't started. It matched the original as closely as a prototype built for these exact pages. Some of its gaps, such as empty titles and pages that don't update, look small to fix, though we didn't try. We could use or improve it instead.
+- **The strongest case against building our own:** for 12 to 18 US dollars and 27 minutes, an existing tool with an MIT license converted the whole public site, including parts we haven't started. It matched the original as closely as a prototype built for these exact pages. One of its gaps, pages that don't update, was [quick to fix](focusreactive-fixes.md). We didn't try to fix the empty titles. We could use or improve it instead.
 - **A close visual match isn't enough to stand out.** FocusReactive already has it for a whole small site, though the result isn't ready to publish.
 - **What could set us apart:**
   - Repeatable results without AI cost. The prototype shows this on a small scale.
@@ -103,5 +103,5 @@ FocusReactive's project isn't in this repository, and running the tool again may
 
 - One browser (Chromium) and one theme.
 - The tables cover two widths. Thirteen more, from 360 to 1920, were checked once, with at most 0.9% (ours) and 1.2% (theirs) of pixels different and nothing missing.
-- FocusReactive's tool ran on the new site only. The tables and images show its first run.
+- FocusReactive's results here are from its first run, on the new site only. [A later run](focusreactive-feature-site.md) used the feature site.
 - We compared our own work with a competitor's. The same script and rules were used for both.
