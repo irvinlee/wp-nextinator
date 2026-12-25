@@ -28,6 +28,7 @@ The "Crust" rating shows stars here but not on the original, where Elementor doe
 - **Fixed this time:** page titles are correct, because Claude noticed the tool's flaw and worked around it. Text in tabs can have links and bold text.
 - **Still there:** an edit saved in Payload doesn't appear on the public page until the site is built again.
 - **New:** 15 links in the content still point to the old site: videos, sound and full-size pictures. They break when WordPress is switched off.
+- **Fixed later:** we [fixed the refresh problem and the old links](focusreactive-fixes.md) in a copy of the tool.
 - **Report:** its closing message names the main gaps, but not the gallery viewer, the phone menu, the tabs or the refresh problem. The generated README points to a `REVIEW.md` that doesn't exist.
 
 ## Editing
