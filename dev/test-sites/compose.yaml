@@ -1,4 +1,5 @@
-# Two local WordPress + Elementor sites for development. Local use only:
+# Three local WordPress sites for development, two with Elementor and one with
+# a block theme. Local use only:
 # ports bind to 127.0.0.1 and the default passwords are throwaway values.
 # See README.md.
 name: wpn-test-sites
@@ -19,6 +20,11 @@ x-new-db: &new-db
   WORDPRESS_DB_USER: wp_new
   WORDPRESS_DB_PASSWORD: ${NEW_DB_PASSWORD:-new-local-only}
 
+x-block-db: &block-db
+  WORDPRESS_DB_NAME: wp_block
+  WORDPRESS_DB_USER: wp_block
+  WORDPRESS_DB_PASSWORD: ${BLOCK_DB_PASSWORD:-block-local-only}
+
 x-cli-common: &cli-common
   user: "33:33"
   profiles: [cli]
@@ -28,7 +34,6 @@ x-site-admin: &site-admin
   ADMIN_USER: ${ADMIN_USER:-admin}
   ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin-local-only}
   ADMIN_EMAIL: admin@example.com
-  HELLO_ELEMENTOR_VERSION: 3.5.2
 
 services:
   db:
@@ -37,6 +42,7 @@ services:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-local-only}
       OLD_DB_PASSWORD: ${OLD_DB_PASSWORD:-old-local-only}
       NEW_DB_PASSWORD: ${NEW_DB_PASSWORD:-new-local-only}
+      BLOCK_DB_PASSWORD: ${BLOCK_DB_PASSWORD:-block-local-only}
     volumes:
       - db:/var/lib/mysql
       - ./db-init:/docker-entrypoint-initdb.d:ro
@@ -58,6 +64,7 @@ services:
       <<: [*wp-config, *old-db]
     volumes:
       - old-wp:/var/www/html
+      - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
 
   # Current versions: newer Elementor data format, and pages mixing both.
   new-wp:
@@ -71,6 +78,21 @@ services:
       <<: [*wp-config, *new-db]
     volumes:
       - new-wp:/var/www/html
+      - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
+
+  # Current WordPress with a block theme, without Elementor.
+  block-wp:
+    image: wordpress:7.2-php8.4-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BLOCK_PORT:-8083}:80"
+    environment:
+      <<: [*wp-config, *block-db]
+    volumes:
+      - block-wp:/var/www/html
+      - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
 
   old-cli:
     <<: *cli-common
@@ -80,9 +102,11 @@ services:
       <<: [*wp-config, *old-db, *site-admin]
       SITE_URL: http://localhost:${OLD_PORT:-8081}
       SITE_TITLE: Old Format Test Site
-      ELEMENTOR_VERSION: 3.35.9
+      THEME: hello-elementor:3.5.2
+      PLUGINS: elementor:3.35.9
     volumes:
       - old-wp:/var/www/html
+      - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
       - ./scripts:/scripts:ro
 
   new-cli:
@@ -93,12 +117,30 @@ services:
       <<: [*wp-config, *new-db, *site-admin]
       SITE_URL: http://localhost:${NEW_PORT:-8082}
       SITE_TITLE: New Format Test Site
-      ELEMENTOR_VERSION: 4.4.4
+      THEME: hello-elementor:3.5.2
+      PLUGINS: elementor:4.4.4 wordpress-seo:29.1
     volumes:
       - new-wp:/var/www/html
+      - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
+      - ./scripts:/scripts:ro
+
+  block-cli:
+    <<: *cli-common
+    image: wordpress:cli-php8.4
+    depends_on: [block-wp]
+    environment:
+      <<: [*wp-config, *block-db, *site-admin]
+      SITE_URL: http://localhost:${BLOCK_PORT:-8083}
+      SITE_TITLE: Block Theme Test Site
+      THEME: twentytwentyfive:1.5
+      PLUGINS: ""
+    volumes:
+      - block-wp:/var/www/html
+      - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
       - ./scripts:/scripts:ro
 
 volumes:
   db:
   old-wp:
   new-wp:
+  block-wp:
