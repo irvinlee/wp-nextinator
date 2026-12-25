@@ -1,12 +1,13 @@
 # Local test sites
 
-Three WordPress sites, two with Elementor and one with a block theme, run with Docker Compose, for developing and testing the plugin and converter. All content on them is made up.
+Four WordPress sites, three with Elementor and one with a block theme, run with Docker Compose, for developing and testing the plugin and converter. All content on them is made up.
 
 | Site | URL | WordPress | PHP | Theme | Plugins | Purpose |
 | --- | --- | --- | --- | --- | --- | --- |
 | Old | http://localhost:8081 | 6.8 | 8.1 | Hello Elementor 3.5.2 | Elementor 3.35.9 | Oldest supported versions, older data format |
 | New | http://localhost:8082 | 7.2 | 8.4 | Hello Elementor 3.5.2 | Elementor 4.4.4, Yoast SEO 29.1 | Current versions, newer data format, and pages mixing both |
 | Block | http://localhost:8083 | 7.2 | 8.4 | Twenty Twenty-Five 1.5 | none | Pages made with blocks, and a customized block theme |
+| Features | http://localhost:8087 | 7.2 | 8.4 | Hello Elementor 3.5.2 | Elementor 4.4.4 | Nearly every feature of the free Elementor plugin. Only starts when asked for |
 
 They share one MariaDB 11.8 server, with a separate database for each site. Automatic updates are off, so the versions stay pinned. The plugin in `plugin/` is mounted into every site and activated, so code changes show up right away.
 
@@ -44,12 +45,37 @@ On the block site, the content comes from `scripts/content/create-block-content.
 | Header, footer, navigation, styles | The site owner's changes to Twenty Twenty-Five, stored as the site editor stores them. Its other templates are untouched |
 | Cardamom buns are back | Post |
 
+### Feature site
+
+`./setup.sh features` starts this site alone. Its content comes from `scripts/content/create-feature-content.php` and the files in `scripts/content/features/`:
+
+| Page | What it covers |
+| --- | --- |
+| Home (`/`), Services, Contact | Features mixed the way a small business site does |
+| `/features-text/` | Headings, text, buttons, alerts, dividers, text on a path, HTML, a shortcode |
+| `/features-media/` | Images, galleries, carousels, video, audio, maps, icons |
+| `/features-interactive/` | Tabs, accordions, toggles, tabs inside tabs, counters, progress bars, ratings, testimonials |
+| `/features-layout/` | Rows, wrapping, order, grid, sections, columns, settings per screen size |
+| `/features-styling/` | Backgrounds, borders, shadows, shapes, hover styles, animations, site colors and fonts |
+| `/features-wordpress-widgets/` | WordPress's own widgets inside Elementor |
+| `/features-elementor-4-elements/` | Every free Elementor 4 element |
+| `/features-elementor-4-design/` | Classes, variables, a component with overrides, hover and focus styles, screen sizes, interactions |
+| `/features-link-page/` | Link page, chat button and floating bar |
+
+The script stops if a free widget or element isn't used on any page and has no reason in `WPN_UNUSED_WIDGETS`. It also stops at a setting or value that Elementor doesn't have, because Elementor saves those and then ignores them.
+
+- **Not covered:** Elementor Pro, add-on plugins, custom CSS and content from older Elementor versions.
+- **Needs the internet:** maps, YouTube, SoundCloud and Google Fonts.
+- **Changes by itself:** the calendar shows the current month, and counters, carousels, videos and animations move. Allow for that when comparing screenshots.
+- **Font Awesome stars:** the "Crust" rating shows no stars. Elementor doesn't load their font on that page.
+
 ## Use
 
 Needs Docker with Compose. Run from this folder:
 
 ```bash
-./setup.sh                 # start all sites, install everything, create content (safe to rerun)
+./setup.sh                 # start the old, new and block sites, install everything, create content (safe to rerun)
+./setup.sh features        # the same, only for the sites you name
 docker compose stop        # stop, keeping all data
 docker compose start       # start again
 docker compose down -v     # delete the sites and all their data

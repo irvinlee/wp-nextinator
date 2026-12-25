@@ -161,7 +161,7 @@ function a_image( int $attachment_id ): array {
  */
 function a_element( string $type, array $settings = [], array $children = [], array $style_props = [] ): array {
 	$id       = wpn_id();
-	$is_layout = in_array( $type, [ 'e-flexbox', 'e-div-block' ], true );
+	$is_layout = null !== Plugin::$instance->elements_manager->get_element_types( $type );
 	$styles   = [];
 
 	if ( $style_props ) {
@@ -327,6 +327,9 @@ function wpn_count_elements( array $elements, array &$counts = [] ): array {
 					$counts['(style props)'] = ( $counts['(style props)'] ?? 0 ) + count( $variant['props'] ?? [] );
 				}
 			}
+		}
+		if ( ! empty( $el['interactions']['items'] ) ) {
+			$counts['(interactions)'] = ( $counts['(interactions)'] ?? 0 ) + count( $el['interactions']['items'] );
 		}
 		if ( ! empty( $el['elements'] ) ) {
 			wpn_count_elements( $el['elements'], $counts );

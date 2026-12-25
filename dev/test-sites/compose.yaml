@@ -1,5 +1,5 @@
-# Three local WordPress sites for development, two with Elementor and one with
-# a block theme. Local use only:
+# Local WordPress sites for development, three with Elementor and one with a
+# block theme. Local use only:
 # ports bind to 127.0.0.1 and the default passwords are throwaway values.
 # See README.md.
 name: wpn-test-sites
@@ -25,6 +25,11 @@ x-block-db: &block-db
   WORDPRESS_DB_USER: wp_block
   WORDPRESS_DB_PASSWORD: ${BLOCK_DB_PASSWORD:-block-local-only}
 
+x-features-db: &features-db
+  WORDPRESS_DB_NAME: wp_features
+  WORDPRESS_DB_USER: wp_features
+  WORDPRESS_DB_PASSWORD: ${FEATURES_DB_PASSWORD:-features-local-only}
+
 x-cli-common: &cli-common
   user: "33:33"
   profiles: [cli]
@@ -43,6 +48,7 @@ services:
       OLD_DB_PASSWORD: ${OLD_DB_PASSWORD:-old-local-only}
       NEW_DB_PASSWORD: ${NEW_DB_PASSWORD:-new-local-only}
       BLOCK_DB_PASSWORD: ${BLOCK_DB_PASSWORD:-block-local-only}
+      FEATURES_DB_PASSWORD: ${FEATURES_DB_PASSWORD:-features-local-only}
     volumes:
       - db:/var/lib/mysql
       - ./db-init:/docker-entrypoint-initdb.d:ro
@@ -94,6 +100,20 @@ services:
       - block-wp:/var/www/html
       - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
 
+  # Current versions, with nearly every feature of the free Elementor plugin.
+  features-wp:
+    image: wordpress:7.2-php8.4-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FEATURES_PORT:-8087}:80"
+    environment:
+      <<: [*wp-config, *features-db]
+    volumes:
+      - features-wp:/var/www/html
+      - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
+
   old-cli:
     <<: *cli-common
     image: wordpress:cli-php8.1
@@ -139,8 +159,24 @@ services:
       - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
       - ./scripts:/scripts:ro
 
+  features-cli:
+    <<: *cli-common
+    image: wordpress:cli-php8.4
+    depends_on: [features-wp]
+    environment:
+      <<: [*wp-config, *features-db, *site-admin]
+      SITE_URL: http://localhost:${FEATURES_PORT:-8087}
+      SITE_TITLE: Feature Test Site
+      THEME: hello-elementor:3.5.2
+      PLUGINS: elementor:4.4.4
+    volumes:
+      - features-wp:/var/www/html
+      - ../../plugin:/var/www/html/wp-content/plugins/wp-nextinator:ro
+      - ./scripts:/scripts:ro
+
 volumes:
   db:
   old-wp:
   new-wp:
   block-wp:
+  features-wp:
