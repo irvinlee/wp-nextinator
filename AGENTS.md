@@ -80,6 +80,10 @@ Before saying a change is done, run the tests, type check and lint for each part
 
 `@agent-next-engineer` builds and fixes the generated app, its React components and its Payload setup, then checks them in a production build. Give it a feature, a bug or findings from `@agent-next-reviewer`. It follows the same standards as the reviewer, so change those in `.claude/agents/next-reviewer.md`. It edits files but doesn't commit, push or deploy. Use `@agent-qa` afterwards to check looks and interaction in a browser.
 
+## Demo recordings
+
+The `demo-recording` skill records a browser demo as an MP4 or GIF, with title cards, captions and a visible pointer. Ask for a demo or screen recording, or type `/demo-recording`. It needs Docker. Demo scripts and videos go to `demo-recordings/`, which git ignores.
+
 ## External services
 
 Prefer a service's REST API over its MCP server or connector whenever the API is available, meaning the service has one that covers the task and any credentials it needs are already set up. Official command-line tools that call the API, such as `gh`, count as the API.
