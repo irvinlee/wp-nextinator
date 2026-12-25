@@ -1,0 +1,11 @@
+{
+  "name": "@wp-nextinator/format",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Versioned JSON Schema for the wp-nextinator export package",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  }
+}

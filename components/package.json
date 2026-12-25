@@ -1,0 +1,11 @@
+{
+  "name": "@wp-nextinator/components",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React components copied into apps made by wp-nextinator",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  }
+}
