@@ -1,6 +1,6 @@
 # Build our own converter, or use an existing one?
 
-**Decided by the project owner on 26 December 2026 (WPN-12): build our own converter, and use FocusReactive's tool as the benchmark.** The benchmark rules and plan changes below are proposals until they are approved.
+**Decided by the project owner on 26 December 2026 (WPN-12): build our own converter, and use FocusReactive's tool as the benchmark.**
 
 ## Why
 
@@ -25,7 +25,7 @@
 
 ## The benchmark
 
-Our converter runs on the same feature site, and is compared using the same screenshots and the same [major and minor rules](../research/page-comparison.md#differences). FocusReactive's saved result is enough, so no new paid run is needed.
+Our converter runs on the same feature site, and is compared using the same kind of screenshots and the same [major and minor rules](../research/page-comparison.md#differences). FocusReactive's saved result is enough, so no new paid run is needed.
 
 | Check | FocusReactive's result | Ours must |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Our converter runs on the same feature site, and is compared using the same scre
 
 The table uses the tool as FocusReactive publishes it, without our fixes. The feature site has no drafts, so that check runs on the other test sites.
 
-**Check early, not only at the end.** The first check comes after the page layout and basic widgets are converted. If pages that use only those still have major differences, we look at this decision again before building the remaining widgets.
+**Check early, not only at the end (WPN-146).** The first check comes after the page layout and basic widgets are converted. If pages that use only those still have major differences, we look at this decision again before building the remaining widgets.
 
 ## Risks
 
@@ -54,21 +54,10 @@ The table uses the tool as FocusReactive publishes it, without our fixes. The fe
 
 - **Payload stays the place to edit content.** No site owner has tried it yet, so one or two should before the first release. See [the trial](../research/payload-editing.md).
 - **We write our own Elementor reader** and adapt small parts of wp2emdash's where they help. See [the comparison](../research/elementor-reader-choice.md).
-- **Supported versions stay the same.** See [the review](../research/versions-and-targets.md), which also proposes two changes to the success targets.
+- **Supported versions stay the same.** See [the review](../research/versions-and-targets.md), which also explains the two changes to the success targets.
 
-## Proposed changes to the plan
+## What changed in the plan
 
-The tickets for milestones 2 and 3 already assume our own converter, so none is dropped.
+The tickets for milestones 2 and 3 already assumed our own converter, so none was dropped. WPN-146 adds the benchmark to milestone 3, and small additions to other tickets cover what these tests taught us.
 
-| Where | Change |
-| --- | --- |
-| **New story in milestone 3** | Compare our converter with FocusReactive's result on the feature site: once after WPN-119, and once before WPN-34 |
-| **WPN-110, 113 to 118, 121 and 142** | Remove "Check this subtask against the decision in WPN-12" |
-| **WPN-114** | Add: a new section uses the site's own fonts, colors and spacing |
-| **WPN-117** | Use the feature site for the widget examples instead of making new ones |
-| **WPN-120** | Name the counter and the gallery viewer, which are easy to get only half right |
-| **WPN-135** | Also list search and comments, which the first version doesn't convert |
-| **WPN-138** | Add canonical links |
-| **WPN-34 and WPN-144** | Use the new 90% target, which counts only what the first version covers |
-| **Proposal** | Add this decision, the test results, the new targets, and search as not included |
-| **`AGENTS.md`** | List Elementor Pro as untested |
+**Search and comments aren't converted in the first version.** The report lists them.

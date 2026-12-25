@@ -1,6 +1,6 @@
 # Supported versions and success targets
 
-Checked on 25 December 2026 for WPN-70, as input for [the WPN-12 decision](../decisions/build-or-reuse.md).
+Checked on 25 December 2026 for WPN-70, as input for [the WPN-12 decision](../decisions/build-or-reuse.md). The project owner approved both target changes on 26 December 2026.
 
 ## Supported versions
 
@@ -23,7 +23,7 @@ Checked on 25 December 2026 for WPN-70, as input for [the WPN-12 decision](../de
 
 ## Success targets
 
-| Target in the proposal | Realistic? | Proposal |
+| Target in the first proposal | Realistic? | Result |
 | --- | --- | --- |
 | Every published post, page and media file is in the new site or listed in the report | Yes, but not met yet. The prototype's report leaves out the posts, the sample page, the header and the footer | Keep |
 | Every old public URL works or redirects | Not tested | Keep |
@@ -37,13 +37,13 @@ Our test pages reach 100%, but only because the prototype was built for them.
 
 The proposal counted widgets on 23 live Elementor home pages. Ten types made up 81% of the widgets, and it took about 45 types to reach 90%. Many of the rest came from add-on plugins, which the first version keeps as HTML on purpose. So the target counts widgets that we decided not to convert.
 
-**Proposed new target:** at least 90% of the widgets and blocks **that the first version covers** become React components on each test site. The report also shows the share of all widgets, without a target.
+**New target:** at least 90% of the widgets and blocks **that the first version covers** become React components on each test site. The report also shows the share of all widgets, without a target.
 
 This leaves out add-on widgets, forms, popups and dynamic post listings, as in the proposal's scope. The number stays provisional until we count widgets on real sites.
 
 ### The new editing target
 
-**Proposed:** a change saved in Payload shows on the site without another build, and a new section added in Payload uses the site's own fonts, colors and spacing.
+**New target:** a change saved in Payload shows on the site without another build, and a new section added in Payload uses the site's own fonts, colors and spacing.
 
 FocusReactive's result fails the first half, and our prototype fails the second.
 
