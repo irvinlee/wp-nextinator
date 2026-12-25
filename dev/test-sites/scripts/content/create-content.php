@@ -313,7 +313,7 @@ update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home );
 
 WP_CLI::log( 'Posts:' );
-wpn_post( 'cardamom-buns-are-back', 'Cardamom buns are back', "<!-- wp:paragraph -->\n<p>After a short break, the cardamom buns return this Saturday.</p>\n<!-- /wp:paragraph -->", '2026-02-14 08:00:00', [ 'News' ] );
+$buns = wpn_post( 'cardamom-buns-are-back', 'Cardamom buns are back', "<!-- wp:paragraph -->\n<p>After a short break, the cardamom buns return this Saturday.</p>\n<!-- /wp:paragraph -->", '2026-02-14 08:00:00', [ 'News' ] );
 wpn_post( 'how-we-feed-our-starter', 'How we feed our starter', "<!-- wp:paragraph -->\n<p>Our starter, Doughvid, gets fed twice a day with equal parts flour and water.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Why it matters</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Flavor</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>Rise</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->", '2026-03-02 08:00:00', [ 'Baking' ] );
 wpn_post( 'closed-for-the-holidays', 'Closed for the holidays', "<!-- wp:paragraph -->\n<p>We close from 24 December to 2 January.</p>\n<!-- /wp:paragraph -->", '2026-12-01 08:00:00', [ 'News' ] );
 wpn_post( 'new-rye-recipe', 'A new rye recipe', "<!-- wp:paragraph -->\n<p>Draft: notes on the new rye.</p>\n<!-- /wp:paragraph -->", '2026-12-20 08:00:00', [ 'Baking' ], 'draft' );
@@ -355,6 +355,16 @@ $locations           = get_theme_mod( 'nav_menu_locations', [] );
 $locations['menu-1'] = $menu_id;
 set_theme_mod( 'nav_menu_locations', $locations );
 WP_CLI::log( "Menu: $position items in the header" );
+
+/* ---------- Yoast SEO titles and descriptions ---------- */
+
+if ( 'new' === $site ) {
+	// The other pages and posts keep Yoast's defaults.
+	wpn_yoast( $home, 'Handmade bread on Juniper Lane', 'A small made-up bakery that bakes every loaf by hand.' );
+	wpn_yoast( $menu, '%%title%% %%sep%% Bread, buns and coffee', 'Sourdough, rye and cardamom buns, baked fresh each morning.' );
+	wpn_yoast( $buns, 'Cardamom buns: back this Saturday', '%%excerpt%%' );
+	WP_CLI::log( 'Yoast SEO: custom titles and descriptions on 3 items' );
+}
 
 Plugin::$instance->files_manager->clear_cache();
 WP_CLI::success( "Content created on the $site site" );

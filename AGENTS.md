@@ -13,7 +13,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | `converter/` | Command-line converter (TypeScript) (exists) | MIT |
 | `components/` | React components copied into generated apps (exists) | MIT |
 | `prototype/` | Throwaway Next.js test of how closely converted Elementor pages match the originals, and of editing them in Payload, separate from `converter/` (exists) | MIT |
-| `dev/test-sites/` | Docker Compose setup and made-up content for two local WordPress + Elementor test sites, and their saved Elementor data in `elementor-data/` (exists) | MIT |
+| `dev/test-sites/` | Docker Compose setup and made-up content for three local WordPress test sites, two with Elementor and one with a block theme, and saved Elementor data in `elementor-data/` (exists) | MIT |
 | `dev/qa/` | Playwright browser launcher for the QA agent in `.claude/agents/qa.md` (exists) | MIT |
 | `dev/wp2emdash/` | Script that runs wp2emdash's Elementor reader on the saved Elementor data, and its output (exists) | MIT |
 | `dev/node.sh` | Runs a command with Node.js 26 in Docker, for computers without it (exists) | MIT |
@@ -38,8 +38,8 @@ composer lint                # PHPCS: WordPress standard, plus PHP 7.4 compatibi
 composer test                # PHPUnit
 
 # Local test sites (needs Docker), from dev/test-sites/. See its README.md.
-./setup.sh                   # start both sites, install WordPress and Elementor, create test content
-./save-elementor-data.sh     # save both sites' Elementor data to elementor-data/
+./setup.sh                   # start the sites, install WordPress, themes and plugins, create test content
+./save-elementor-data.sh     # save both Elementor sites' data to elementor-data/
 
 # Without Node.js 26 installed (needs Docker)
 dev/node.sh pnpm test        # works with any command, in the current folder
@@ -59,7 +59,7 @@ Before saying a change is done, run the tests, type check and lint for each part
 
 - New worktrees start from `origin/main`, so uncommitted and unpushed work isn't in them.
 - Claude Code copies the ignored files listed in `.worktreeinclude`. A plain `git worktree add` doesn't.
-- All worktrees share one pair of test sites. Running `setup.sh` in a worktree switches those sites to that worktree's scripts and content. For a separate pair, run `COMPOSE_PROJECT_NAME=wpn-<name> OLD_PORT=8083 NEW_PORT=8084 ./setup.sh`, and use the same variables with every later `docker compose` command. Delete the pair with `docker compose down -v` before removing the worktree.
+- All worktrees share one set of test sites. Running `setup.sh` in a worktree switches those sites to that worktree's scripts and content. For a separate set, run `COMPOSE_PROJECT_NAME=wpn-<name> OLD_PORT=8084 NEW_PORT=8085 BLOCK_PORT=8086 ./setup.sh`, and use the same variables with every later `docker compose` command. Delete the set with `docker compose down -v` before removing the worktree.
 
 ## QA agent
 

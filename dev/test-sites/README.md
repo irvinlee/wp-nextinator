@@ -1,17 +1,18 @@
 # Local test sites
 
-Two WordPress sites with Elementor, run with Docker Compose, for developing and testing the plugin and converter. All content on them is made up.
+Three WordPress sites, two with Elementor and one with a block theme, run with Docker Compose, for developing and testing the plugin and converter. All content on them is made up.
 
-| Site | URL | WordPress | PHP | Elementor | Purpose |
-| --- | --- | --- | --- | --- | --- |
-| Old | http://localhost:8081 | 6.8 | 8.1 | 3.35.9 | Oldest supported versions, older data format |
-| New | http://localhost:8082 | 7.2 | 8.4 | 4.4.4 | Current versions, newer data format, and pages mixing both |
+| Site | URL | WordPress | PHP | Theme | Plugins | Purpose |
+| --- | --- | --- | --- | --- | --- | --- |
+| Old | http://localhost:8081 | 6.8 | 8.1 | Hello Elementor 3.5.2 | Elementor 3.35.9 | Oldest supported versions, older data format |
+| New | http://localhost:8082 | 7.2 | 8.4 | Hello Elementor 3.5.2 | Elementor 4.4.4, Yoast SEO 29.1 | Current versions, newer data format, and pages mixing both |
+| Block | http://localhost:8083 | 7.2 | 8.4 | Twenty Twenty-Five 1.5 | none | Pages made with blocks, and a customized block theme |
 
-Both use the Hello Elementor theme (3.5.2) and share one MariaDB 11.8 server, with a separate database for each site. Automatic updates are off, so the versions stay pinned.
+They share one MariaDB 11.8 server, with a separate database for each site. Automatic updates are off, so the versions stay pinned. The plugin in `plugin/` is mounted into every site and activated, so code changes show up right away.
 
 ## Test content
 
-`setup.sh` creates the same made-up content each time (a fictional bakery), from `scripts/content/create-content.php`:
+`setup.sh` creates the same made-up content each time (a fictional bakery). On the two Elementor sites it comes from `scripts/content/create-content.php`:
 
 | Page | Sites | What it covers |
 | --- | --- | --- |
@@ -23,6 +24,8 @@ Both use the Hello Elementor theme (3.5.2) and share one MariaDB 11.8 server, wi
 
 Also: global colors and fonts in the Elementor kit (used by older-format widgets through `__globals__`), three Elementor 4 global variables on the new site, three placeholder images, four posts with fixed dates (one a draft) in two categories, and a header menu with pages, a category and a custom link.
 
+On the new site, Yoast SEO has a custom title and description for the front page, Our menu and one post, two of them with Yoast's placeholders. Everything else keeps Yoast's defaults.
+
 Pages are saved through Elementor's own `Document::save()`, which validates each element. The script then compares the saved `_elementor_data` with what it sent and stops with an error if Elementor dropped any element, style or style property, or changed any element's settings. Element IDs come from the page slug, so reruns save identical data. Global variable IDs are random, because Elementor makes them.
 
 Things the content shows about the data:
@@ -30,12 +33,23 @@ Things the content shows about the data:
 - `_elementor_version` on a page is the Elementor version that last saved it, not the format of its elements. On the new site, older-format pages also say `4.4.4`. Detect the format per element: Elementor 4 elements have typed settings (`{"$$type": ..., "value": ...}`), a `styles` field and a `version` field.
 - Elementor 4 has no `background-color` style property. It uses `background` with a `color` inside, and silently drops properties it doesn't know.
 
+On the block site, the content comes from `scripts/content/create-block-content.php`:
+
+| Content | What it covers |
+| --- | --- |
+| Welcome (`/`, front page) | Nested blocks: group, columns, heading, paragraph, buttons, image with a caption |
+| Our bread (`/our-bread/`) | Media and text, a nested list, a quote |
+| Winter menu | Draft page |
+| Opening hours | Reusable block, used on both published pages |
+| Header, footer, navigation, styles | The site owner's changes to Twenty Twenty-Five, stored as the site editor stores them. Its other templates are untouched |
+| Cardamom buns are back | Post |
+
 ## Use
 
 Needs Docker with Compose. Run from this folder:
 
 ```bash
-./setup.sh                 # start both sites, install everything, create content (safe to rerun)
+./setup.sh                 # start all sites, install everything, create content (safe to rerun)
 docker compose stop        # stop, keeping all data
 docker compose start       # start again
 docker compose down -v     # delete the sites and all their data
@@ -52,7 +66,7 @@ docker compose run --rm new-cli wp option get siteurl
 
 ## Saved Elementor data
 
-`elementor-data/` holds the Elementor data of both sites as JSON, so other work can use it without Docker. After changing the test content, run both commands from the same worktree, because the sites hold the content of the last `setup.sh` run:
+`elementor-data/` holds the data of both Elementor sites as JSON, so other work can use it without Docker. After changing the test content, run both commands from the same worktree, because the sites hold the content of the last `setup.sh` run:
 
 ```bash
 ./setup.sh
@@ -68,7 +82,7 @@ docker compose run --rm new-cli wp option get siteurl
 - `viewport_md` and `viewport_lg` are the smallest tablet and desktop widths, so mobile ends at 767 px and tablet at 1024 px.
 - Pages without Elementor data are left out. The image files aren't saved, only their URLs.
 - Saving twice gives identical files. After `docker compose down -v`, the global variables get new random IDs, so the files change.
-- Image URLs contain the site's port. Save from the default ports, not from a worktree's separate pair of sites.
+- Image URLs contain the site's port. Save from the default ports, not from a worktree's separate set of sites.
 - The script stops with an error, and keeps the previous files, if a site isn't running, a page's data is invalid, or a site has Elementor global classes, which it doesn't save yet.
 
 ## Security
@@ -77,4 +91,4 @@ These sites are for your own computer only. Ports bind to `127.0.0.1`, and the d
 
 ## Not covered
 
-No official WordPress image pairs WordPress 6.8 with PHP 7.4, the oldest PHP the plugin supports. PHP 7.4 compatibility needs a separate check.
+No official WordPress image pairs WordPress 6.8 with PHP 7.4, the oldest PHP the plugin supports. The checks in `plugin/` cover PHP 7.4 instead.

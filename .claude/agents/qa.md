@@ -83,6 +83,7 @@ Use the URL you were given. Otherwise use the local test sites described in `dev
 
 - Old format: http://localhost:8081
 - New format: http://localhost:8082
+- Block theme, no Elementor: http://localhost:8083
 
 If a check applies to both formats, run it on both. Confirm the target responds first (`curl -sS -o /dev/null -w '%{http_code}' URL`). If it's down, report the checks as blocked and give the command that starts it. Don't start, stop or reset services yourself.
 
