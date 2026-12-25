@@ -11,7 +11,7 @@ So I built an *-inator*. With one zap, it takes a WordPress site and turns it in
 ...With the owner's permission, obviously. It's open source. I'm evil, not *rude*.
 
 > [!WARNING]
-> **You can't convert a site with this yet.** Yes, yes, I did the whole speech and the inator isn't finished. We have a working prototype and three test sites. The export plugin and the converter are still being built, so don't cancel your WordPress hosting. That's not a scheme, that's just good advice.
+> **You can't convert a site with this yet.** Yes, yes, I did the whole speech and the inator isn't finished. We have a working prototype and four test sites. The export plugin and the converter are still being built, so don't cancel your WordPress hosting. That's not a scheme, that's just good advice.
 
 ## The scheme, in five diabolical steps
 
