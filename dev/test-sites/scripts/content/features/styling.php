@@ -33,9 +33,9 @@ return static function (): array {
 			'background_hover_transition' => f_size( 0.6 ),
 		] ),
 		f_row( 'Turned, scaled and moved', [
-			c_widget( 'button', [ 'text' => 'Turned', '_transform_rotate_popover' => 'transform', '_transform_rotateZ_effect' => f_size( -8, 'deg' ) ] ),
+			c_widget( 'button', [ 'text' => 'Turned', '_transform_rotate_popover' => 'transform', '_transform_rotateZ_effect' => f_size( -8 ) ] ),
 			c_widget( 'button', [ 'text' => 'Larger on hover', '_transform_scale_popover_hover' => 'transform', '_transform_scale_effect_hover' => f_size( 1.3 ), '_transform_transition_hover' => f_size( 400 ) ] ),
-			c_widget( 'button', [ 'text' => 'Moved and slanted', '_transform_translate_popover' => 'transform', '_transform_translateY_effect' => f_size( 12 ), '_transform_skew_popover' => 'transform', '_transform_skewX_effect' => f_size( 12, 'deg' ) ] ),
+			c_widget( 'button', [ 'text' => 'Moved and slanted', '_transform_translate_popover' => 'transform', '_transform_translateY_effect' => f_size( 12 ), '_transform_skew_popover' => 'transform', '_transform_skewX_effect' => f_size( 12 ) ] ),
 		] ),
 		f_feature( 'Appears while scrolling', $moving ),
 		f_feature( 'Site colors and fonts', [

@@ -1,7 +1,8 @@
 <?php
 /**
  * Creates pages that use nearly every feature of the free Elementor plugin.
- * Safe to rerun: everything is found by its name and updated in place.
+ * Safe to rerun: everything is found by its name and updated in place, except
+ * the menu's items, which are recreated.
  *
  * Run inside a wordpress:cli container:
  *   wp eval-file /scripts/content/create-feature-content.php --user=admin --context=admin
@@ -9,7 +10,6 @@
  * The bakery, people and text are invented.
  */
 
-use Elementor\Core\Frontend\Performance;
 use Elementor\Modules\Components\Components_Repository;
 use Elementor\Modules\Components\Documents\Component;
 use Elementor\Modules\GlobalClasses\Global_Classes_Parser;
@@ -19,6 +19,7 @@ use Elementor\Plugin;
 
 require __DIR__ . '/lib.php';
 require __DIR__ . '/features/helpers.php';
+require __DIR__ . '/features/check-settings.php';
 
 /** Free widgets that no page uses, each with the reason. */
 const WPN_UNUSED_WIDGETS = [
@@ -40,6 +41,7 @@ if ( ! is_admin() ) {
 
 $plugin = Plugin::$instance;
 $kit    = $plugin->kits_manager->get_active_kit();
+$design = $kit->get_meta( '_elementor_page_settings' );
 
 /* ---------- Site-wide design ---------- */
 
@@ -50,7 +52,7 @@ $font = static fn( string $id, string $title, string $family, string $weight ): 
 	'typography_font_family' => $family,
 	'typography_font_weight' => $weight,
 ];
-$kit->save( [ 'settings' => array_merge( (array) $kit->get_meta( '_elementor_page_settings' ), [
+$kit->save( [ 'settings' => array_merge( is_array( $design ) ? $design : [], [
 	'system_colors'             => [
 		[ '_id' => 'primary', 'title' => 'Primary', 'color' => '#7A3E1D' ],
 		[ '_id' => 'secondary', 'title' => 'Secondary', 'color' => '#E9C46A' ],
@@ -86,8 +88,14 @@ foreach ( [
 	[ 'brand-crust', 'global-color-variable', '#7A3E1D' ],
 	[ 'heading-font', 'global-font-variable', 'Playfair Display' ],
 ] as [ $label, $type, $value ] ) {
-	$found = $variable_service->find_by_label_or_id( $label )
-		?: $variable_service->create( [ 'label' => $label, 'type' => $type, 'value' => $value ] )['variable'];
+	$found = $variable_service->find_by_label_or_id( $label );
+	if ( ! $found ) {
+		$found = $variable_service->create( [ 'label' => $label, 'type' => $type, 'value' => $value ] )['variable'];
+	} elseif ( $found['type'] !== $type ) {
+		WP_CLI::error( "Variable $label is a {$found['type']}, but the pages need a $type. Elementor can't change a variable's type. Delete it in Elementor's Variables Manager, then run setup.sh again." );
+	} elseif ( $found['value'] !== $value ) {
+		$variable_service->update( $found['id'], [ 'value' => $value ] );
+	}
 	$GLOBALS['wpn_variables'][ $label ] = $found['id'];
 }
 
@@ -136,6 +144,8 @@ foreach ( [
 ] as [ $slug, $title, $text, $date, $category ] ) {
 	wp_set_post_tags( wpn_post( $slug, $title, "<!-- wp:paragraph -->\n<p>$text</p>\n<!-- /wp:paragraph -->", $date, [ $category ] ), [ 'bakery', strtolower( $category ) ] );
 }
+
+wpn_date_default_post( '2026-12-25 08:16:00' );
 
 $menu                = wp_get_nav_menu_object( 'Main menu' );
 $GLOBALS['wpn_menu'] = $menu ? $menu->term_id : wp_create_nav_menu( 'Main menu' );
@@ -217,26 +227,58 @@ $page_ids = [];
 foreach ( $pages as $slug => $page ) {
 	$page_ids[ $slug ] = wpn_elementor_page( $slug, $page['title'], $page['elements'] );
 }
+foreach ( [
+	[ 'features-draft', 'Unfinished page', 'draft', 'Quillberry tart, not on sale yet.' ],
+	[ 'features-private', 'Staff notes', 'private', 'The spare key is behind the marrowgrain flour.' ],
+] as [ $slug, $title, $status, $text ] ) {
+	wpn_reset_ids( $slug );
+	wpn_elementor_page( $slug, $title, [ f_feature( $title, [ f_text( "<p>$text</p>" ) ] ) ], $status );
+}
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $page_ids['home'] );
 wpn_page_menu( $GLOBALS['wpn_menu'], $page_ids );
 
 $plugin->files_manager->clear_cache();
-WP_CLI::success( count( $pages ) . ' pages created' );
+WP_CLI::success( count( $pages ) . ' public pages, a draft and a private page created' );
+
+/**
+ * WordPress dates its first post and comment at the time of installation. The
+ * post, archive and comment widgets show them, so they get a fixed date.
+ */
+function wpn_date_default_post( string $date ): void {
+	$post = wpn_find_post( 'hello-world', 'post' );
+	if ( ! $post ) {
+		WP_CLI::error( "WordPress's first post, hello-world, is missing. Delete the site with docker compose down -v, then run setup.sh again." );
+	}
+	$gmt   = get_gmt_from_date( $date );
+	$dated = wp_update_post( [ 'ID' => $post->ID, 'post_date' => $date, 'post_date_gmt' => $gmt, 'edit_date' => true ], true );
+	if ( is_wp_error( $dated ) ) {
+		WP_CLI::error( 'Post hello-world: ' . $dated->get_error_message() );
+	}
+	foreach ( get_comments( [ 'post_id' => $post->ID ] ) as $comment ) {
+		wp_update_comment( [ 'comment_ID' => $comment->comment_ID, 'comment_date' => $date, 'comment_date_gmt' => $gmt ] );
+	}
+}
 
 /** A file in the media library. An existing one keeps its ID and URL. */
 function wpn_media_file( string $slug, string $title, string $extension, string $contents ): int {
-	$existing = wpn_find_post( $slug, 'attachment' );
-	if ( $existing ) {
-		file_put_contents( get_attached_file( $existing->ID ), $contents );
-		return $existing->ID;
-	}
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
-	$tmp = wp_tempnam( "$slug.$extension" );
-	file_put_contents( $tmp, $contents );
-	$id = media_handle_sideload( [ 'name' => "$slug.$extension", 'tmp_name' => $tmp ], 0, $title, [ 'post_name' => $slug, 'post_date' => '2026-01-05 09:00:00' ] );
+
+	$existing = wpn_find_post( $slug, 'attachment' );
+	if ( $existing ) {
+		$id   = wp_update_post( [ 'ID' => $existing->ID, 'post_title' => $title ], true );
+		$file = get_attached_file( $existing->ID );
+		if ( ! file_exists( $file ) || md5_file( $file ) !== md5( $contents ) ) {
+			file_put_contents( $file, $contents );
+			wp_update_attachment_metadata( $existing->ID, wp_generate_attachment_metadata( $existing->ID, $file ) );
+		}
+	} else {
+		$tmp = wp_tempnam( "$slug.$extension" );
+		file_put_contents( $tmp, $contents );
+		$id = media_handle_sideload( [ 'name' => "$slug.$extension", 'tmp_name' => $tmp ], 0, $title, [ 'post_name' => $slug, 'post_date' => '2026-01-05 09:00:00' ] );
+	}
 	if ( is_wp_error( $id ) ) {
 		WP_CLI::error( "File $slug: " . $id->get_error_message() );
 	}
@@ -272,55 +314,6 @@ function wpn_page_menu( int $menu_id, array $page_ids ): void {
 	}
 	set_theme_mod( 'nav_menu_locations', [ 'menu-1' => $menu_id, 'menu-2' => $menu_id ] );
 	WP_CLI::log( "Menu: $position items" );
-}
-
-/**
- * Lists settings that Elementor doesn't have, and values it doesn't offer.
- * Elementor saves both without complaint, and then ignores them.
- */
-function wpn_setting_problems( string $slug, array $elements ): array {
-	$problems = [];
-	foreach ( $elements as $element ) {
-		$name = $element['widgetType'] ?? $element['elType'];
-		$type = isset( $element['widgetType'] )
-			? Plugin::$instance->widgets_manager->get_widget_types( $name )
-			: Plugin::$instance->elements_manager->get_element_types( $name );
-		if ( ! $type || $type instanceof Pro_Widget_Promotion ) {
-			$problems[] = "$slug: $name isn't an element of the free Elementor plugin";
-			continue;
-		}
-		if ( ! method_exists( $type, 'get_props_schema' ) ) {
-			Performance::set_use_style_controls( true );
-			$controls = $type->get_controls();
-			Performance::set_use_style_controls( false );
-
-			$globals  = $element['settings']['__globals__'] ?? [];
-			$settings = array_diff_key( $element['settings'], [ '__globals__' => true, '_title' => true, '_column_size' => true ] );
-			foreach ( array_keys( $settings + $globals ) as $key ) {
-				$control = $controls[ $key ] ?? $controls[ preg_replace( '/_(tablet|mobile)$/', '', $key ) ] ?? null;
-				if ( ! $control || ( ! isset( $controls[ $key ] ) && empty( $control['is_responsive'] ) ) ) {
-					$problems[] = "$slug: $name has no setting $key";
-				} elseif ( isset( $settings[ $key ] ) && ! wpn_is_offered( $control, $settings[ $key ] ) ) {
-					$problems[] = "$slug: {$settings[ $key ]} isn't a value of $key in $name";
-				}
-			}
-		}
-		$problems = array_merge( $problems, wpn_setting_problems( $slug, $element['elements'] ) );
-	}
-	return $problems;
-}
-
-/** @param mixed $value */
-function wpn_is_offered( array $control, $value ): bool {
-	if ( empty( $control['options'] ) || ! is_scalar( $value ) ) {
-		return true;
-	}
-	$offered = [];
-	foreach ( $control['options'] as $option => $details ) {
-		// Some lists are divided into groups, each with its own options.
-		$offered = array_merge( $offered, isset( $details['options'] ) ? array_keys( $details['options'] ) : [ $option ] );
-	}
-	return in_array( (string) $value, array_map( 'strval', $offered ), true );
 }
 
 /** Stops if a free widget or element isn't on any page and has no reason in WPN_UNUSED_WIDGETS. */

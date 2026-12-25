@@ -58,15 +58,18 @@ On the block site, the content comes from `scripts/content/create-block-content.
 | `/features-layout/` | Rows, wrapping, order, grid, sections, columns, settings per screen size |
 | `/features-styling/` | Backgrounds, borders, shadows, shapes, hover styles, animations, site colors and fonts |
 | `/features-wordpress-widgets/` | WordPress's own widgets inside Elementor |
-| `/features-elementor-4-elements/` | Every free Elementor 4 element |
+| `/features-elementor-4-elements/` | Every free Elementor 4 element, except the two on the design page: `e-div-block` and `e-component` |
 | `/features-elementor-4-design/` | Classes, variables, a component with overrides, hover and focus styles, screen sizes, interactions |
 | `/features-link-page/` | Link page, chat button and floating bar |
+| `features-draft`, `features-private` | A draft and a private page. Each has a made-up word, "Quillberry" and "marrowgrain", that visitors must never find |
 
-The script stops if a free widget or element isn't used on any page and has no reason in `WPN_UNUSED_WIDGETS`. It also stops at a setting or value that Elementor doesn't have, because Elementor saves those and then ignores them.
+The script stops if a free widget or element isn't used on any page and has no reason in `WPN_UNUSED_WIDGETS`. It also stops at settings that Elementor doesn't have, and at options, switches, animations, units and site colors or fonts that it doesn't offer, because Elementor saves those and then ignores them. It doesn't check free values, such as text and links, or settings inside WordPress's own widgets.
 
 - **Not covered:** Elementor Pro, add-on plugins, custom CSS and content from older Elementor versions.
 - **Needs the internet:** maps, YouTube, SoundCloud and Google Fonts.
 - **Changes by itself:** the calendar shows the current month, and counters, carousels, videos and animations move. Allow for that when comparing screenshots.
+- **Fixed dates:** WordPress's own first post and comment get the date 25 December 2026, so they look the same after every new setup.
+- **Video:** `media/warm-oven.webm` is a color gradient that we generated with FFmpeg's `gradients` filter.
 - **Font Awesome stars:** the "Crust" rating shows no stars. Elementor doesn't load their font on that page.
 
 ## Use
@@ -92,7 +95,7 @@ docker compose run --rm new-cli wp option get siteurl
 
 ## Saved Elementor data
 
-`elementor-data/` holds the data of both Elementor sites as JSON, so other work can use it without Docker. After changing the test content, run both commands from the same worktree, because the sites hold the content of the last `setup.sh` run:
+`elementor-data/` holds the data of the old and new sites as JSON, so other work can use it without Docker. After changing the test content, run both commands from the same worktree, because the sites hold the content of the last `setup.sh` run:
 
 ```bash
 ./setup.sh

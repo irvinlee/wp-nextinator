@@ -52,7 +52,7 @@ return static function (): array {
 		] ),
 		f_feature( 'Progress bars', [
 			c_widget( 'progress', [ 'title' => 'Sourdough', 'percent' => f_size( 80, '%' ), 'inner_text' => 'Nearly sold out' ] ),
-			c_widget( 'progress', [ 'title' => 'Rye', 'percent' => f_size( 35, '%' ), 'progress_type' => 'warning', 'inner_text' => 'Plenty left', 'display_percentage' => 'hide' ] ),
+			c_widget( 'progress', [ 'title' => 'Rye', 'percent' => f_size( 35, '%' ), 'progress_type' => 'warning', 'inner_text' => 'Plenty left', 'display_percentage' => '' ] ),
 		] ),
 		f_row( 'Ratings', [
 			c_widget( 'rating', [ 'rating_scale' => f_size( 5 ), 'rating_value' => 3.7 ] ),

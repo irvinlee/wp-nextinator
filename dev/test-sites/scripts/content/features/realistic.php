@@ -34,7 +34,7 @@ return static function (): array {
 			c_container( [
 				f_heading( 'What people say', 'h2', [ 'align' => 'center' ] ),
 				c_widget( 'testimonial', [ 'testimonial_content' => 'The rye is worth the walk.', 'testimonial_image' => c_image_setting( $rye ), 'testimonial_name' => 'Pim Alder', 'testimonial_job' => 'Neighbor' ] ),
-				c_widget( 'image-carousel', [ 'carousel_name' => 'Our breads', 'carousel' => f_gallery( [ $loaf, $rye, $buns ] ), 'thumbnail_size' => 'medium', 'slides_to_show' => '2', 'slides_to_show_mobile' => '1', 'autoplay' => 'no' ] ),
+				c_widget( 'image-carousel', [ 'carousel_name' => 'Our breads', 'carousel' => f_gallery( [ $loaf, $rye, $buns ] ), 'thumbnail_size' => 'medium', 'slides_to_show' => '2', 'slides_to_show_mobile' => '1', 'autoplay' => '' ] ),
 			], $cream ),
 		],
 		'services' => static fn(): array => [

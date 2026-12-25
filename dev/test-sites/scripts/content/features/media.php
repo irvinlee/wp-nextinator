@@ -44,8 +44,8 @@ return static function (): array {
 			c_widget( 'image-gallery', [ 'wp_gallery' => f_gallery( array_values( $GLOBALS['wpn_images'] ) ), 'gallery_columns' => '5', 'thumbnail_size' => 'medium', 'open_lightbox' => 'yes' ] ),
 		] ),
 		f_feature( 'Carousels', [
-			c_widget( 'image-carousel', [ 'carousel_name' => 'Several slides', 'carousel' => f_gallery( array_values( $GLOBALS['wpn_images'] ) ), 'thumbnail_size' => 'medium', 'slides_to_show' => '3', 'slides_to_scroll' => '1', 'slides_to_show_mobile' => '1', 'navigation' => 'both', 'autoplay' => 'no', 'caption_type' => 'title' ] ),
-			c_widget( 'image-carousel', [ 'carousel_name' => 'One fading slide', 'carousel' => f_gallery( [ $loaf, $counter, $oven ] ), 'thumbnail_size' => 'large', 'slides_to_show' => '1', 'navigation' => 'dots', 'effect' => 'fade', 'autoplay' => 'no' ] ),
+			c_widget( 'image-carousel', [ 'carousel_name' => 'Several slides', 'carousel' => f_gallery( array_values( $GLOBALS['wpn_images'] ) ), 'thumbnail_size' => 'medium', 'slides_to_show' => '3', 'slides_to_scroll' => '1', 'slides_to_show_mobile' => '1', 'navigation' => 'both', 'autoplay' => '', 'caption_type' => 'title' ] ),
+			c_widget( 'image-carousel', [ 'carousel_name' => 'One fading slide', 'carousel' => f_gallery( [ $loaf, $counter, $oven ] ), 'thumbnail_size' => 'large', 'slides_to_show' => '1', 'navigation' => 'dots', 'effect' => 'fade', 'autoplay' => '' ] ),
 		] ),
 		f_feature( 'Video', [
 			c_widget( 'video', [ 'video_type' => 'hosted', 'hosted_url' => [ 'id' => $video, 'url' => wp_get_attachment_url( $video ) ], 'aspect_ratio' => '169', 'mute' => 'yes', 'loop' => 'yes' ] ),

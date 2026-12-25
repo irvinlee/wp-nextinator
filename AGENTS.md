@@ -41,7 +41,7 @@ composer test                # PHPUnit
 # Local test sites (needs Docker), from dev/test-sites/. See its README.md.
 ./setup.sh                   # start the sites, install WordPress, themes and plugins, create test content
 ./setup.sh features          # the site with nearly every free Elementor feature, not started by default
-./save-elementor-data.sh     # save both Elementor sites' data to elementor-data/
+./save-elementor-data.sh     # save the old and new sites' Elementor data to elementor-data/
 
 # Without Node.js 26 installed (needs Docker)
 dev/node.sh pnpm test        # works with any command, in the current folder
