@@ -1,6 +1,6 @@
 # Which Elementor widgets become React components?
 
-**Draft for WPN-117, 30 December 2026. The project owner hasn't approved the list yet.**
+Decided for WPN-117. The project owner approved the list on 31 December 2026.
 
 The first version turns **27 widgets** in the older format and **13 elements** in the Elementor 4 format into React components. Every other widget is kept as HTML and listed in the report.
 
