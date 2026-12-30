@@ -1,0 +1,76 @@
+{
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "base",
+          "name": "Base",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "custom-crust",
+          "name": "Crust",
+          "color": "#7A3E1D"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#FFF8EC"
+    },
+    "spacing": {
+      "blockGap": "1.2rem"
+    }
+  },
+  "customizations": {
+    "settings": {
+      "color": {
+        "palette": [
+          {
+            "slug": "custom-crust",
+            "name": "Crust",
+            "color": "#7A3E1D"
+          }
+        ]
+      }
+    },
+    "styles": {
+      "color": {
+        "background": "#FFF8EC"
+      }
+    }
+  },
+  "templates": [
+    {
+      "slug": "page",
+      "title": "Pages",
+      "area": null,
+      "isCustomized": false,
+      "content": "<!-- wp:template-part {\"slug\":\"header\"} /-->\n\n<!-- wp:post-content /-->\n\n<!-- wp:template-part {\"slug\":\"footer\"} /-->"
+    }
+  ],
+  "templateParts": [
+    {
+      "slug": "header",
+      "title": "Header",
+      "area": "header",
+      "isCustomized": true,
+      "content": "<!-- wp:site-title /-->\n\n<!-- wp:navigation {\"ref\":61} /-->"
+    },
+    {
+      "slug": "footer",
+      "title": "Footer",
+      "area": "footer",
+      "isCustomized": false,
+      "content": "<!-- wp:paragraph -->\n<p>Juniper Lane Bakery</p>\n<!-- /wp:paragraph -->"
+    }
+  ],
+  "navigations": [
+    {
+      "id": 61,
+      "title": "Main navigation",
+      "content": "<!-- wp:navigation-link {\"label\":\"Catering\",\"type\":\"page\",\"id\":11,\"url\":\"https://juniper-lane.example/catering/\",\"kind\":\"post-type\"} /-->"
+    }
+  ]
+}

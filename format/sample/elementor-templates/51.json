@@ -1,0 +1,47 @@
+{
+  "id": 51,
+  "title": "Product",
+  "type": "component",
+  "status": "publish",
+  "conditions": [],
+  "overridableProps": {
+    "props": {
+      "product-name": {
+        "overrideKey": "product-name",
+        "label": "Name",
+        "elementId": "b1b2c3d",
+        "propKey": "title"
+      }
+    },
+    "groups": {
+      "items": {},
+      "order": []
+    }
+  },
+  "elementor": {
+    "version": "4.4.4",
+    "settings": {},
+    "elements": [
+      {
+        "id": "b1b2c3d",
+        "elType": "widget",
+        "widgetType": "e-heading",
+        "version": "4.4.4",
+        "settings": {
+          "title": {
+            "$$type": "overridable",
+            "value": {
+              "override_key": "product-name",
+              "origin_value": {
+                "$$type": "escaped-html",
+                "value": "Country sourdough"
+              }
+            }
+          }
+        },
+        "styles": [],
+        "elements": []
+      }
+    ]
+  }
+}

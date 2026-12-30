@@ -1,0 +1,57 @@
+{
+  "id": 5,
+  "name": "Main menu",
+  "locations": ["primary"],
+  "items": [
+    {
+      "label": "Catering",
+      "url": "https://juniper-lane.example/catering/",
+      "item": {
+        "kind": "page",
+        "id": 11
+      },
+      "opensInNewTab": false,
+      "rel": "",
+      "titleAttribute": "",
+      "cssClasses": [],
+      "children": [
+        {
+          "label": "Weddings",
+          "url": "https://juniper-lane.example/catering/weddings/",
+          "item": {
+            "kind": "page",
+            "id": 12
+          },
+          "opensInNewTab": false,
+          "rel": "",
+          "titleAttribute": "",
+          "cssClasses": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "News",
+      "url": "https://juniper-lane.example/category/news/",
+      "item": {
+        "kind": "category",
+        "id": 2
+      },
+      "opensInNewTab": false,
+      "rel": "",
+      "titleAttribute": "",
+      "cssClasses": [],
+      "children": []
+    },
+    {
+      "label": "Order online",
+      "url": "https://example.com/order",
+      "item": null,
+      "opensInNewTab": true,
+      "rel": "nofollow",
+      "titleAttribute": "Opens our shop",
+      "cssClasses": ["highlight"],
+      "children": []
+    }
+  ]
+}

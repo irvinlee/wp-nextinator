@@ -1,0 +1,1363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wp-nextinator-export-v1",
+  "title": "wp-nextinator export package, version 1",
+  "description": "Each file in a package follows one of the definitions below. README.md says which one. Three keywords are our own, and other validators ignore them: `refersTo` and `refersToItem` mark references to other items, and `packageFile` marks paths to files in the package.",
+  "$defs": {
+    "manifest": {
+      "description": "`manifest.json`: what made this package, and what is in it.",
+      "type": "object",
+      "required": ["format", "formatVersion", "exportedAt", "pluginVersion", "software", "counts"],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "description": "Always `wp-nextinator`.",
+          "type": "string",
+          "const": "wp-nextinator"
+        },
+        "formatVersion": {
+          "description": "The version of this format.",
+          "type": "integer",
+          "const": 1
+        },
+        "exportedAt": {
+          "description": "When the export finished.",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "pluginVersion": {
+          "description": "The version of the export plugin.",
+          "type": "string",
+          "minLength": 1
+        },
+        "software": {
+          "description": "The versions the site runs.",
+          "type": "object",
+          "required": ["wordpress", "php", "theme", "parentTheme", "isBlockTheme", "pageBuilders", "seoPlugin"],
+          "additionalProperties": false,
+          "properties": {
+            "wordpress": {
+              "description": "The WordPress version.",
+              "type": "string",
+              "minLength": 1
+            },
+            "php": {
+              "description": "The PHP version.",
+              "type": "string",
+              "minLength": 1
+            },
+            "theme": {
+              "description": "The active theme.",
+              "$ref": "#/$defs/theme"
+            },
+            "parentTheme": {
+              "description": "The parent of a child theme. `null` if there is none.",
+              "$ref": "#/$defs/nullableTheme"
+            },
+            "isBlockTheme": {
+              "description": "Whether the active theme is a block theme. If so, `block-theme.json` exists.",
+              "type": "boolean"
+            },
+            "pageBuilders": {
+              "description": "The active page builders. If `elementor` is one of them, `elementor.json` exists.",
+              "type": "array",
+              "items": {
+                "description": "A page builder.",
+                "$ref": "#/$defs/plugin"
+              }
+            },
+            "seoPlugin": {
+              "description": "The SEO plugin that the titles and descriptions come from. `null` if they come from WordPress.",
+              "$ref": "#/$defs/nullablePlugin"
+            }
+          }
+        },
+        "counts": {
+          "description": "How many items the package holds, to notice missing files.",
+          "type": "object",
+          "required": [
+            "posts",
+            "pages",
+            "categories",
+            "tags",
+            "authors",
+            "media",
+            "menus",
+            "elementorTemplates",
+            "reusableBlocks"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "posts": {
+              "description": "How many there are with each status.",
+              "type": "object",
+              "required": ["publish", "future", "draft", "pending", "private"],
+              "additionalProperties": false,
+              "properties": {
+                "publish": {
+                  "description": "How many have the status `publish`.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "future": {
+                  "description": "How many have the status `future`.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "draft": {
+                  "description": "How many have the status `draft`.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pending": {
+                  "description": "How many have the status `pending`.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "private": {
+                  "description": "How many have the status `private`.",
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "pages": {
+              "description": "How many there are with each status.",
+              "type": "object",
+              "required": ["publish", "future", "draft", "pending", "private"],
+              "additionalProperties": false,
+              "properties": {
+                "publish": {
+                  "description": "How many have the status `publish`.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "future": {
+                  "description": "How many have the status `future`.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "draft": {
+                  "description": "How many have the status `draft`.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pending": {
+                  "description": "How many have the status `pending`.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "private": {
+                  "description": "How many have the status `private`.",
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "categories": {
+              "description": "How many categories the package holds.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "tags": {
+              "description": "How many tags the package holds.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "authors": {
+              "description": "How many authors the package holds.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "media": {
+              "description": "How many media items the package holds.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "menus": {
+              "description": "How many menus the package holds.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "elementorTemplates": {
+              "description": "How many Elementor templates the package holds.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "reusableBlocks": {
+              "description": "How many reusable blocks the package holds.",
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "site": {
+      "description": "`site.json`: settings of the whole site.",
+      "type": "object",
+      "required": [
+        "url",
+        "title",
+        "tagline",
+        "language",
+        "timezone",
+        "dateFormat",
+        "frontPage",
+        "postsPage",
+        "logo",
+        "icon"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "description": "The address of the home page, without a slash at the end.",
+          "type": "string",
+          "pattern": "^https?://[^\\s/]+(/\\S*[^\\s/])?$"
+        },
+        "title": {
+          "description": "The site title.",
+          "type": "string"
+        },
+        "tagline": {
+          "description": "The tagline. Empty if there is none.",
+          "type": "string"
+        },
+        "language": {
+          "description": "The language code for HTML, such as `en-US`.",
+          "type": "string",
+          "minLength": 2
+        },
+        "timezone": {
+          "description": "The time zone name, such as `Europe/Lisbon`, or an offset, such as `+08:00`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "dateFormat": {
+          "description": "How the site writes dates, in PHP's date format.",
+          "type": "string"
+        },
+        "frontPage": {
+          "description": "The page shown as the home page. `null` if the home page lists the latest posts.",
+          "type": ["integer", "null"],
+          "refersTo": "page"
+        },
+        "postsPage": {
+          "description": "The page that lists the latest posts. `null` if there is none, or if the home page lists them.",
+          "type": ["integer", "null"],
+          "refersTo": "page"
+        },
+        "logo": {
+          "description": "The site logo's ID.",
+          "type": ["integer", "null"],
+          "refersTo": "media"
+        },
+        "icon": {
+          "description": "The site icon's ID.",
+          "type": ["integer", "null"],
+          "refersTo": "media"
+        }
+      }
+    },
+    "archives": {
+      "description": "`archives.json`: public lists of posts that don't belong to a category, tag or author.",
+      "type": "object",
+      "required": ["latestPosts", "dates"],
+      "additionalProperties": false,
+      "properties": {
+        "latestPosts": {
+          "description": "The list of the latest posts, on the home page or on the posts page. `null` if the site has none.",
+          "$ref": "#/$defs/postList"
+        },
+        "dates": {
+          "description": "One entry for each date archive with posts.",
+          "type": "array",
+          "items": {
+            "description": "The posts of one year, month or day.",
+            "type": "object",
+            "required": ["year", "month", "day", "path", "pageCount", "seo"],
+            "additionalProperties": false,
+            "properties": {
+              "year": {
+                "description": "The year.",
+                "type": "integer"
+              },
+              "month": {
+                "description": "The month. `null` for a whole year.",
+                "type": ["integer", "null"],
+                "minimum": 1,
+                "maximum": 12
+              },
+              "day": {
+                "description": "The day. `null` for a whole month or year.",
+                "type": ["integer", "null"],
+                "minimum": 1,
+                "maximum": 31
+              },
+              "path": {
+                "description": "The address of its first page. `null` if it has no public page.",
+                "$ref": "#/$defs/path"
+              },
+              "pageCount": {
+                "description": "How many numbered pages the list has. 0 if it has no public page.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "seo": {
+                "description": "The title and description for search engines.",
+                "$ref": "#/$defs/seo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "problems": {
+      "description": "`problems.json`: everything the plugin couldn't export. The converter adds it to its report.",
+      "type": "array",
+      "items": {
+        "description": "One problem.",
+        "type": "object",
+        "required": ["kind", "message", "item", "usedBy", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "What went wrong.",
+            "type": "string",
+            "enum": [
+              "missing-file",
+              "unreadable-file",
+              "missing-item",
+              "page-not-saved",
+              "asset-not-saved",
+              "count-mismatch",
+              "unsupported-content",
+              "secret-removed"
+            ]
+          },
+          "message": {
+            "description": "What went wrong, in one English sentence.",
+            "type": "string",
+            "minLength": 1
+          },
+          "item": {
+            "description": "The item with the problem. `null` if it isn't in the package.",
+            "$ref": "#/$defs/nullableItemReference"
+          },
+          "usedBy": {
+            "description": "The items that use the missing or broken thing.",
+            "type": "array",
+            "items": {
+              "description": "An item that uses it.",
+              "$ref": "#/$defs/itemReference"
+            }
+          },
+          "url": {
+            "description": "The address of a file that couldn't be exported. `null` for other problems.",
+            "type": ["string", "null"]
+          }
+        }
+      }
+    },
+    "assets": {
+      "description": "`assets.json`: the images, fonts and other files that saved pages load, except their styles.",
+      "type": "array",
+      "items": {
+        "description": "One file.",
+        "type": "object",
+        "required": ["url", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "description": "The full address in the saved HTML or CSS.",
+            "type": "string",
+            "pattern": "^https?://\\S+$"
+          },
+          "file": {
+            "description": "Where the file is in this package.",
+            "type": "string",
+            "pattern": "^(saved/assets|files)/[a-z0-9][a-z0-9-]*(\\.[a-z0-9]+)?$",
+            "packageFile": true
+          }
+        }
+      }
+    },
+    "elementor": {
+      "description": "`elementor.json`: Elementor's design settings for the whole site.",
+      "type": "object",
+      "required": ["kitSettings", "breakpoints", "variables", "classes"],
+      "additionalProperties": false,
+      "properties": {
+        "kitSettings": {
+          "description": "The settings of the active kit, such as colors and fonts, as Elementor stores them.",
+          "type": "object"
+        },
+        "breakpoints": {
+          "description": "The active screen sizes, including the ones left at Elementor's default.",
+          "type": "array",
+          "items": {
+            "description": "One screen size.",
+            "type": "object",
+            "required": ["name", "direction", "width"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "description": "Elementor's name, such as `mobile`.",
+                "type": "string",
+                "minLength": 1
+              },
+              "direction": {
+                "description": "Whether it covers screens up to this width (`max`) or from this width (`min`).",
+                "type": "string",
+                "enum": ["max", "min"]
+              },
+              "width": {
+                "description": "The width in pixels.",
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "variables": {
+          "description": "Elementor 4 variables by ID, as Elementor stores them.",
+          "type": "object"
+        },
+        "classes": {
+          "description": "Elementor 4 classes.",
+          "type": "object",
+          "required": ["items", "order"],
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "description": "The classes by ID, as Elementor stores them.",
+              "type": "object"
+            },
+            "order": {
+              "description": "The IDs in the order in which the classes apply.",
+              "type": "array",
+              "items": {
+                "description": "A class ID.",
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "block-theme": {
+      "description": "`block-theme.json`: the block theme's design.",
+      "type": "object",
+      "required": ["settings", "styles", "customizations", "templates", "templateParts", "navigations"],
+      "additionalProperties": false,
+      "properties": {
+        "settings": {
+          "description": "The `settings` of `theme.json`, with the site owner's changes applied.",
+          "type": "object"
+        },
+        "styles": {
+          "description": "The `styles` of `theme.json`, with the site owner's changes applied.",
+          "type": "object"
+        },
+        "customizations": {
+          "description": "Only what the site owner changed.",
+          "type": "object",
+          "required": ["settings", "styles"],
+          "additionalProperties": false,
+          "properties": {
+            "settings": {
+              "description": "Their changes to `settings`. Empty if there are none.",
+              "type": "object"
+            },
+            "styles": {
+              "description": "Their changes to `styles`. Empty if there are none.",
+              "type": "object"
+            }
+          }
+        },
+        "templates": {
+          "description": "The theme's templates.",
+          "type": "array",
+          "items": {
+            "description": "One template of the block theme.",
+            "type": "object",
+            "required": ["slug", "title", "area", "isCustomized", "content"],
+            "additionalProperties": false,
+            "properties": {
+              "slug": {
+                "description": "The name the theme uses.",
+                "type": "string"
+              },
+              "title": {
+                "description": "The name shown in the site editor.",
+                "type": "string"
+              },
+              "area": {
+                "description": "Where a template part belongs, such as `header` or `footer`. `null` for a whole template.",
+                "type": ["string", "null"]
+              },
+              "isCustomized": {
+                "description": "Whether the site owner changed or added it.",
+                "type": "boolean"
+              },
+              "content": {
+                "description": "The blocks, unchanged.",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "templateParts": {
+          "description": "The theme's template parts, such as the header and footer.",
+          "type": "array",
+          "items": {
+            "description": "One template part of the block theme.",
+            "type": "object",
+            "required": ["slug", "title", "area", "isCustomized", "content"],
+            "additionalProperties": false,
+            "properties": {
+              "slug": {
+                "description": "The name the theme uses.",
+                "type": "string"
+              },
+              "title": {
+                "description": "The name shown in the site editor.",
+                "type": "string"
+              },
+              "area": {
+                "description": "Where a template part belongs, such as `header` or `footer`. `null` for a whole template.",
+                "type": ["string", "null"]
+              },
+              "isCustomized": {
+                "description": "Whether the site owner changed or added it.",
+                "type": "boolean"
+              },
+              "content": {
+                "description": "The blocks, unchanged.",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "navigations": {
+          "description": "The menus made in the site editor. Classic menus are in `menus/`.",
+          "type": "array",
+          "items": {
+            "description": "One navigation menu, which navigation blocks refer to by ID.",
+            "type": "object",
+            "required": ["id", "title", "content"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "description": "Its ID in WordPress.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "title": {
+                "description": "Its name.",
+                "type": "string"
+              },
+              "content": {
+                "description": "The blocks, unchanged.",
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "post": {
+      "description": "`posts/<id>.json`: a post.",
+      "type": "object",
+      "$ref": "#/$defs/content",
+      "required": ["categories", "tags", "isSticky"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "categories": {
+          "description": "The post's categories.",
+          "type": "array",
+          "items": {
+            "description": "A category's ID.",
+            "type": "integer",
+            "refersTo": "category"
+          }
+        },
+        "tags": {
+          "description": "The post's tags.",
+          "type": "array",
+          "items": {
+            "description": "A tag's ID.",
+            "type": "integer",
+            "refersTo": "tag"
+          }
+        },
+        "isSticky": {
+          "description": "Whether the post stays at the top of the list.",
+          "type": "boolean"
+        }
+      }
+    },
+    "page": {
+      "description": "`pages/<id>.json`: a page.",
+      "type": "object",
+      "$ref": "#/$defs/content",
+      "required": ["parent", "order"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "parent": {
+          "description": "The parent page's ID.",
+          "type": ["integer", "null"],
+          "refersTo": "page"
+        },
+        "order": {
+          "description": "The order among pages with the same parent.",
+          "type": "integer"
+        }
+      }
+    },
+    "category": {
+      "description": "`categories/<id>.json`: a category.",
+      "type": "object",
+      "required": ["id", "name", "slug", "description", "parent", "path", "pageCount", "seo"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The item's ID in WordPress. The file is named after it.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "description": "The name visitors see.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "The last part of the address.",
+          "type": "string"
+        },
+        "description": {
+          "description": "The description. Empty if there is none.",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The parent category's ID.",
+          "type": ["integer", "null"],
+          "refersTo": "category"
+        },
+        "path": {
+          "description": "The address of its first page. `null` if it has no public page.",
+          "$ref": "#/$defs/path"
+        },
+        "pageCount": {
+          "description": "How many numbered pages the list has. 0 if it has no public page.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "seo": {
+          "description": "The title and description for search engines.",
+          "$ref": "#/$defs/seo"
+        }
+      }
+    },
+    "tag": {
+      "description": "`tags/<id>.json`: a tag.",
+      "type": "object",
+      "required": ["id", "name", "slug", "description", "path", "pageCount", "seo"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The item's ID in WordPress. The file is named after it.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "description": "The name visitors see.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "The last part of the address.",
+          "type": "string"
+        },
+        "description": {
+          "description": "The description. Empty if there is none.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The address of its first page. `null` if it has no public page.",
+          "$ref": "#/$defs/path"
+        },
+        "pageCount": {
+          "description": "How many numbered pages the list has. 0 if it has no public page.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "seo": {
+          "description": "The title and description for search engines.",
+          "$ref": "#/$defs/seo"
+        }
+      }
+    },
+    "author": {
+      "description": "`authors/<id>.json`: an author. Emails and login names are never exported.",
+      "type": "object",
+      "required": ["id", "name", "bio", "path", "pageCount", "seo"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The item's ID in WordPress. The file is named after it.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "description": "The name visitors see.",
+          "type": "string"
+        },
+        "bio": {
+          "description": "The biography. Empty if there is none.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The address of its first page. `null` if it has no public page.",
+          "$ref": "#/$defs/path"
+        },
+        "pageCount": {
+          "description": "How many numbered pages the list has. 0 if it has no public page.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "seo": {
+          "description": "The title and description for search engines.",
+          "$ref": "#/$defs/seo"
+        }
+      }
+    },
+    "media": {
+      "description": "`media/<id>.json`: an image or other file in the media library.",
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "alt",
+        "caption",
+        "description",
+        "mimeType",
+        "uploadedAt",
+        "path",
+        "seo",
+        "url",
+        "width",
+        "height",
+        "sizes",
+        "file",
+        "bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The item's ID in WordPress. The file is named after it.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "description": "The title.",
+          "type": "string"
+        },
+        "alt": {
+          "description": "The alt text. Empty if there is none.",
+          "type": "string"
+        },
+        "caption": {
+          "description": "The caption. It can contain HTML.",
+          "type": "string"
+        },
+        "description": {
+          "description": "The description. It can contain HTML.",
+          "type": "string"
+        },
+        "mimeType": {
+          "description": "The file type, such as `image/jpeg`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "uploadedAt": {
+          "description": "When it was uploaded.",
+          "$ref": "#/$defs/date"
+        },
+        "path": {
+          "description": "The address of its own page, not of the file. `null` if it has none.",
+          "$ref": "#/$defs/path"
+        },
+        "seo": {
+          "description": "The title and description of its own page.",
+          "$ref": "#/$defs/seo"
+        },
+        "url": {
+          "description": "The full address of the file that WordPress shows at full size.",
+          "type": "string",
+          "minLength": 1
+        },
+        "width": {
+          "description": "The width of the file at `url`. `null` if it isn't an image or video.",
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "height": {
+          "description": "The height of the file at `url`. `null` if it isn't an image or video.",
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "sizes": {
+          "description": "The resized copies WordPress made. Only copies that saved pages use are in the package, through `assets.json`.",
+          "type": "array",
+          "items": {
+            "description": "One resized copy.",
+            "type": "object",
+            "required": ["name", "url", "width", "height"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "description": "The name of the size, such as `medium`.",
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "description": "The full address of the copy.",
+                "type": "string",
+                "minLength": 1
+              },
+              "width": {
+                "description": "The width.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "description": "The height.",
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "file": {
+          "description": "The original upload in this package. It can be larger than `width` and `height`. `null` if it is missing or unreadable, which is then in `problems.json`.",
+          "type": ["string", "null"],
+          "pattern": "^files/[1-9][0-9]*(\\.[a-z0-9]+)?$",
+          "packageFile": true
+        },
+        "bytes": {
+          "description": "The size of the original upload. `null` if there is no file.",
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    },
+    "menu": {
+      "description": "`menus/<id>.json`: a classic menu.",
+      "type": "object",
+      "required": ["id", "name", "locations", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The item's ID in WordPress. The file is named after it.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "description": "The menu's name.",
+          "type": "string"
+        },
+        "locations": {
+          "description": "Where the theme shows the menu.",
+          "type": "array",
+          "items": {
+            "description": "The theme's name for a place, such as `primary`.",
+            "type": "string"
+          }
+        },
+        "items": {
+          "description": "The items, in order.",
+          "type": "array",
+          "items": {
+            "description": "A menu item.",
+            "$ref": "#/$defs/menuItem"
+          }
+        }
+      }
+    },
+    "elementor-template": {
+      "description": "`elementor-templates/<id>.json`: a header, footer, popup, component or other Elementor template.",
+      "type": "object",
+      "required": ["id", "title", "type", "status", "conditions", "overridableProps", "elementor"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The item's ID in WordPress. The file is named after it.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "description": "The template's name.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Elementor's name for the kind of template, such as `header`, `popup` or `component`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "description": "The status in WordPress.",
+          "type": "string",
+          "enum": ["publish", "future", "draft", "pending", "private"]
+        },
+        "conditions": {
+          "description": "Where the template is shown.",
+          "type": "array",
+          "items": {
+            "description": "A condition as Elementor stores it, such as `include/general`.",
+            "type": "string"
+          }
+        },
+        "overridableProps": {
+          "description": "What each use of a component can change, as Elementor stores it. `null` for other templates.",
+          "type": ["object", "null"]
+        },
+        "elementor": {
+          "description": "The template's Elementor data.",
+          "$ref": "#/$defs/elementorData"
+        }
+      }
+    },
+    "reusable-block": {
+      "description": "`reusable-blocks/<id>.json`: a block that several pages share.",
+      "type": "object",
+      "required": ["id", "title", "status", "isSynced", "content"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The item's ID in WordPress. The file is named after it.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "description": "The block's name.",
+          "type": "string"
+        },
+        "status": {
+          "description": "The status in WordPress.",
+          "type": "string",
+          "enum": ["publish", "future", "draft", "pending", "private"]
+        },
+        "isSynced": {
+          "description": "Whether a change shows everywhere it is used.",
+          "type": "boolean"
+        },
+        "content": {
+          "description": "The blocks, unchanged.",
+          "type": "string"
+        }
+      }
+    },
+    "content": {
+      "description": "The fields that posts and pages share.",
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "isPasswordProtected",
+        "title",
+        "slug",
+        "path",
+        "seo",
+        "publishedAt",
+        "modifiedAt",
+        "author",
+        "excerpt",
+        "featuredImage",
+        "template",
+        "commentCount",
+        "content",
+        "elementor",
+        "saved"
+      ],
+      "properties": {
+        "id": {
+          "description": "The item's ID in WordPress. The file is named after it.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "description": "The status in WordPress. `future` means scheduled.",
+          "type": "string",
+          "enum": ["publish", "future", "draft", "pending", "private"]
+        },
+        "isPasswordProtected": {
+          "description": "Whether visitors need a password. The password itself is never exported.",
+          "type": "boolean"
+        },
+        "title": {
+          "description": "The title as stored. It can contain HTML.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "The last part of the address. Empty if a draft never had one.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The public address. `null` if visitors can't open the item.",
+          "$ref": "#/$defs/path"
+        },
+        "seo": {
+          "description": "The title and description for search engines.",
+          "$ref": "#/$defs/seo"
+        },
+        "publishedAt": {
+          "description": "When it was or will be published. `null` for a draft without a date.",
+          "$ref": "#/$defs/date"
+        },
+        "modifiedAt": {
+          "description": "When it was last changed.",
+          "$ref": "#/$defs/date"
+        },
+        "author": {
+          "description": "The author's ID.",
+          "type": ["integer", "null"],
+          "refersTo": "author"
+        },
+        "excerpt": {
+          "description": "The excerpt someone wrote. Empty if there is none.",
+          "type": "string"
+        },
+        "featuredImage": {
+          "description": "The featured image's ID.",
+          "type": ["integer", "null"],
+          "refersTo": "media"
+        },
+        "template": {
+          "description": "The theme or Elementor template chosen for this item, such as `elementor_canvas`. `null` for the default.",
+          "type": ["string", "null"]
+        },
+        "commentCount": {
+          "description": "How many approved comments it has. The comments themselves aren't exported.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "content": {
+          "description": "WordPress's stored content, unchanged. Block pages keep their block comments.",
+          "type": "string"
+        },
+        "elementor": {
+          "description": "Elementor's data. `null` if the item wasn't made with Elementor.",
+          "$ref": "#/$defs/elementorData"
+        },
+        "saved": {
+          "description": "The finished page. `null` if it couldn't be saved, which is then in `problems.json`.",
+          "$ref": "#/$defs/savedPage"
+        }
+      }
+    },
+    "date": {
+      "description": "A time in UTC, such as `2026-03-01T08:00:00Z`.",
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "path": {
+      "description": "The part of an address after the domain, such as `/our-menu/`.",
+      "type": ["string", "null"],
+      "pattern": "^/([^/\\s]\\S*)?$"
+    },
+    "seo": {
+      "description": "What the page's HTML gives search engines.",
+      "type": "object",
+      "required": ["title", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "The finished page title, without placeholders.",
+          "type": "string"
+        },
+        "description": {
+          "description": "The finished description, without placeholders. `null` if the page has none.",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "theme": {
+      "description": "A theme.",
+      "type": "object",
+      "required": ["slug", "name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "description": "The theme's folder.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "The theme's name.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The theme's version. Empty if it doesn't say.",
+          "type": "string"
+        }
+      }
+    },
+    "nullableTheme": {
+      "description": "A theme, or `null`.",
+      "type": ["object", "null"],
+      "required": ["slug", "name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "description": "The theme's folder.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "The theme's name.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The theme's version. Empty if it doesn't say.",
+          "type": "string"
+        }
+      }
+    },
+    "plugin": {
+      "description": "A plugin.",
+      "type": "object",
+      "required": ["slug", "name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "description": "The plugin's folder, such as `elementor` or `elementor-pro`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "The plugin's name.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The plugin's version.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "nullablePlugin": {
+      "description": "A plugin, or `null`.",
+      "type": ["object", "null"],
+      "required": ["slug", "name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "description": "The plugin's folder, such as `elementor` or `elementor-pro`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "The plugin's name.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The plugin's version.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "postList": {
+      "description": "A list of posts.",
+      "type": ["object", "null"],
+      "required": ["path", "pageCount", "seo"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "The address of its first page. `null` if it has no public page.",
+          "$ref": "#/$defs/path"
+        },
+        "pageCount": {
+          "description": "How many numbered pages the list has. 0 if it has no public page.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "seo": {
+          "description": "The title and description for search engines.",
+          "$ref": "#/$defs/seo"
+        }
+      }
+    },
+    "elementorData": {
+      "description": "Elementor's data for one item.",
+      "type": ["object", "null"],
+      "required": ["version", "settings", "elements"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "description": "The Elementor version that last saved the item. It doesn't tell which format each element has. `null` if unknown.",
+          "type": ["string", "null"]
+        },
+        "settings": {
+          "description": "The page settings, as Elementor stores them. Empty if there are none.",
+          "type": "object"
+        },
+        "elements": {
+          "description": "The elements, unchanged. One page can mix the older and the Elementor 4 format.",
+          "type": "array",
+          "items": {
+            "description": "An element, with its children inside.",
+            "type": "object"
+          }
+        }
+      }
+    },
+    "savedPage": {
+      "description": "The finished page, as visitors see it or would see it.",
+      "type": ["object", "null"],
+      "required": ["header", "html", "footer", "bodyClasses", "styles"],
+      "additionalProperties": false,
+      "properties": {
+        "header": {
+          "description": "The HTML of the theme's header. `null` if the page shows none.",
+          "type": ["string", "null"],
+          "pattern": "^saved/parts/[a-z0-9][a-z0-9-]*\\.html$",
+          "packageFile": true
+        },
+        "html": {
+          "description": "The HTML between the header and the footer.",
+          "type": "string",
+          "pattern": "^saved/pages/[a-z0-9][a-z0-9-]*\\.html$",
+          "packageFile": true
+        },
+        "footer": {
+          "description": "The HTML of the theme's footer. `null` if the page shows none.",
+          "type": ["string", "null"],
+          "pattern": "^saved/parts/[a-z0-9][a-z0-9-]*\\.html$",
+          "packageFile": true
+        },
+        "bodyClasses": {
+          "description": "The classes of the `body` element, which many styles depend on.",
+          "type": "array",
+          "items": {
+            "description": "A class name.",
+            "type": "string"
+          }
+        },
+        "styles": {
+          "description": "The styles, in the order in which they load.",
+          "type": "array",
+          "items": {
+            "description": "One style sheet.",
+            "type": "object",
+            "required": ["file", "url", "media"],
+            "additionalProperties": false,
+            "properties": {
+              "file": {
+                "description": "Where the CSS is in this package.",
+                "type": "string",
+                "pattern": "^saved/styles/[a-z0-9][a-z0-9-]*\\.css$",
+                "packageFile": true
+              },
+              "url": {
+                "description": "The full address it came from, which addresses inside it are relative to. `null` if it was part of the page.",
+                "type": ["string", "null"],
+                "pattern": "^https?://\\S+$"
+              },
+              "media": {
+                "description": "Which screens it applies to, such as `all` or `(max-width: 767px)`.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "menuItem": {
+      "description": "A menu item.",
+      "type": "object",
+      "required": ["label", "url", "item", "opensInNewTab", "rel", "titleAttribute", "cssClasses", "children"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "The text. It can contain HTML.",
+          "type": "string"
+        },
+        "url": {
+          "description": "The address it links to, as WordPress shows it.",
+          "type": "string"
+        },
+        "item": {
+          "description": "The post, page, category or tag it links to. `null` for a custom link.",
+          "$ref": "#/$defs/nullableItemReference"
+        },
+        "opensInNewTab": {
+          "description": "Whether the link opens in a new tab.",
+          "type": "boolean"
+        },
+        "rel": {
+          "description": "The link's `rel` value. Empty if there is none.",
+          "type": "string"
+        },
+        "titleAttribute": {
+          "description": "The text shown when pointing at the link. Empty if there is none.",
+          "type": "string"
+        },
+        "cssClasses": {
+          "description": "The classes the site owner added.",
+          "type": "array",
+          "items": {
+            "description": "A class name.",
+            "type": "string"
+          }
+        },
+        "children": {
+          "description": "The items below it, in order.",
+          "type": "array",
+          "items": {
+            "description": "A menu item.",
+            "$ref": "#/$defs/menuItem"
+          }
+        }
+      }
+    },
+    "itemReference": {
+      "description": "Points to an item in this package.",
+      "type": "object",
+      "required": ["kind", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "What kind of item it is.",
+          "type": "string",
+          "enum": ["post", "page", "category", "tag", "author", "media", "menu", "elementor-template", "reusable-block"]
+        },
+        "id": {
+          "description": "Its ID.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "refersToItem": true
+    },
+    "nullableItemReference": {
+      "description": "Points to an item in this package, or is `null`.",
+      "type": ["object", "null"],
+      "required": ["kind", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "What kind of item it is.",
+          "type": "string",
+          "enum": ["post", "page", "category", "tag", "author", "media", "menu", "elementor-template", "reusable-block"]
+        },
+        "id": {
+          "description": "Its ID.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "refersToItem": true
+    }
+  }
+}

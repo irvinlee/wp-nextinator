@@ -1,0 +1,27 @@
+{
+  "id": 20,
+  "title": "Sourdough loaf",
+  "alt": "A round loaf on a board",
+  "caption": "Our <em>country</em> sourdough",
+  "description": "",
+  "mimeType": "image/png",
+  "uploadedAt": "2026-01-05T09:00:00Z",
+  "path": null,
+  "seo": {
+    "title": "Sourdough loaf - Juniper Lane Bakery",
+    "description": null
+  },
+  "url": "https://juniper-lane.example/wp-content/uploads/2026/01/loaf.png",
+  "width": 300,
+  "height": 200,
+  "sizes": [
+    {
+      "name": "thumbnail",
+      "url": "https://juniper-lane.example/wp-content/uploads/2026/01/loaf-150x100.png",
+      "width": 150,
+      "height": 100
+    }
+  ],
+  "file": "files/20.png",
+  "bytes": 490
+}

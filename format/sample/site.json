@@ -1,0 +1,12 @@
+{
+  "url": "https://juniper-lane.example",
+  "title": "Juniper Lane Bakery",
+  "tagline": "Bread, buns and coffee",
+  "language": "en-US",
+  "timezone": "Europe/Lisbon",
+  "dateFormat": "F j, Y",
+  "frontPage": 10,
+  "postsPage": 13,
+  "logo": null,
+  "icon": 21
+}

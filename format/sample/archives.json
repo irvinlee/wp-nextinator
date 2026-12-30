@@ -1,0 +1,45 @@
+{
+  "latestPosts": {
+    "path": "/news/",
+    "pageCount": 1,
+    "seo": {
+      "title": "News - Juniper Lane Bakery",
+      "description": null
+    }
+  },
+  "dates": [
+    {
+      "year": 2026,
+      "month": null,
+      "day": null,
+      "path": "/2026/",
+      "pageCount": 1,
+      "seo": {
+        "title": "2026 - Juniper Lane Bakery",
+        "description": null
+      }
+    },
+    {
+      "year": 2026,
+      "month": 2,
+      "day": null,
+      "path": "/2026/02/",
+      "pageCount": 1,
+      "seo": {
+        "title": "February 2026 - Juniper Lane Bakery",
+        "description": null
+      }
+    },
+    {
+      "year": 2026,
+      "month": 3,
+      "day": null,
+      "path": "/2026/03/",
+      "pageCount": 1,
+      "seo": {
+        "title": "March 2026 - Juniper Lane Bakery",
+        "description": null
+      }
+    }
+  ]
+}

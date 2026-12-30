@@ -2,14 +2,14 @@
 
 Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one package, and a Node.js command converts that package into a Next.js and Payload project.
 
-**Status: planning.** `format/`, `converter/` and `components/` hold only their package files and licenses so far, and `plugin/` holds only its main file and checks. It doesn't export anything yet. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
+**Status: planning.** `format/` has the first version of the export format. `converter/` and `components/` hold only their package files and licenses so far, and `plugin/` holds only its main file and checks. It doesn't export anything yet. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
 
 ## Layout
 
 | Folder | Contents | License |
 | --- | --- | --- |
 | `plugin/` | WordPress export plugin (PHP) (exists) | GPL-2.0-or-later |
-| `format/` | Versioned JSON Schema for the export package (exists) | MIT |
+| `format/` | Versioned JSON Schema for the export package, a sample package and the package checker. See its README.md (exists) | MIT |
 | `converter/` | Command-line converter (TypeScript) (exists) | MIT |
 | `components/` | React components copied into generated apps (exists) | MIT |
 | `prototype/` | Throwaway Next.js test of how closely converted Elementor pages match the originals, and of editing them in Payload, separate from `converter/` (exists) | MIT |
@@ -32,6 +32,7 @@ pnpm test                    # all TypeScript tests
 pnpm test path/to/file       # one test file
 pnpm typecheck
 pnpm lint
+pnpm check-package <folder>  # check an unpacked export package
 
 # Run these from plugin/
 composer install

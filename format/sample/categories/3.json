@@ -1,0 +1,13 @@
+{
+  "id": 3,
+  "name": "Baking",
+  "slug": "baking",
+  "description": "",
+  "parent": 2,
+  "path": "/category/news/baking/",
+  "pageCount": 1,
+  "seo": {
+    "title": "Baking - Juniper Lane Bakery",
+    "description": null
+  }
+}

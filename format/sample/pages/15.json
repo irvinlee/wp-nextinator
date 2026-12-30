@@ -1,0 +1,41 @@
+{
+  "id": 15,
+  "status": "private",
+  "isPasswordProtected": false,
+  "title": "Staff notes",
+  "slug": "staff-notes",
+  "path": null,
+  "seo": {
+    "title": "Staff notes - Juniper Lane Bakery",
+    "description": null
+  },
+  "publishedAt": "2026-01-10T08:00:00Z",
+  "modifiedAt": "2026-05-02T10:30:00Z",
+  "author": 1,
+  "excerpt": "",
+  "featuredImage": null,
+  "template": null,
+  "commentCount": 0,
+  "content": "<!-- wp:paragraph -->\n<p>The spare key is behind the flour.</p>\n<!-- /wp:paragraph -->",
+  "elementor": null,
+  "saved": {
+    "header": "saved/parts/header.html",
+    "html": "saved/pages/15.html",
+    "footer": "saved/parts/footer.html",
+    "bodyClasses": ["wp-theme-juniper"],
+    "styles": [
+      {
+        "file": "saved/styles/theme.css",
+        "url": "https://juniper-lane.example/wp-content/themes/juniper/style.css",
+        "media": "all"
+      },
+      {
+        "file": "saved/styles/inline-1.css",
+        "url": null,
+        "media": "(max-width: 767px)"
+      }
+    ]
+  },
+  "parent": null,
+  "order": 0
+}

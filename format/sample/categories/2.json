@@ -1,0 +1,13 @@
+{
+  "id": 2,
+  "name": "News",
+  "slug": "news",
+  "description": "What happens at the bakery.",
+  "parent": null,
+  "path": "/category/news/",
+  "pageCount": 1,
+  "seo": {
+    "title": "News - Juniper Lane Bakery",
+    "description": null
+  }
+}

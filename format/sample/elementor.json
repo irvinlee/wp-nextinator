@@ -1,0 +1,66 @@
+{
+  "kitSettings": {
+    "system_colors": [
+      {
+        "_id": "primary",
+        "title": "Primary",
+        "color": "#7A3E1D"
+      }
+    ],
+    "container_width": {
+      "unit": "px",
+      "size": 1100,
+      "sizes": []
+    }
+  },
+  "breakpoints": [
+    {
+      "name": "mobile",
+      "direction": "max",
+      "width": 767
+    },
+    {
+      "name": "tablet",
+      "direction": "max",
+      "width": 1024
+    }
+  ],
+  "variables": {
+    "e-gv-1a2b3c4": {
+      "label": "brand-crust",
+      "type": "global-color-variable",
+      "value": {
+        "$$type": "color",
+        "value": "#7A3E1D"
+      },
+      "order": 1
+    }
+  },
+  "classes": {
+    "items": {
+      "g-1a2b3c4": {
+        "id": "g-1a2b3c4",
+        "type": "class",
+        "label": "Card",
+        "variants": [
+          {
+            "meta": {
+              "breakpoint": "desktop",
+              "state": null
+            },
+            "props": {
+              "padding": {
+                "$$type": "size",
+                "value": {
+                  "unit": "px",
+                  "size": 24
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "order": ["g-1a2b3c4"]
+  }
+}

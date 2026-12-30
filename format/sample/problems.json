@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "missing-file",
+    "message": "The file of \"Price list\" no longer exists on the server.",
+    "item": {
+      "kind": "media",
+      "id": 22
+    },
+    "usedBy": [
+      {
+        "kind": "page",
+        "id": 11
+      }
+    ],
+    "url": "https://juniper-lane.example/wp-content/uploads/2026/01/prices.pdf"
+  },
+  {
+    "kind": "page-not-saved",
+    "message": "The finished page of \"How to slice rye\" couldn't be created.",
+    "item": {
+      "kind": "post",
+      "id": 33
+    },
+    "usedBy": [],
+    "url": null
+  },
+  {
+    "kind": "unsupported-content",
+    "message": "The site has 4 items of the type \"recipe\", which aren't exported.",
+    "item": null,
+    "usedBy": [],
+    "url": null
+  }
+]
