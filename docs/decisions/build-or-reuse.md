@@ -47,7 +47,7 @@ Our converter runs on the same feature site, and is compared using the same kind
 - **FocusReactive's column** uses the tool as they publish it, without our fixes. We compared the code of two runs on the small site only.
 - **The pixel limits cover every page,** also those with widgets kept as HTML, because kept HTML must look like the original (WPN-133).
 - **Pixels are measured** [as for FocusReactive](../research/focusreactive-feature-site.md#how-the-pixels-were-measured), with the calendar left out, because it shows the current month.
-- **Our widget list** comes from WPN-117, and must be in this repository before the first comparison. The report shows which share of the site's widgets became components. WPN-117 also has to settle whether the 90% target applies to this site, because it uses nearly every widget, while real sites use a few types most of the time.
+- **[Our widget list](widget-list.md)** must be approved before the first comparison. The report shows which share of the site's widgets became components. The 90% target doesn't apply to this site, because it uses nearly every widget, while real sites use a few types most of the time.
 - **We added a draft and a private page** to the site after FocusReactive's run. Visitors can't see them, so its result stays valid.
 
 **Check early, not only at the end (WPN-146).** The first check comes after the page layout and basic widgets are converted. If pages that use only those still have major differences, we look at this decision again before building the remaining widgets.
