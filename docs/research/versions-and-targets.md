@@ -1,6 +1,6 @@
 # Supported versions and success targets
 
-Checked on 25 December 2026 for WPN-70, as input for [the WPN-12 decision](../decisions/build-or-reuse.md). The project owner approved both target changes on 26 December 2026.
+Checked on 25 December 2026 for WPN-70, as input for [the WPN-12 decision](../decisions/build-or-reuse.md). The project owner approved both target changes on 26 December 2026, and limited the 90% target to the three real sites on 30 December 2026.
 
 ## Supported versions
 
@@ -37,9 +37,9 @@ Our test pages reach 100%, but only because the prototype was built for them.
 
 The proposal counted widgets on 23 live Elementor home pages. Ten types made up 81% of the widgets, and it took about 45 types to reach 90%. Many of the rest came from add-on plugins, which the first version keeps as HTML on purpose. So the target counts widgets that we decided not to convert.
 
-**New target:** at least 90% of the widgets and blocks **that the first version covers** become React components on each test site. The report also shows the share of all widgets, without a target.
+**New target:** at least 90% of the widgets and blocks **that the first version covers** become React components on each of the three real sites in WPN-34. The report also shows the share of all widgets, without a target.
 
-This leaves out add-on widgets, forms, popups and dynamic post listings, as in the proposal's scope. The number stays provisional until we count widgets on real sites.
+This leaves out add-on widgets, forms, popups and dynamic post listings, as in the proposal's scope. [The widget list](../decisions/widget-list.md#where-the-90-target-applies) says exactly what counts. The number stays provisional until we count widgets on real sites.
 
 ### The new editing target
 
