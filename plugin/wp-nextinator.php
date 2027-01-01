@@ -16,3 +16,19 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+define( 'NEXTINATOR_VERSION', '0.0.0' );
+
+spl_autoload_register(
+	static function ( string $name ): void {
+		$file = strtolower( str_replace( '_', '-', $name ) );
+		if ( 0 !== strpos( $file, 'nextinator-' ) ) {
+			return;
+		}
+		$prefix = 'nextinator-exporter' === $file ? 'interface' : 'class';
+		$path   = __DIR__ . "/includes/$prefix-$file.php";
+		if ( is_file( $path ) ) {
+			require $path;
+		}
+	}
+);

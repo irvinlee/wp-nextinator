@@ -61,7 +61,7 @@ Posts, media and other things that a site can have thousands of get one file eac
 - **File names in a package are made by the plugin,** from lowercase letters, digits and hyphens. Each name starts with a number, such as an ID. An upload's own name could clash or be invalid on another system, so it appears only in `url`.
 - **JSON is nested at most 512 levels deep,** which is PHP's own limit.
 
-Comments, custom post types and custom fields aren't in version 1. Posts and pages have a `commentCount`, and `problems.json` lists custom post types.
+Comments, custom post types and custom fields aren't in version 1. Posts and pages have a `commentCount`, and `problems.json` lists custom post types and taxonomies.
 
 ## When the version changes
 
