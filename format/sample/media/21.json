@@ -7,9 +7,13 @@
   "mimeType": "image/png",
   "uploadedAt": "2026-01-05T09:00:00Z",
   "path": null,
+  "oldPaths": [],
   "seo": {
     "title": "Site icon - Juniper Lane Bakery",
-    "description": null
+    "description": null,
+    "canonicalUrl": null,
+    "noindex": false,
+    "socialImage": null
   },
   "url": "https://juniper-lane.example/wp-content/uploads/2026/01/icon.png",
   "width": 64,

@@ -4,7 +4,10 @@
     "pageCount": 1,
     "seo": {
       "title": "News - Juniper Lane Bakery",
-      "description": null
+      "description": null,
+      "canonicalUrl": null,
+      "noindex": false,
+      "socialImage": null
     }
   },
   "dates": [
@@ -16,7 +19,10 @@
       "pageCount": 1,
       "seo": {
         "title": "2026 - Juniper Lane Bakery",
-        "description": null
+        "description": null,
+        "canonicalUrl": null,
+        "noindex": false,
+        "socialImage": null
       }
     },
     {
@@ -27,7 +33,10 @@
       "pageCount": 1,
       "seo": {
         "title": "February 2026 - Juniper Lane Bakery",
-        "description": null
+        "description": null,
+        "canonicalUrl": null,
+        "noindex": false,
+        "socialImage": null
       }
     },
     {
@@ -38,7 +47,10 @@
       "pageCount": 1,
       "seo": {
         "title": "March 2026 - Juniper Lane Bakery",
-        "description": null
+        "description": null,
+        "canonicalUrl": null,
+        "noindex": false,
+        "socialImage": null
       }
     }
   ]

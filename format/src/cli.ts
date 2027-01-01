@@ -1,6 +1,6 @@
 import { stat } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
-import { checkPackage } from './check-package.ts';
+import { checkPackage, describeProblem } from './check-package.ts';
 
 const USAGE = `Checks an unpacked wp-nextinator export package.
 
@@ -33,7 +33,7 @@ async function run(): Promise<number> {
   }
 
   const problems = await checkPackage(folder);
-  for (const { file, field, message } of problems) console.log(`${file}: ${field ? `${field} ` : ''}${message}`);
+  for (const problem of problems) console.log(describeProblem(problem));
   console.error(problems.length ? `\nProblems found: ${problems.length}` : 'The package is correct.');
   return problems.length ? 1 : 0;
 }

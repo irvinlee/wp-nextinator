@@ -21,9 +21,9 @@
           "const": 1
         },
         "exportedAt": {
-          "description": "When the export finished.",
+          "description": "When the export finished, in UTC, such as `2026-03-01T08:00:00Z`.",
           "type": "string",
-          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          "format": "date-time"
         },
         "pluginVersion": {
           "description": "The version of the export plugin.",
@@ -304,7 +304,7 @@
                 "minimum": 0
               },
               "seo": {
-                "description": "The title and description for search engines.",
+                "description": "What search engines and shared links show.",
                 "$ref": "#/$defs/seo"
               }
             }
@@ -330,6 +330,7 @@
               "missing-item",
               "page-not-saved",
               "asset-not-saved",
+              "address-taken",
               "count-mismatch",
               "unsupported-content",
               "secret-removed"
@@ -360,7 +361,7 @@
       }
     },
     "assets": {
-      "description": "`assets.json`: the images, fonts and other files that saved pages load, except their styles.",
+      "description": "`assets.json`: the images, fonts and other files that saved pages load or show when shared, except their styles.",
       "type": "array",
       "items": {
         "description": "One file.",
@@ -369,14 +370,14 @@
         "additionalProperties": false,
         "properties": {
           "url": {
-            "description": "The full address in the saved HTML or CSS.",
+            "description": "The full address that a browser loads it from, so a space is `%20`. Each address is listed once.",
             "type": "string",
             "pattern": "^https?://\\S+$"
           },
           "file": {
             "description": "Where the file is in this package.",
             "type": "string",
-            "pattern": "^(saved/assets|files)/[a-z0-9][a-z0-9-]*(\\.[a-z0-9]+)?$",
+            "pattern": "^(saved/assets/[1-9][0-9]*(-[a-z0-9]+)*|files/[1-9][0-9]*)(\\.[a-z0-9]+)?$",
             "packageFile": true
           }
         }
@@ -389,7 +390,7 @@
       "additionalProperties": false,
       "properties": {
         "kitSettings": {
-          "description": "The settings of the active kit, such as colors and fonts, as Elementor stores them.",
+          "description": "The settings of the active kit, such as colors and fonts, as Elementor stores them. Secrets are replaced with an empty text.",
           "type": "object"
         },
         "breakpoints": {
@@ -545,7 +546,7 @@
           "items": {
             "description": "One navigation menu, which navigation blocks refer to by ID.",
             "type": "object",
-            "required": ["id", "title", "content"],
+            "required": ["id", "title", "status", "content"],
             "additionalProperties": false,
             "properties": {
               "id": {
@@ -556,6 +557,11 @@
               "title": {
                 "description": "Its name.",
                 "type": "string"
+              },
+              "status": {
+                "description": "The status in WordPress. Visitors only see a menu with the status `publish`.",
+                "type": "string",
+                "enum": ["publish", "future", "draft", "pending", "private"]
               },
               "content": {
                 "description": "The blocks, unchanged.",
@@ -570,9 +576,18 @@
       "description": "`posts/<id>.json`: a post.",
       "type": "object",
       "$ref": "#/$defs/content",
-      "required": ["categories", "tags", "isSticky"],
+      "required": ["oldPaths", "categories", "tags", "isSticky"],
       "unevaluatedProperties": false,
       "properties": {
+        "oldPaths": {
+          "description": "Earlier addresses that WordPress redirects to `path`. Empty if there are none, or if `path` is `null`.",
+          "type": "array",
+          "items": {
+            "description": "An earlier address.",
+            "type": "string",
+            "$ref": "#/$defs/path"
+          }
+        },
         "categories": {
           "description": "The post's categories.",
           "type": "array",
@@ -653,7 +668,7 @@
           "minimum": 0
         },
         "seo": {
-          "description": "The title and description for search engines.",
+          "description": "What search engines and shared links show.",
           "$ref": "#/$defs/seo"
         }
       }
@@ -691,7 +706,7 @@
           "minimum": 0
         },
         "seo": {
-          "description": "The title and description for search engines.",
+          "description": "What search engines and shared links show.",
           "$ref": "#/$defs/seo"
         }
       }
@@ -725,7 +740,7 @@
           "minimum": 0
         },
         "seo": {
-          "description": "The title and description for search engines.",
+          "description": "What search engines and shared links show.",
           "$ref": "#/$defs/seo"
         }
       }
@@ -742,6 +757,7 @@
         "mimeType",
         "uploadedAt",
         "path",
+        "oldPaths",
         "seo",
         "url",
         "width",
@@ -786,8 +802,17 @@
           "description": "The address of its own page, not of the file. `null` if it has none.",
           "$ref": "#/$defs/path"
         },
+        "oldPaths": {
+          "description": "Earlier addresses that WordPress redirects to `path`. Empty if there are none, or if `path` is `null`.",
+          "type": "array",
+          "items": {
+            "description": "An earlier address.",
+            "type": "string",
+            "$ref": "#/$defs/path"
+          }
+        },
         "seo": {
-          "description": "The title and description of its own page.",
+          "description": "What search engines and shared links show for its own page.",
           "$ref": "#/$defs/seo"
         },
         "url": {
@@ -886,7 +911,16 @@
     "elementor-template": {
       "description": "`elementor-templates/<id>.json`: a header, footer, popup, component or other Elementor template.",
       "type": "object",
-      "required": ["id", "title", "type", "status", "conditions", "overridableProps", "elementor"],
+      "required": [
+        "id",
+        "title",
+        "type",
+        "status",
+        "isPasswordProtected",
+        "conditions",
+        "overridableProps",
+        "elementor"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -907,6 +941,10 @@
           "description": "The status in WordPress.",
           "type": "string",
           "enum": ["publish", "future", "draft", "pending", "private"]
+        },
+        "isPasswordProtected": {
+          "description": "Whether visitors need a password, and see nothing without it. The password itself is never exported.",
+          "type": "boolean"
         },
         "conditions": {
           "description": "Where the template is shown.",
@@ -929,7 +967,7 @@
     "reusable-block": {
       "description": "`reusable-blocks/<id>.json`: a block that several pages share.",
       "type": "object",
-      "required": ["id", "title", "status", "isSynced", "content"],
+      "required": ["id", "title", "status", "isPasswordProtected", "isSynced", "content"],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -945,6 +983,10 @@
           "description": "The status in WordPress.",
           "type": "string",
           "enum": ["publish", "future", "draft", "pending", "private"]
+        },
+        "isPasswordProtected": {
+          "description": "Whether visitors need a password, and see nothing without it. The password itself is never exported.",
+          "type": "boolean"
         },
         "isSynced": {
           "description": "Whether a change shows everywhere it is used.",
@@ -974,6 +1016,7 @@
         "featuredImage",
         "template",
         "commentCount",
+        "pageCount",
         "content",
         "elementor",
         "saved"
@@ -1002,11 +1045,11 @@
           "type": "string"
         },
         "path": {
-          "description": "The public address. `null` if visitors can't open the item.",
+          "description": "The public address. `null` if visitors can't open the item. If that is because another item has the address, `problems.json` says so.",
           "$ref": "#/$defs/path"
         },
         "seo": {
-          "description": "The title and description for search engines.",
+          "description": "What search engines and shared links show.",
           "$ref": "#/$defs/seo"
         },
         "publishedAt": {
@@ -1040,8 +1083,13 @@
           "type": "integer",
           "minimum": 0
         },
+        "pageCount": {
+          "description": "How many numbered pages the content is split into. 1 if it has no page breaks.",
+          "type": "integer",
+          "minimum": 1
+        },
         "content": {
-          "description": "WordPress's stored content, unchanged. Block pages keep their block comments.",
+          "description": "WordPress's stored content, unchanged except for secrets, which are replaced with an empty text. Block pages keep their block comments.",
           "type": "string"
         },
         "elementor": {
@@ -1057,17 +1105,17 @@
     "date": {
       "description": "A time in UTC, such as `2026-03-01T08:00:00Z`.",
       "type": ["string", "null"],
-      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+      "format": "date-time"
     },
     "path": {
-      "description": "The part of an address after the domain, such as `/our-menu/`.",
+      "description": "The part of an address after the domain, such as `/our-menu/`. It has no spaces or backslashes, and no `.` or `..` between slashes.",
       "type": ["string", "null"],
-      "pattern": "^/([^/\\s]\\S*)?$"
+      "pattern": "^(?![^?#]*/(\\.|%2[eE]){1,2}([/?#]|$))/([^/\\s\\\\][^\\s\\\\]*)?$"
     },
     "seo": {
-      "description": "What the page's HTML gives search engines.",
+      "description": "What the page's HTML tells search engines and sites where people share it.",
       "type": "object",
-      "required": ["title", "description"],
+      "required": ["title", "description", "canonicalUrl", "noindex", "socialImage"],
       "additionalProperties": false,
       "properties": {
         "title": {
@@ -1077,6 +1125,20 @@
         "description": {
           "description": "The finished description, without placeholders. `null` if the page has none.",
           "type": ["string", "null"]
+        },
+        "canonicalUrl": {
+          "description": "The full address that the page names as its main one. `null` if it names none.",
+          "type": ["string", "null"],
+          "pattern": "^https?://\\S+$"
+        },
+        "noindex": {
+          "description": "Whether the page asks search engines not to list it, because of its own settings or those of the whole site.",
+          "type": "boolean"
+        },
+        "socialImage": {
+          "description": "The full address of the picture shown when someone shares the page. `null` if it names none.",
+          "type": ["string", "null"],
+          "pattern": "^https?://\\S+$"
         }
       }
     },
@@ -1182,7 +1244,7 @@
           "minimum": 0
         },
         "seo": {
-          "description": "The title and description for search engines.",
+          "description": "What search engines and shared links show.",
           "$ref": "#/$defs/seo"
         }
       }
@@ -1198,11 +1260,11 @@
           "type": ["string", "null"]
         },
         "settings": {
-          "description": "The page settings, as Elementor stores them. Empty if there are none.",
+          "description": "The page settings, as Elementor stores them. Empty if there are none. Secrets are replaced with an empty text.",
           "type": "object"
         },
         "elements": {
-          "description": "The elements, unchanged. One page can mix the older and the Elementor 4 format.",
+          "description": "The elements, unchanged except for secrets, which are replaced with an empty text. One page can mix the older and the Elementor 4 format.",
           "type": "array",
           "items": {
             "description": "An element, with its children inside.",
@@ -1212,7 +1274,7 @@
       }
     },
     "savedPage": {
-      "description": "The finished page, as visitors see it or would see it.",
+      "description": "The finished page, as visitors see it or would see it. Password-protected items are saved as they look after someone enters the password.",
       "type": ["object", "null"],
       "required": ["header", "html", "footer", "bodyClasses", "styles"],
       "additionalProperties": false,
@@ -1220,19 +1282,24 @@
         "header": {
           "description": "The HTML of the theme's header. `null` if the page shows none.",
           "type": ["string", "null"],
-          "pattern": "^saved/parts/[a-z0-9][a-z0-9-]*\\.html$",
+          "pattern": "^saved/parts/[1-9][0-9]*(-[a-z0-9]+)*\\.html$",
           "packageFile": true
         },
         "html": {
-          "description": "The HTML between the header and the footer.",
-          "type": "string",
-          "pattern": "^saved/pages/[a-z0-9][a-z0-9-]*\\.html$",
-          "packageFile": true
+          "description": "The HTML between the header and the footer, with one file for each numbered page.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "The HTML of one numbered page.",
+            "type": "string",
+            "pattern": "^saved/pages/[1-9][0-9]*(-[a-z0-9]+)*\\.html$",
+            "packageFile": true
+          }
         },
         "footer": {
           "description": "The HTML of the theme's footer. `null` if the page shows none.",
           "type": ["string", "null"],
-          "pattern": "^saved/parts/[a-z0-9][a-z0-9-]*\\.html$",
+          "pattern": "^saved/parts/[1-9][0-9]*(-[a-z0-9]+)*\\.html$",
           "packageFile": true
         },
         "bodyClasses": {
@@ -1255,7 +1322,7 @@
               "file": {
                 "description": "Where the CSS is in this package.",
                 "type": "string",
-                "pattern": "^saved/styles/[a-z0-9][a-z0-9-]*\\.css$",
+                "pattern": "^saved/styles/[1-9][0-9]*(-[a-z0-9]+)*\\.css$",
                 "packageFile": true
               },
               "url": {

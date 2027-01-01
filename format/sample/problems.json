@@ -30,5 +30,12 @@
     "item": null,
     "usedBy": [],
     "url": null
+  },
+  {
+    "kind": "unsupported-content",
+    "message": "The plugin \"Redirection\" has 12 redirects, which aren't exported.",
+    "item": null,
+    "usedBy": [],
+    "url": null
   }
 ]

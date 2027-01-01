@@ -1,10 +1,14 @@
 import { lstat, readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
+import { createRules, isObject, type Problem } from './rules.ts';
 import { createValidator, type Definition, type FileLink, type ItemLink } from './validator.ts';
+
+export type { Problem };
 
 export const FORMAT_VERSION = 1;
 
-export type Problem = { file: string; field?: string; message: string };
+/** PHP's own limit for JSON, so WordPress can't produce more. */
+const MAX_DEPTH = 512;
 
 const SINGLE_FILES = new Map<string, Definition>([
   ['manifest.json', 'manifest'],
@@ -29,7 +33,17 @@ const ITEM_FOLDERS = new Map<string, Definition>([
   ['reusable-blocks', 'reusable-block'],
 ]);
 
+const DESIGN_FILES = ['elementor.json', 'block-theme.json'];
+
 type Links = { items: (ItemLink & { file: string })[]; files: (FileLink & { file: string })[] };
+
+/** One line that is safe to print, because text from a package could otherwise control the terminal. */
+export function describeProblem({ file, field, message }: Problem): string {
+  return `${file}: ${field ? `${field} ` : ''}${message}`.replace(
+    /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu,
+    (character) => `\\u{${character.codePointAt(0)?.toString(16)}}`,
+  );
+}
 
 /** Checks an unpacked export package. An empty list means that it is correct. */
 export async function checkPackage(folder: string): Promise<Problem[]> {
@@ -47,6 +61,7 @@ export async function checkPackage(folder: string): Promise<Problem[]> {
 
   const paths = await listFiles(folder, problems);
   const validate = createValidator();
+  const rules = createRules(problems);
   const links: Links = { items: [], files: [] };
   const found = new Map<string, number>();
   const itemPaths = new Set<string>();
@@ -65,6 +80,7 @@ export async function checkPackage(folder: string): Promise<Problem[]> {
     for (const { field, message } of errors) problems.push({ file: path, field: fieldName(field), message });
     for (const link of items) links.items.push({ ...link, file: path });
     for (const link of files) links.files.push({ ...link, file: path });
+    rules.add(path, definition, data);
 
     if (!itemFolder || !isObject(data)) continue;
     const [, name = '', id] = itemFolder;
@@ -76,9 +92,19 @@ export async function checkPackage(folder: string): Promise<Problem[]> {
     if (name === 'media') await checkFileSize(folder, path, data, paths, problems);
   }
 
-  for (const path of [...REQUIRED_FILES, ...filesForSoftware(manifest)]) {
+  const designFiles = filesForSoftware(manifest);
+  for (const path of [...REQUIRED_FILES, ...(designFiles ?? [])]) {
     if (!paths.has(path)) problems.push({ file: path, message: 'is missing' });
   }
+  for (const path of DESIGN_FILES) {
+    if (designFiles && !designFiles.includes(path) && paths.has(path)) {
+      problems.push({
+        file: path,
+        message: "shouldn't be here, because manifest.json says that the site doesn't use it",
+      });
+    }
+  }
+  rules.finish();
   checkLinks(links, paths, itemPaths, problems);
   checkCounts(manifest, found, problems);
 
@@ -95,7 +121,11 @@ async function listFiles(folder: string, problems: Problem[]): Promise<Set<strin
   const paths: string[] = [];
   const pending = [''];
   for (let parent = pending.pop(); parent !== undefined; parent = pending.pop()) {
-    for (const entry of await readdir(join(folder, parent), { withFileTypes: true })) {
+    const entries = await readdir(join(folder, parent), { withFileTypes: true }).catch((error) => {
+      problems.push({ file: parent || '.', message: `can't be read: ${errorCode(error)}` });
+      return [];
+    });
+    for (const entry of entries) {
       const path = `${parent}${entry.name}`;
       if (entry.isDirectory()) pending.push(`${path}/`);
       else if (entry.isFile()) paths.push(path);
@@ -106,14 +136,36 @@ async function listFiles(folder: string, problems: Problem[]): Promise<Set<strin
 }
 
 async function readJson(folder: string, path: string, problems: Problem[]): Promise<unknown> {
+  let data: unknown;
   try {
     const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await readFile(join(folder, path)));
-    return JSON.parse(text);
+    data = JSON.parse(text);
   } catch (error) {
-    if (!(error instanceof SyntaxError || error instanceof TypeError)) throw error;
-    problems.push({ file: path, message: `isn't valid JSON in UTF-8: ${error.message}` });
+    const isInvalid = error instanceof SyntaxError || error instanceof TypeError;
+    const message = isInvalid ? `isn't valid JSON in UTF-8: ${error.message}` : `can't be read: ${errorCode(error)}`;
+    problems.push({ file: path, message });
     return undefined;
   }
+  if (isTooDeep(data)) {
+    problems.push({ file: path, message: `is nested too deeply. The limit is ${MAX_DEPTH} levels` });
+    return undefined;
+  }
+  return data;
+}
+
+function isTooDeep(data: unknown): boolean {
+  const isContainer = (value: unknown) => typeof value === 'object' && value !== null;
+  let level = [data].filter(isContainer);
+  for (let depth = 1; level.length > 0; depth++) {
+    if (depth > MAX_DEPTH) return true;
+    level = level.flatMap((container) => Object.values(container as object).filter(isContainer));
+  }
+  return false;
+}
+
+function errorCode(error: unknown): string {
+  if (error instanceof Error) return 'code' in error ? String(error.code) : error.message;
+  return String(error);
 }
 
 async function checkFileSize(
@@ -130,12 +182,17 @@ async function checkFileSize(
     return;
   }
   if (!paths.has(file)) return;
-  const { size } = await stat(join(folder, file));
-  if (bytes !== size) problems.push({ file: path, field: 'bytes', message: `is ${bytes}, but ${file} has ${size}` });
+  try {
+    const { size } = await stat(join(folder, file));
+    if (bytes !== size) problems.push({ file: path, field: 'bytes', message: `is ${bytes}, but ${file} has ${size}` });
+  } catch (error) {
+    problems.push({ file, message: `can't be read: ${errorCode(error)}` });
+  }
 }
 
-function filesForSoftware(manifest: unknown): string[] {
-  const software = isObject(manifest) && isObject(manifest.software) ? manifest.software : {};
+function filesForSoftware(manifest: unknown): string[] | undefined {
+  const software = isObject(manifest) ? manifest.software : undefined;
+  if (!isObject(software)) return undefined;
   const builders = Array.isArray(software.pageBuilders) ? software.pageBuilders : [];
   return [
     ...(builders.some((builder) => isObject(builder) && builder.slug === 'elementor') ? ['elementor.json'] : []),
@@ -197,8 +254,4 @@ function fieldName(pointer: string): string {
     .slice(1)
     .map((part) => part.replaceAll('~1', '/').replaceAll('~0', '~'))
     .reduce((name, part) => (/^\d+$/.test(part) ? `${name}[${part}]` : name ? `${name}.${part}` : part), '');
-}
-
-function isObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

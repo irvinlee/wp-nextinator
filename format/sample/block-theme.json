@@ -70,6 +70,7 @@
     {
       "id": 61,
       "title": "Main navigation",
+      "status": "publish",
       "content": "<!-- wp:navigation-link {\"label\":\"Catering\",\"type\":\"page\",\"id\":11,\"url\":\"https://juniper-lane.example/catering/\",\"kind\":\"post-type\"} /-->"
     }
   ]

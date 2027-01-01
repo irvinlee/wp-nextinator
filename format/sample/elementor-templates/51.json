@@ -3,6 +3,7 @@
   "title": "Product",
   "type": "component",
   "status": "publish",
+  "isPasswordProtected": false,
   "conditions": [],
   "overridableProps": {
     "props": {

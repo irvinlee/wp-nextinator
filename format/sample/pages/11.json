@@ -7,7 +7,10 @@
   "path": "/catering/",
   "seo": {
     "title": "Catering - Juniper Lane Bakery",
-    "description": null
+    "description": null,
+    "canonicalUrl": "https://juniper-lane.example/catering/",
+    "noindex": false,
+    "socialImage": null
   },
   "publishedAt": "2026-01-10T08:00:00Z",
   "modifiedAt": "2026-05-02T10:30:00Z",
@@ -16,6 +19,7 @@
   "featuredImage": null,
   "template": "elementor_header_footer",
   "commentCount": 0,
+  "pageCount": 1,
   "content": "<p>This part uses the older format: a container with classic widgets.</p>",
   "elementor": {
     "version": "4.4.4",
@@ -438,18 +442,18 @@
     ]
   },
   "saved": {
-    "header": "saved/parts/header.html",
-    "html": "saved/pages/11.html",
-    "footer": "saved/parts/footer.html",
+    "header": "saved/parts/1-header.html",
+    "html": ["saved/pages/11.html"],
+    "footer": "saved/parts/2-footer.html",
     "bodyClasses": ["wp-theme-juniper"],
     "styles": [
       {
-        "file": "saved/styles/theme.css",
+        "file": "saved/styles/1-theme.css",
         "url": "https://juniper-lane.example/wp-content/themes/juniper/style.css",
         "media": "all"
       },
       {
-        "file": "saved/styles/inline-1.css",
+        "file": "saved/styles/2-inline.css",
         "url": null,
         "media": "(max-width: 767px)"
       }

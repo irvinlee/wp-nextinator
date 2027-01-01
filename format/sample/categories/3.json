@@ -8,6 +8,9 @@
   "pageCount": 1,
   "seo": {
     "title": "Baking - Juniper Lane Bakery",
-    "description": null
+    "description": null,
+    "canonicalUrl": null,
+    "noindex": false,
+    "socialImage": null
   }
 }

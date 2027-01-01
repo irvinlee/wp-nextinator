@@ -3,6 +3,7 @@
   "title": "Site header",
   "type": "header",
   "status": "publish",
+  "isPasswordProtected": false,
   "conditions": ["include/general"],
   "overridableProps": null,
   "elementor": {

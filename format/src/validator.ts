@@ -50,6 +50,7 @@ export function createValidator(): (definition: Definition, data: unknown) => Va
       return true;
     },
   });
+  ajv.addFormat('date-time', isUtcTime);
   ajv.addSchema(schema);
 
   return (definition, data) => {
@@ -83,10 +84,17 @@ function describeError({ keyword, instancePath, params, message, data, parentSch
     case 'const':
       return { field: instancePath, message: `must be ${show(params.allowedValue)}, but is ${show(data)}` };
     case 'pattern':
+    case 'format':
       return { field: instancePath, message: `can't be ${show(data)}. Expected: ${parentSchema?.description}` };
     default:
       return { field: instancePath, message: `${message}, but is ${show(data)}` };
   }
+}
+
+/** Accepts only real dates, in the one form that the format uses. */
+function isUtcTime(text: string): boolean {
+  const time = new Date(text);
+  return !Number.isNaN(time.getTime()) && time.toISOString().replace('.000Z', 'Z') === text;
 }
 
 function show(value: unknown): string {
