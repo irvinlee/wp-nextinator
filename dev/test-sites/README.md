@@ -45,6 +45,17 @@ On the block site, the content comes from `scripts/content/create-block-content.
 | Header, footer, navigation, styles | The site owner's changes to Twenty Twenty-Five, stored as the site editor stores them. Its other templates are untouched |
 | Cardamom buns are back | Post |
 
+The old, new and block sites also have the same special items, from `wpn_special_items()` in `scripts/content/lib.php`:
+
+| Content | What it covers |
+| --- | --- |
+| Summer hours, How to slice rye | A scheduled post (for the year 2036) and a pending post |
+| Staff notes | A private page |
+| Our "best" suppliers | A sticky post with a password, two numbered pages, an excerpt, a featured image, a nested category, two tags, its own author, and characters that are easily damaged |
+| Allergies | A page below another page |
+| The old oven | A post whose author and featured image no longer exist |
+| Burnt loaf | A post in the trash |
+
 ### Feature site
 
 `./setup.sh features` starts this site alone. Its content comes from `scripts/content/create-feature-content.php` and the files in `scripts/content/features/`:
@@ -92,6 +103,14 @@ Run WP-CLI on a site:
 docker compose run --rm old-cli wp plugin list
 docker compose run --rm new-cli wp option get siteurl
 ```
+
+## Check the plugin's export
+
+```bash
+./check-export.sh        # the old, new and block sites, or only the ones you name
+```
+
+It exports each site with the plugin, and compares the package with the database. It also runs the package checker from `format/`, which needs Node.js 26. The sites aren't changed. What the plugin doesn't export yet is listed at the top of the script, with the ticket that adds it.
 
 ## Saved Elementor data
 

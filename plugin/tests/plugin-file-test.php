@@ -42,6 +42,16 @@ final class Plugin_File_Test extends TestCase {
 	}
 
 	/**
+	 * Packages name the version in the constant, and WordPress shows the one in the header.
+	 */
+	public function test_versions_match(): void {
+		$file = file_get_contents( self::PLUGIN_FILE );
+
+		$this->assertSame( 1, preg_match( '/^ \* Version: +(\S+)$/m', $file, $header ) );
+		$this->assertStringContainsString( "define( 'NEXTINATOR_VERSION', '$header[1]' );", $file );
+	}
+
+	/**
 	 * Any output while loading breaks activation.
 	 *
 	 * @runInSeparateProcess

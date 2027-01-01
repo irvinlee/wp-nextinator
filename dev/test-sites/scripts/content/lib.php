@@ -410,10 +410,10 @@ function wpn_post( string $slug, string $title, string $content, string $date, a
 	return $id;
 }
 
-function wpn_category( string $name ): int {
-	$term = term_exists( $name, 'category' );
+function wpn_category( string $name, int $parent = 0 ): int {
+	$term = term_exists( $name, 'category', $parent );
 	if ( ! $term ) {
-		$term = wp_insert_term( $name, 'category' );
+		$term = wp_insert_term( $name, 'category', [ 'parent' => $parent ] );
 	}
 	return (int) $term['term_id'];
 }
@@ -422,6 +422,72 @@ function wpn_category( string $name ): int {
 function wpn_yoast( int $post_id, string $title, string $description ): void {
 	WPSEO_Meta::set_value( 'title', $title, $post_id );
 	WPSEO_Meta::set_value( 'metadesc', $description, $post_id );
+}
+
+/* ---------- Items with every status, and other special cases ---------- */
+
+/** Creates the same special posts and pages on any site, so exports can be tested with them. */
+function wpn_special_items( int $parent_page, int $image ): void {
+	WP_CLI::log( 'Special items:' );
+	$author = get_user_by( 'login', 'pim-local-login' );
+	$author = wp_insert_user( [
+		'ID'           => $author ? $author->ID : 0,
+		'user_login'   => 'pim-local-login',
+		'user_pass'    => wp_generate_password(),
+		'user_email'   => 'pim@example.com',
+		'user_nicename' => 'pim',
+		'display_name' => 'Pim Alder & co',
+		'description'  => 'Bakes before sunrise.',
+		'role'         => 'author',
+	] );
+	if ( is_wp_error( $author ) ) {
+		WP_CLI::error( 'Author pim: ' . $author->get_error_message() );
+	}
+
+	$text = static function ( string $sentence ): string {
+		return "<!-- wp:paragraph -->\n<p>$sentence</p>\n<!-- /wp:paragraph -->";
+	};
+
+	wpn_block_post( 'post', 'summer-hours', 'Summer hours', $text( 'Scheduled: we close at noon.' ), [
+		'post_status'   => 'future',
+		'post_date'     => '2036-06-01 08:00:00',
+		'post_category' => [ wpn_category( 'News' ) ],
+	] );
+	wpn_block_post( 'post', 'how-to-slice-rye', 'How to slice rye', $text( 'Pending: wait a day.' ), [
+		'post_status' => 'pending',
+		'post_author' => $author,
+	] );
+	wpn_block_post( 'page', 'staff-notes', 'Staff notes', $text( 'Private: the spare key is behind the flour.' ), [
+		'post_status' => 'private',
+		'post_date'   => '2026-03-05 08:00:00',
+		'menu_order'  => 3,
+	] );
+
+	$suppliers = wpn_block_post( 'post', 'our-suppliers', 'Our "best" suppliers \\ café & mill 🍞', $text( 'Protected: for partners only.' ) . "\n\n<!-- wp:nextpage -->\n<!--nextpage-->\n<!-- /wp:nextpage -->\n\n" . $text( 'C:\\mill\\new "stone" grinder' ), [
+		'post_date'     => '2026-03-03 08:00:00',
+		'post_password' => 'flour-local-only',
+		'post_excerpt'  => 'Who grows our grain.',
+		'post_author'   => $author,
+		'post_category' => [ wpn_category( 'Recipes', wpn_category( 'Baking' ) ) ],
+		'tags_input'    => [ 'Grain', 'Salt & pepper' ],
+	] );
+	set_post_thumbnail( $suppliers, $image );
+	stick_post( $suppliers );
+
+	wpn_block_post( 'page', 'allergies', 'Allergies', $text( 'Our kitchen handles wheat, nuts, eggs and dairy.' ), [
+		'post_date'   => '2026-01-11 09:00:00',
+		'post_parent' => $parent_page,
+	] );
+
+	// Its author and featured image no longer exist. WordPress only allows that afterwards.
+	$orphan = wpn_block_post( 'post', 'the-old-oven', 'The old oven', $text( 'Written by someone who left.' ), [ 'post_date' => '2026-01-20 08:00:00' ] );
+	update_post_meta( $orphan, '_thumbnail_id', 999999 );
+	$GLOBALS['wpdb']->update( $GLOBALS['wpdb']->posts, [ 'post_author' => 999999 ], [ 'ID' => $orphan ] );
+	clean_post_cache( $orphan );
+
+	if ( ! get_posts( [ 'name' => 'burnt-loaf__trashed', 'post_status' => 'trash' ] ) ) {
+		wp_trash_post( wpn_block_post( 'post', 'burnt-loaf', 'Burnt loaf', $text( 'In the trash.' ) ) );
+	}
 }
 
 /* ---------- Block theme content ---------- */

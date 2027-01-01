@@ -318,6 +318,8 @@ wpn_post( 'how-we-feed-our-starter', 'How we feed our starter', "<!-- wp:paragra
 wpn_post( 'closed-for-the-holidays', 'Closed for the holidays', "<!-- wp:paragraph -->\n<p>We close from 24 December to 2 January.</p>\n<!-- /wp:paragraph -->", '2026-12-01 08:00:00', [ 'News' ] );
 wpn_post( 'new-rye-recipe', 'A new rye recipe', "<!-- wp:paragraph -->\n<p>Draft: notes on the new rye.</p>\n<!-- /wp:paragraph -->", '2026-12-20 08:00:00', [ 'Baking' ], 'draft' );
 
+wpn_special_items( $menu, $img_oven );
+
 /* ---------- Menu ---------- */
 
 $menu_name = 'Main menu';

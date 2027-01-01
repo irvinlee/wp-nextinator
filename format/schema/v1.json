@@ -642,7 +642,7 @@
           "minimum": 1
         },
         "name": {
-          "description": "The name visitors see.",
+          "description": "The name visitors see, as plain text.",
           "type": "string"
         },
         "slug": {
@@ -650,7 +650,7 @@
           "type": "string"
         },
         "description": {
-          "description": "The description. Empty if there is none.",
+          "description": "The description. It can contain HTML. Empty if there is none.",
           "type": "string"
         },
         "parent": {
@@ -685,7 +685,7 @@
           "minimum": 1
         },
         "name": {
-          "description": "The name visitors see.",
+          "description": "The name visitors see, as plain text.",
           "type": "string"
         },
         "slug": {
@@ -693,7 +693,7 @@
           "type": "string"
         },
         "description": {
-          "description": "The description. Empty if there is none.",
+          "description": "The description. It can contain HTML. Empty if there is none.",
           "type": "string"
         },
         "path": {
@@ -723,11 +723,11 @@
           "minimum": 1
         },
         "name": {
-          "description": "The name visitors see.",
+          "description": "The name visitors see, as plain text.",
           "type": "string"
         },
         "bio": {
-          "description": "The biography. Empty if there is none.",
+          "description": "The biography. It can contain HTML. Empty if there is none.",
           "type": "string"
         },
         "path": {

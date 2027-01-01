@@ -143,6 +143,8 @@ update_option( 'page_on_front', $home );
 WP_CLI::log( 'Posts:' );
 wpn_post( 'cardamom-buns-are-back', 'Cardamom buns are back', "<!-- wp:paragraph -->\n<p>After a short break, the cardamom buns return this Saturday.</p>\n<!-- /wp:paragraph -->", '2026-02-14 08:00:00', [ 'News' ] );
 
+wpn_special_items( $bread, $img_oven );
+
 /* ---------- Navigation, header and footer ---------- */
 
 WP_CLI::log( 'Navigation, header and footer:' );
