@@ -1,0 +1,15 @@
+{
+  "id": 4,
+  "name": "Buns",
+  "slug": "buns",
+  "description": "",
+  "path": "/tag/buns/",
+  "pageCount": 1,
+  "seo": {
+    "title": "Buns - Juniper Lane Bakery",
+    "description": null,
+    "canonicalUrl": null,
+    "noindex": false,
+    "socialImage": null
+  }
+}

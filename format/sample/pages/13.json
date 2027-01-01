@@ -1,0 +1,45 @@
+{
+  "id": 13,
+  "status": "publish",
+  "isPasswordProtected": false,
+  "title": "News",
+  "slug": "news",
+  "path": "/news/",
+  "seo": {
+    "title": "News - Juniper Lane Bakery",
+    "description": null,
+    "canonicalUrl": "https://juniper-lane.example/news/",
+    "noindex": false,
+    "socialImage": null
+  },
+  "publishedAt": "2026-01-10T08:00:00Z",
+  "modifiedAt": "2026-05-02T10:30:00Z",
+  "author": 1,
+  "excerpt": "",
+  "featuredImage": null,
+  "template": null,
+  "commentCount": 0,
+  "pageCount": 1,
+  "content": "",
+  "elementor": null,
+  "saved": {
+    "header": "saved/parts/1-header.html",
+    "html": ["saved/pages/13.html"],
+    "footer": "saved/parts/2-footer.html",
+    "bodyClasses": ["wp-theme-juniper"],
+    "styles": [
+      {
+        "file": "saved/styles/1-theme.css",
+        "url": "https://juniper-lane.example/wp-content/themes/juniper/style.css",
+        "media": "all"
+      },
+      {
+        "file": "saved/styles/2-inline.css",
+        "url": null,
+        "media": "(max-width: 767px)"
+      }
+    ]
+  },
+  "parent": null,
+  "order": 2
+}

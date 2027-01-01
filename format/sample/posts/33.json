@@ -1,0 +1,30 @@
+{
+  "id": 33,
+  "status": "pending",
+  "isPasswordProtected": false,
+  "title": "How to slice rye",
+  "slug": "how-to-slice-rye",
+  "path": null,
+  "seo": {
+    "title": "How to slice rye - Juniper Lane Bakery",
+    "description": null,
+    "canonicalUrl": null,
+    "noindex": false,
+    "socialImage": null
+  },
+  "publishedAt": "2026-01-10T08:00:00Z",
+  "modifiedAt": "2026-05-02T10:30:00Z",
+  "author": 1,
+  "excerpt": "",
+  "featuredImage": null,
+  "template": null,
+  "commentCount": 0,
+  "pageCount": 1,
+  "content": "<!-- wp:paragraph -->\n<p>Wait a day.</p>\n<!-- /wp:paragraph -->",
+  "elementor": null,
+  "saved": null,
+  "oldPaths": [],
+  "categories": [3],
+  "tags": [],
+  "isSticky": false
+}

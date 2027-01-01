@@ -1,0 +1,45 @@
+{
+  "id": 14,
+  "status": "draft",
+  "isPasswordProtected": false,
+  "title": "Winter menu",
+  "slug": "",
+  "path": null,
+  "seo": {
+    "title": "Winter menu - Juniper Lane Bakery",
+    "description": null,
+    "canonicalUrl": null,
+    "noindex": false,
+    "socialImage": null
+  },
+  "publishedAt": null,
+  "modifiedAt": "2026-05-02T10:30:00Z",
+  "author": 1,
+  "excerpt": "",
+  "featuredImage": null,
+  "template": null,
+  "commentCount": 0,
+  "pageCount": 1,
+  "content": "<!-- wp:paragraph -->\n<p>Not ready yet.</p>\n<!-- /wp:paragraph -->",
+  "elementor": null,
+  "saved": {
+    "header": "saved/parts/1-header.html",
+    "html": ["saved/pages/14.html"],
+    "footer": "saved/parts/2-footer.html",
+    "bodyClasses": ["wp-theme-juniper"],
+    "styles": [
+      {
+        "file": "saved/styles/1-theme.css",
+        "url": "https://juniper-lane.example/wp-content/themes/juniper/style.css",
+        "media": "all"
+      },
+      {
+        "file": "saved/styles/2-inline.css",
+        "url": null,
+        "media": "(max-width: 767px)"
+      }
+    ]
+  },
+  "parent": null,
+  "order": 0
+}

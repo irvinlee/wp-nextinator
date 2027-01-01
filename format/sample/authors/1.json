@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "name": "Pim Alder",
+  "bio": "Bakes before sunrise.",
+  "path": "/author/pim/",
+  "pageCount": 1,
+  "seo": {
+    "title": "Pim Alder - Juniper Lane Bakery",
+    "description": null,
+    "canonicalUrl": null,
+    "noindex": false,
+    "socialImage": null
+  }
+}

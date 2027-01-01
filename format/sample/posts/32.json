@@ -1,0 +1,47 @@
+{
+  "id": 32,
+  "status": "publish",
+  "isPasswordProtected": true,
+  "title": "Our suppliers",
+  "slug": "our-suppliers",
+  "path": "/2026/03/our-suppliers/",
+  "seo": {
+    "title": "Our suppliers - Juniper Lane Bakery",
+    "description": null,
+    "canonicalUrl": "https://juniper-lane.example/2026/03/our-suppliers/",
+    "noindex": true,
+    "socialImage": null
+  },
+  "publishedAt": "2026-03-03T08:00:00Z",
+  "modifiedAt": "2026-05-02T10:30:00Z",
+  "author": 1,
+  "excerpt": "",
+  "featuredImage": null,
+  "template": null,
+  "commentCount": 0,
+  "pageCount": 1,
+  "content": "<!-- wp:paragraph -->\n<p>For partners only.</p>\n<!-- /wp:paragraph -->",
+  "elementor": null,
+  "saved": {
+    "header": "saved/parts/1-header.html",
+    "html": ["saved/pages/32.html"],
+    "footer": "saved/parts/2-footer.html",
+    "bodyClasses": ["wp-theme-juniper"],
+    "styles": [
+      {
+        "file": "saved/styles/1-theme.css",
+        "url": "https://juniper-lane.example/wp-content/themes/juniper/style.css",
+        "media": "all"
+      },
+      {
+        "file": "saved/styles/2-inline.css",
+        "url": null,
+        "media": "(max-width: 767px)"
+      }
+    ]
+  },
+  "oldPaths": [],
+  "categories": [3],
+  "tags": [],
+  "isSticky": false
+}

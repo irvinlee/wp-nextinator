@@ -1,0 +1,48 @@
+{
+  "format": "wp-nextinator",
+  "formatVersion": 1,
+  "exportedAt": "2026-12-30T10:00:00Z",
+  "pluginVersion": "0.1.0",
+  "software": {
+    "wordpress": "7.2",
+    "php": "8.4.29",
+    "theme": {
+      "slug": "juniper",
+      "name": "Juniper",
+      "version": "1.0"
+    },
+    "parentTheme": null,
+    "isBlockTheme": true,
+    "pageBuilders": [
+      {
+        "slug": "elementor",
+        "name": "Elementor",
+        "version": "4.4.4"
+      }
+    ],
+    "seoPlugin": null
+  },
+  "counts": {
+    "posts": {
+      "publish": 2,
+      "future": 1,
+      "draft": 0,
+      "pending": 1,
+      "private": 0
+    },
+    "pages": {
+      "publish": 4,
+      "future": 0,
+      "draft": 1,
+      "pending": 0,
+      "private": 1
+    },
+    "categories": 2,
+    "tags": 1,
+    "authors": 1,
+    "media": 3,
+    "menus": 1,
+    "elementorTemplates": 2,
+    "reusableBlocks": 1
+  }
+}

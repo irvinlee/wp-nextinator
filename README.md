@@ -67,7 +67,7 @@ To see the WordPress originals, follow the [test site instructions](dev/test-sit
 | Folder | What's in there |
 | --- | --- |
 | [`plugin/`](plugin) | The WordPress export plugin. It installs, it activates, and then it does NOTHING. For now! |
-| [`format/`](format) | The export format shared by the plugin and the converter. Currently an empty box, but a very *ominous* empty box |
+| [`format/`](format) | The export format shared by the plugin and the converter. It *was* an ominous empty box. Now it's an ominous box with a [label](format/README.md) |
 | [`converter/`](converter) | The inator itself! Well, the spot on the floor where the inator will go |
 | [`components/`](components) | React components for your new app. On their way. I'm told evil takes time |
 | [`prototype/`](prototype) | The one that works! On the pages it was built for! I'm so proud I could cry |

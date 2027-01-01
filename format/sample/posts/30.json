@@ -1,0 +1,47 @@
+{
+  "id": 30,
+  "status": "publish",
+  "isPasswordProtected": false,
+  "title": "Cardamom buns are back",
+  "slug": "cardamom-buns-are-back",
+  "path": "/2026/02/cardamom-buns-are-back/",
+  "seo": {
+    "title": "Cardamom buns are back - Juniper Lane Bakery",
+    "description": null,
+    "canonicalUrl": "https://juniper-lane.example/2026/02/cardamom-buns-are-back/",
+    "noindex": false,
+    "socialImage": "https://juniper-lane.example/wp-content/uploads/2026/01/loaf.png"
+  },
+  "publishedAt": "2026-02-14T08:00:00Z",
+  "modifiedAt": "2026-05-02T10:30:00Z",
+  "author": 1,
+  "excerpt": "After a short break.",
+  "featuredImage": 20,
+  "template": null,
+  "commentCount": 2,
+  "pageCount": 2,
+  "content": "<!-- wp:paragraph -->\n<p>They return this Saturday.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:nextpage -->\n<!--nextpage-->\n<!-- /wp:nextpage -->\n\n<!-- wp:paragraph -->\n<p>Order yours by Friday.</p>\n<!-- /wp:paragraph -->",
+  "elementor": null,
+  "saved": {
+    "header": "saved/parts/1-header.html",
+    "html": ["saved/pages/30.html", "saved/pages/30-2.html"],
+    "footer": "saved/parts/2-footer.html",
+    "bodyClasses": ["wp-theme-juniper"],
+    "styles": [
+      {
+        "file": "saved/styles/1-theme.css",
+        "url": "https://juniper-lane.example/wp-content/themes/juniper/style.css",
+        "media": "all"
+      },
+      {
+        "file": "saved/styles/2-inline.css",
+        "url": null,
+        "media": "(max-width: 767px)"
+      }
+    ]
+  },
+  "oldPaths": ["/2026/02/buns-are-back/"],
+  "categories": [2],
+  "tags": [4],
+  "isSticky": true
+}
