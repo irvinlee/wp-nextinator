@@ -2,7 +2,7 @@
 
 Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one package, and a Node.js command converts that package into a Next.js and Payload project.
 
-**Status: planning.** `format/` has the first version of the export format. `converter/` and `components/` hold only their package files and licenses so far, and `plugin/` holds only its main file and checks. It doesn't export anything yet. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
+**Status: planning.** `format/` has the first version of the export format. `converter/` has the shared page format that page builder readers will produce, but no readers or command yet. `components/` holds only its package file and license, and `plugin/` holds only its main file and checks. It doesn't export anything yet. If a folder or script doesn't exist, say so and don't assume it works. Update this file in the same change that creates or renames one.
 
 ## Layout
 
@@ -10,7 +10,7 @@ Turns a WordPress site into a Next.js app. A PHP plugin exports the site as one 
 | --- | --- | --- |
 | `plugin/` | WordPress export plugin (PHP) (exists) | GPL-2.0-or-later |
 | `format/` | Versioned JSON Schema for the export package, a sample package and the package checker. See its README.md (exists) | MIT |
-| `converter/` | Command-line converter (TypeScript) (exists) | MIT |
+| `converter/` | Command-line converter (TypeScript). The shared page format is in `src/page-format/`, see its README.md (exists) | MIT |
 | `components/` | React components copied into generated apps (exists) | MIT |
 | `prototype/` | Throwaway Next.js test of how closely converted Elementor pages match the originals, and of editing them in Payload, separate from `converter/` (exists) | MIT |
 | `dev/test-sites/` | Docker Compose setup and made-up content for four local WordPress test sites, three with Elementor and one with a block theme, and saved Elementor data in `elementor-data/` (exists) | MIT |
